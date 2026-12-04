@@ -88,8 +88,7 @@ header[data-hdr] { position: sticky; top: 0; z-index: 40; background: var(--hdr-
 .sheet .sheet-end { margin-top: auto; display: grid; gap: 16px; }
 .sheet .sheet-cta { display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 999px; background: var(--color-ink); color: var(--color-paper); font-weight: 600; text-decoration: none; }
 .sheet .lang { justify-self: start; }
-/* lock page scroll on the root: overflow on <body>
-<!--FP:LOADER--> would make it a scroll container and detach the sticky header (iOS Safari) */
+/* lock page scroll on the root element: overflow on the body element would make it a scroll container and detach the sticky header (iOS Safari) */
 html.no-scroll { overflow: hidden; }
 .sheet { overscroll-behavior: contain; }
 body.no-scroll .dz2, body.no-scroll .totop { opacity: 0; pointer-events: none; }
@@ -321,6 +320,7 @@ html:not(.js) .acc .pane h3 { display: none; }
 </style>
 </head>
 <body>
+<!--FP:LOADER-->
 <header class="nav" data-hdr>
   <div class="container">
     <a class="logo" href="#top" aria-label="FinPulse, на главную"><img src="/assets/finpulse_logo_mono_dark.svg" alt="FinPulse" width="1361" height="456"></a>
