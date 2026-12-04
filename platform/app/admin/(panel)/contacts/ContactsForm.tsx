@@ -4,6 +4,7 @@ import { saveContacts } from "./actions";
 import type { FormState } from "@/app/admin/actions";
 import { L3Field } from "@/components/L3";
 import { Submit } from "@/components/Submit";
+import { TranslateAll } from "@/components/Translate";
 import { Msg } from "@/components/Msg";
 import type { L3 } from "@/lib/fmt";
 type C = Record<string, string | null> & { address?: L3 | null; work_hours?: L3 | null };
@@ -22,7 +23,7 @@ export function ContactsForm({ c }: { c: C }) {
         <div className="grid g3">{F("facebook", "Facebook", "полная ссылка https://")}{F("linkedin", "LinkedIn", "полная ссылка https://")}{F("youtube", "YouTube", "полная ссылка https://")}</div>
         <div className="grid g2">{F("map_url", "Ссылка на карту", "https://")}{F("legal_name", "Юридическое название")}</div>
       </section>
-      <div className="actions"><Submit>Сохранить контакты</Submit><Msg s={s} /></div>
+      <div className="actions"><Submit>Сохранить контакты</Submit><TranslateAll /><Msg s={s} /></div>
     </form>
   );
 }

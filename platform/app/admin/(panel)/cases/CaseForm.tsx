@@ -5,6 +5,7 @@ import type { FormState } from "@/app/admin/actions";
 import { L3Field } from "@/components/L3";
 import { ImageField } from "@/components/ImageField";
 import { Submit } from "@/components/Submit";
+import { TranslateAll } from "@/components/Translate";
 import { Msg } from "@/components/Msg";
 import type { L3 } from "@/lib/fmt";
 export type CaseRow = { id?: string; title?: L3; client?: L3; task?: L3; solution?: L3; result?: L3; service_slug?: string | null; is_published?: boolean; sort?: number; image_url?: string };
@@ -24,7 +25,7 @@ export function CaseForm({ c, services }: { c: CaseRow; services: [string, strin
       <L3Field name="solution" label="Решение" value={c.solution} area max={600} />
       <L3Field name="result" label="Результат в цифрах" value={c.result} area max={400} />
       <ImageField name="image" label="Скриншот или фото" url={c.image_url} />
-      <div className="actions"><Submit>{c.id ? "Сохранить кейс" : "Добавить кейс"}</Submit><Msg s={s} /></div>
+      <div className="actions"><Submit>{c.id ? "Сохранить кейс" : "Добавить кейс"}</Submit><TranslateAll /><Msg s={s} /></div>
     </form>
   );
 }

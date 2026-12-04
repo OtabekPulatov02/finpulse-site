@@ -1,6 +1,7 @@
 "use client";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { saveLine } from "./actions";
+import { TranslateOne } from "@/components/Translate";
 import type { FormState } from "@/app/admin/actions";
 
 export function LineRow({ slug, k, original, ov }: { slug: string; k: string; original: string; ov?: [string, string, string] }) {
@@ -10,16 +11,17 @@ export function LineRow({ slug, k, original, ov }: { slug: string; k: string; or
   useEffect(() => { if (s?.ok) window.dispatchEvent(new Event("fp:saved")); }, [s]);
   const long = original.length > 70;
   const F = (name: string, v: string, label: string) => long
-    ? <textarea name={name} defaultValue={v} rows={Math.min(5, Math.ceil(original.length / 60))} aria-label={label} />
-    : <input className="in" name={name} defaultValue={v} aria-label={label} />;
+    ? <textarea name={name} data-lang={name} defaultValue={v} rows={Math.min(5, Math.ceil(original.length / 60))} aria-label={label} />
+    : <input className="in" name={name} data-lang={name} defaultValue={v} aria-label={label} />;
   return (
-    <form action={act} className={`line${changed ? " is-changed" : ""}`}>
+    <form action={act} data-l3 className={`line${changed ? " is-changed" : ""}`}>
       <input type="hidden" name="slug" value={slug} /><input type="hidden" name="key" value={k} /><input type="hidden" name="original" value={original} />
       {F("ru", ov?.[0] || original, `Текст: ${original.slice(0, 40)}`)}
-      {open ? <div className="grid g2" style={{ gap: 8 }}>{F("uz", ov?.[1] ?? "", "O‘zbekcha")}{F("en", ov?.[2] ?? "", "English")}</div> : <><input type="hidden" name="uz" value={ov?.[1] ?? ""} /><input type="hidden" name="en" value={ov?.[2] ?? ""} /></>}
+      <div className="grid g2" style={{ gap: 8 }} hidden={!open}>{F("uz", ov?.[1] ?? "", "O‘zbekcha")}{F("en", ov?.[2] ?? "", "English")}</div>
       <div className="row small" style={{ gap: 8 }}>
         <button className="btn sm" type="submit" disabled={pending}>{pending ? "…" : "Сохранить"}</button>
         {!open ? <button type="button" className="btn sm ghost" onClick={() => setOpen(true)}>UZ / EN</button> : null}
+        <TranslateOne onDone={() => setOpen(true)} />
         {changed ? <span className="badge new">изменено</span> : null}
         {s ? <span className={`msg ${s.error ? "err" : "ok"}`} role="status">{s.error || s.message}</span> : null}
       </div>

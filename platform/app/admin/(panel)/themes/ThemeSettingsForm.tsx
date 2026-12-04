@@ -4,6 +4,7 @@ import { saveThemeSettings } from "./actions";
 import type { FormState } from "@/app/admin/actions";
 import { L3Field } from "@/components/L3";
 import { Submit } from "@/components/Submit";
+import { TranslateAll } from "@/components/Translate";
 import { Msg } from "@/components/Msg";
 import type { L3 } from "@/lib/fmt";
 type S = { banner?: { enabled?: boolean; text?: L3; link?: string }; show_pricing?: boolean; show_relocation?: boolean; show_faq?: boolean; loader_variant?: string };
@@ -24,7 +25,7 @@ export function ThemeSettingsForm({ slug, s }: { slug: string; s: S }) {
         <L3Field name="banner_text" label="Текст" value={s.banner?.text} max={160} hint="коротко: акция, новость, срок" />
         <label className="f"><span>Ссылка</span><input className="in" name="banner_link" defaultValue={s.banner?.link ?? "#pricing"} /><small>#pricing, #contact или https://…</small></label>
       </fieldset>
-      <div className="actions"><Submit>Сохранить настройки</Submit><Msg s={st} /></div>
+      <div className="actions"><Submit>Сохранить настройки</Submit><TranslateAll /><Msg s={st} /></div>
     </form>
   );
 }

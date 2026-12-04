@@ -4,6 +4,7 @@ import { saveService } from "./actions";
 import type { FormState } from "@/app/admin/actions";
 import { L3Field } from "@/components/L3";
 import { Submit } from "@/components/Submit";
+import { TranslateAll } from "@/components/Translate";
 import { Msg } from "@/components/Msg";
 import type { L3 } from "@/lib/fmt";
 
@@ -26,7 +27,7 @@ export function ServiceForm({ s: v, category }: { s: ServiceRow; category?: stri
         <L3Field name="price_unit" label="После цены" value={v.price_unit} max={40} hint="например «за отчёт»" />
       </div>
       <div className="row"><label className="check"><input type="checkbox" name="is_visible" defaultChecked={v.is_visible ?? true} />Показывать на сайте</label><label className="check"><input type="checkbox" name="is_featured" defaultChecked={v.is_featured} />Важная</label></div>
-      <div className="actions"><Submit>{v.id ? "Сохранить" : "Добавить услугу"}</Submit><Msg s={s} /></div>
+      <div className="actions"><Submit>{v.id ? "Сохранить" : "Добавить услугу"}</Submit><TranslateAll /><Msg s={s} /></div>
     </form>
   );
 }
