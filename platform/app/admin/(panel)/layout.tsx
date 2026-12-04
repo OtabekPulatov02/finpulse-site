@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { headers } from "next/headers";
+import { headers, cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { requireStaff, can, ROLE_LABEL } from "@/lib/auth";
 import { supabaseServer } from "@/lib/supabase/server";
 import { themeUi } from "@/lib/theme-ui";
 import { Nav, type NavItem } from "@/components/Nav";
 import { I } from "@/components/icons";
-import { logout } from "@/app/admin/actions";
+import { logout, setUi } from "@/app/admin/actions";
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
   const me = await requireStaff();
@@ -16,6 +16,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   const { data: st } = await sb.from("site_settings").select("active_theme").eq("id", 1).single();
   const slug = st?.active_theme ?? "a";
   const t = themeUi(slug);
+  const ui = (await cookies()).get("fp_ui")?.value === "dark" ? "dark" : "light";
   const items: NavItem[] = [
     { href: "/admin", label: "Обзор", icon: "home" },
     ...(can(me, "leads") ? [{ href: "/admin/leads", label: "Заявки", icon: "leads", group: "Работа" } as NavItem] : []),
@@ -38,10 +39,9 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       { href: "/admin/audit", label: "Журнал действий", icon: "audit", group: "Доступ" },
     ] as NavItem[] : []),
   ];
-  const style = { "--paper": t.paper, "--ink": t.ink, "--accent": t.accent, "--side": t.side, "--side-ink": t.sideInk, "--card-bg": slug === "b" ? "#1E2030" : "#FFFFFF", "--line-soft": slug === "b" ? "#2B2E40" : "#E6E9EF" } as React.CSSProperties;
-  const logo = ["a", "b", "f", "g"].includes(slug) ? "/assets/finpulse_logo_light.svg" : slug === "d" ? "/assets/finpulse_logo_mono_white.svg" : "/assets/finpulse_logo_primary.svg";
+  const logo = ui === "dark" ? "/assets/finpulse_logo_light.svg" : "/assets/finpulse_logo_primary.svg";
   return (
-    <div data-skin={t.skin} style={style}>
+    <div data-ui={ui}>
       <div className="shell">
         <aside className="side">
           <Link className="brand" href="/admin" aria-label="FinPulse, обзор"><img src={logo} alt="FinPulse" width={120} height={26} /></Link>
@@ -55,7 +55,11 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         <div className="main">
           <header className="top">
             <div className="sp" />
-            <Link className="chip-theme" href="/admin/themes" title="Активный шаблон сайта"><b>{slug.toUpperCase()}</b>Активна тема «{t.name}»</Link>
+            <form action={setUi} className="ui-toggle" aria-label="Оформление панели">
+              <button name="ui" value="light" aria-pressed={ui === "light"}>Светлая</button>
+              <button name="ui" value="dark" aria-pressed={ui === "dark"}>Тёмная</button>
+            </form>
+            <Link className="chip-theme" href="/admin/themes" title="Шаблон, который сейчас видят посетители"><b>{slug.toUpperCase()}</b>На сайте: «{t.name}»</Link>
             <a className="btn sm ghost" href="/" target="_blank" rel="noopener"><I.ext />Сайт</a>
             <form action={logout} className="me-m"><button className="btn sm" type="submit">Выйти</button></form>
           </header>

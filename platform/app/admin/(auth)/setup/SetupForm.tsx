@@ -9,7 +9,7 @@ export function SetupForm() {
   return (
     <form action={act}>
       <h1>Владелец платформы</h1>
-      <p className="muted">Одноразовый шаг. Код установки вы получили от разработчика.</p>
+      <p className="sub">Одноразовый шаг. Код установки выдал разработчик.</p>
       <label className="f"><span>Код установки</span><input className="in" name="code" required autoComplete="one-time-code" placeholder="XXXXXXXX-XXXXXXXX" maxLength={40} /></label>
       <label className="f"><span>Ваше имя</span><input className="in" name="full_name" autoComplete="name" maxLength={120} /></label>
       <label className="f"><span>Логин</span><input className="in" name="login" required autoComplete="username" pattern="[a-z0-9][a-z0-9._\-]{2,31}" maxLength={32} /><small>латиница, цифры, точка, дефис; 3–32 символа</small></label>

@@ -1,10 +1,10 @@
 /* FinPulse admin. Brand: Obsidian #1C1E2A, Impulse Red #F8051F, Steel Slate #585966, Ice #F4F6F9, Inter.
-   The active site theme reskins the shell (sidebar, backdrop, accent) through data-skin + CSS variables set in the layout. */
+   Light and dark UI themes (cookie fp_ui). The active site template is shown as a chip in the top bar. */
 :root {
   --obsidian: #1C1E2A; --red: #F8051F; --red-ink: #C8031A; --slate: #585966; --ice: #F4F6F9;
   --ok: #0E8A5F; --warn: #B76E00; --line: #DDE1E8; --line-2: #EAEDF2; --card: #FFFFFF; --muted: #585966;
   --r: 14px; --r-s: 10px;
-  --paper: #F4F6F9; --ink: #1C1E2A; --accent: #F8051F; --card-bg: #FFFFFF; --line-soft: #E6E9EF; --side: #1C1E2A; --side-ink: #F4F6F9; --shadow: 0 1px 0 rgba(28,30,42,.04), 0 8px 24px -12px rgba(28,30,42,.18);
+  --paper: #F4F6F9; --ink: #1C1E2A; --accent: #F8051F; --card-bg: #FFFFFF; --line-soft: #E6E9EF; --side: #FFFFFF; --side-ink: #1C1E2A; --side-line: #E6E9EF; --shadow: 0 1px 0 rgba(28,30,42,.04), 0 8px 24px -12px rgba(28,30,42,.18);
 }
 * { box-sizing: border-box; }
 html, body { overflow-x: clip; }
@@ -38,23 +38,6 @@ body.adm { margin: 0; font-family: var(--font-inter), system-ui, sans-serif; fon
 .chip-theme { display: inline-flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 14px 0 6px; border-radius: 999px; border: 1px solid var(--line-soft); background: var(--card-bg); text-decoration: none; font-size: 14px; }
 .chip-theme b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; }
 .content { width: 100%; max-width: 1240px; padding: 28px 32px 64px; display: grid; gap: 24px; align-content: start; }
-
-/* skins */
-[data-skin="b"] { --card-bg: #1E2030; --line-soft: #2B2E40; --line: #2F3245; --muted: #A3A6B8; }
-[data-skin="b"] .side { box-shadow: inset -1px 0 0 #23253A; background: radial-gradient(120% 60% at 0% 0%, rgba(255,43,63,.22), transparent 60%), var(--side); }
-[data-skin="c"] .side { border-right: 1px solid var(--line); }
-[data-skin="c"] .top h1 { font-size: 24px; font-weight: 700; }
-[data-skin="d"] .side nav a[aria-current="page"]::after { background: #fff; }
-[data-skin="d"] .top { border-bottom: 3px solid var(--accent); }
-[data-skin="e"] .main { background-image: linear-gradient(var(--line-2) 1px, transparent 1px), linear-gradient(90deg, var(--line-2) 1px, transparent 1px); background-size: 32px 32px; }
-[data-skin="e"] .side { border-right: 1px solid var(--line); }
-[data-skin="f"] .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 14'%3E%3Cpath d='M0 10h80l8-8 6 12 6-10 4 6h136' fill='none' stroke='%23F8051F' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left bottom / 240px 14px; opacity: .7; pointer-events: none; }
-[data-skin="g"] { --r: 0px; --r-s: 0px; }
-[data-skin="g"] .side nav a { border-radius: 0; }
-[data-skin="g"] .top h1 { font-weight: 800; letter-spacing: -0.03em; }
-[data-skin="h"] .shell { background: radial-gradient(40% 50% at 85% 10%, rgba(248,5,31,.16), transparent 70%), radial-gradient(40% 50% at 10% 90%, rgba(88,89,102,.22), transparent 70%), var(--paper); }
-[data-skin="h"] .side { backdrop-filter: blur(18px) saturate(1.4); border-right: 1px solid rgba(255,255,255,.7); }
-[data-skin="h"] .card { background: rgba(255,255,255,.62); backdrop-filter: blur(14px); border-color: rgba(255,255,255,.8); }
 
 /* building blocks */
 .card { background: var(--card-bg); border: 1px solid var(--line-soft); border-radius: var(--r); padding: 22px; box-shadow: var(--shadow); min-width: 0; }
@@ -109,12 +92,10 @@ body.adm { margin: 0; font-family: var(--font-inter), system-ui, sans-serif; fon
 .badge.waiting { background: #FFF2DB; color: var(--warn); }
 .badge.won { background: #DDF4EA; color: var(--ok); }
 .badge.lost, .badge.spam { background: var(--line-2); color: var(--muted); }
-[data-skin="b"] .badge { background: #2B2E40; }
 
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px; border-radius: 12px; background: var(--line-2); width: fit-content; }
 .tabs a { min-height: 34px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 9px; text-decoration: none; font-weight: 600; font-size: 14px; color: var(--muted); }
 .tabs a[aria-current="page"] { background: var(--card-bg); color: var(--ink); box-shadow: var(--shadow); }
-[data-skin="b"] .tabs { background: #1E2030; }
 
 .themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
 .th { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--line-soft); border-radius: var(--r); background: var(--card-bg); }
@@ -204,7 +185,53 @@ details.sum > .body { padding: 0 18px 18px; }
 .th .actions form { display: contents; }
 .btn.acc-o { color: var(--accent); border-color: color-mix(in oklab, var(--accent) 45%, var(--line)); background: transparent; }
 .btn.acc-o:hover { background: color-mix(in oklab, var(--accent) 8%, transparent); border-color: var(--accent); }
-[data-skin="d"] .btn.acc-o { color: var(--red-ink); }
 .adm select { height: 40px; padding-block: 0; }
 .adm input[type="file"] { padding: 6px; }
 .adm input[type="file"]::file-selector-button { margin-right: 12px; min-height: 30px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font: inherit; font-weight: 600; font-size: 13px; cursor: pointer; }
+
+/* admin UI themes: light (default) and dark. The brand red is an accent only, never a surface behind text. */
+[data-ui="dark"] {
+  --paper: #12131A; --ink: #ECEEF3; --card-bg: #1A1C26; --line-soft: #262938; --line: #30344A; --line-2: #22253A;
+  --muted: #9A9DB0; --side: #0E0F15; --side-ink: #ECEEF3; --side-line: #22253A; --accent: #FF3B4E; --red-ink: #FF6B7A;
+  --shadow: 0 1px 0 rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.6); color-scheme: dark;
+}
+[data-ui="light"] { color-scheme: light; }
+.side { border-right: 1px solid var(--side-line); }
+.side nav a[aria-current="page"] { background: color-mix(in oklab, var(--accent) 10%, transparent); color: var(--ink); }
+.side nav a[aria-current="page"] svg { color: var(--accent); opacity: 1; }
+[data-ui="dark"] .badge { background: #262938; color: var(--ink); }
+[data-ui="dark"] .badge.won { background: rgba(14,138,95,.22); color: #5DD6A4; }
+[data-ui="dark"] .badge.new { background: rgba(255,59,78,.16); color: #FF8A96; }
+[data-ui="dark"] .badge.in_progress { background: rgba(80,120,255,.18); color: #9DB4FF; }
+[data-ui="dark"] .badge.waiting { background: rgba(255,170,0,.16); color: #FFC764; }
+[data-ui="dark"] .tabs { background: #1A1C26; }
+[data-ui="dark"] .pv-box { background: #0E0F15; }
+[data-ui="dark"] .msg.ok { color: #5DD6A4; }
+.ui-toggle { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--line-soft); background: var(--card-bg); }
+.ui-toggle button { min-height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; font-size: 13px; font-weight: 600; color: var(--muted); }
+.ui-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.chip-theme b { background: var(--ink); color: var(--paper); }
+
+/* sign-in: one centred card, logo above */
+.signin { min-height: 100dvh; display: grid; place-items: center; padding: 32px 16px; background: radial-gradient(60% 50% at 50% 0%, rgba(248,5,31,.06), transparent 70%), #F4F6F9; color: #1C1E2A; }
+.signin .wrap { width: min(420px, 100%); display: grid; gap: 28px; justify-items: center; }
+.signin .logo { height: 44px; width: auto; }
+.signin .box { width: 100%; background: #fff; border: 1px solid #E3E6EC; border-radius: 20px; padding: 36px 32px 32px; box-shadow: 0 1px 0 rgba(28,30,42,.03), 0 24px 48px -28px rgba(28,30,42,.28); }
+.signin form { display: grid; gap: 16px; }
+.signin h1 { font-size: 24px; text-align: center; margin-bottom: 4px; }
+.signin .sub { text-align: center; color: #585966; font-size: 14px; margin-top: -8px; }
+.signin .fld { position: relative; }
+.signin .fld svg { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: #8A8C99; pointer-events: none; }
+.signin .fld .in { padding-left: 44px; min-height: 50px; font-size: 16px; background: #F8F9FB; border-color: #E3E6EC; border-radius: 12px; }
+.signin .fld .in:focus-visible { background: #fff; outline: 2px solid #1C1E2A; outline-offset: 0; border-color: transparent; }
+.signin .btn.pri { min-height: 50px; border-radius: 12px; font-size: 15.5px; background: #1C1E2A; color: #fff; border-color: #1C1E2A; }
+.signin .btn.pri:hover { background: #2A2D3E; }
+.signin .foot { text-align: center; font-size: 13.5px; color: #585966; }
+.signin .foot a { color: #1C1E2A; font-weight: 600; }
+.signin .msg { text-align: center; min-height: 1.4em; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.signin .f > span { font-size: 13px; }
+.signin .in { background: #F8F9FB; border-color: #E3E6EC; border-radius: 12px; min-height: 48px; }
+[data-ui] { color: var(--ink); background: var(--paper); min-height: 100dvh; }
+[data-ui] .top { background: color-mix(in oklab, var(--paper) 88%, transparent); }
+.f { align-content: start; } .f .in { height: 40px; } .signin .fld .in { height: 50px; }

@@ -15,7 +15,11 @@ export async function login(_: FormState, fd: FormData): Promise<FormState> {
   if (!user || !password) return { error: "Введите логин и пароль." };
   const sb = await supabaseServer();
   const { data, error } = await sb.auth.signInWithPassword({ email: toEmail(user), password });
-  if (error || !data.user) { await pause(600); return { error: error?.status === 429 ? "Слишком много попыток. Подождите пару минут." : "Неверный логин или пароль." }; }
+  if (error || !data.user) {
+    await pause(600);
+    if (error?.status === 429) return { error: "Слишком много попыток. Подождите пару минут." };
+    return { error: user.includes("@") && !user.toLowerCase().endsWith("@" + STAFF_DOMAIN) ? "Входите по логину, не по e-mail." : "Неверный логин или пароль." };
+  }
   const { data: p } = await sb.from("profiles").select("is_active, must_change_password").eq("id", data.user.id).single();
   if (!p?.is_active) { await sb.auth.signOut(); return { error: "Доступ не выдан. Обратитесь к администратору." }; }
   (await cookies()).set("fp_idle", String(Date.now()), { httpOnly: true, secure: true, sameSite: "lax", path: "/admin" });
@@ -57,4 +61,9 @@ export async function ownerSetup(_: FormState, fd: FormData): Promise<FormState>
   await sb.auth.signInWithPassword({ email: j.email, password: p1 });
   (await cookies()).set("fp_idle", String(Date.now()), { httpOnly: true, secure: true, sameSite: "lax", path: "/admin" });
   redirect("/admin");
+}
+
+export async function setUi(fd: FormData) {
+  const v = fd.get("ui") === "dark" ? "dark" : "light";
+  (await cookies()).set("fp_ui", v, { httpOnly: false, secure: true, sameSite: "lax", path: "/admin", maxAge: 60 * 60 * 24 * 365 });
 }
