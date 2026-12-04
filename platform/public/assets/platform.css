@@ -69,3 +69,5 @@
 .fp-qa summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
 .fp-qa p { padding: 0 0 22px; max-width: 70ch; color: var(--color-muted); }
 @media (prefers-reduced-motion: reduce) { .fp-qa summary::after { transition: none; } }
+.fp-req { margin: -4px 0 8px; color: var(--color-muted); font-size: 15px; }
+.fp-list li:has(> b:only-child), .fp-list li:not(:has(em)) { grid-template-columns: minmax(0, 1fr); }

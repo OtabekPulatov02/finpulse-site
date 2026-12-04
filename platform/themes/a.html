@@ -115,6 +115,8 @@ body.no-scroll .dz2, body.no-scroll .totop { opacity: 0; pointer-events: none; }
 [aria-invalid="true"] { border-color: var(--color-accent) !important; }
 
 /* design switcher v2: compact popover */
+.dz2.is-end { opacity: 0; pointer-events: none; }
+.dz2 { transition: opacity .2s ease; }
 .dz2 { position: fixed; z-index: 50; left: 16px; bottom: 16px; font-family: var(--font-body); font-size: 14px; }
 .dz2 > button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--dz-bg); color: var(--dz-ink); font-weight: 600; box-shadow: 0 12px 28px -12px var(--dz-shadow); }
 .dz2 > button svg { width: 14px; height: 14px; transition: transform .2s ease; }
@@ -163,6 +165,7 @@ footer li, footer a { overflow-wrap: break-word; hyphens: auto; }
 #fp-loader.out { opacity: 0; visibility: hidden; }
 #fp-loader > i { display: block; width: min(320px, 64vw); aspect-ratio: 1361 / 456; }
 html.fp-wait, html.fp-wait body { overflow: hidden; }
+@media (max-width: 40rem) { :is(footer, #contact) a:is([href^="tel:"], [href^="mailto:"], [href^="https://t.me"]) { display: inline-flex; align-items: center; min-height: 40px; } }
 
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 24px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; border: 1px solid transparent; transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease; }
@@ -301,7 +304,7 @@ input::placeholder, textarea::placeholder { color: var(--color-muted); opacity: 
 @media (max-width: 60rem) { .contact .container { grid-template-columns: minmax(0, 1fr); } form { grid-template-columns: minmax(0, 1fr); padding: 24px; } }
 
 /* footer */
-footer { background: var(--color-dark); color: var(--color-on-dark); padding: 72px 0 104px; }
+footer { background: var(--color-dark); color: var(--color-on-dark); padding: 72px 0 40px; }
 footer .top { display: grid; grid-template-columns: minmax(0, 4fr) repeat(3, minmax(0, 2.6fr)); gap: 40px; }
 footer .logo img { width: 160px; }
 footer .tag { margin-top: 16px; color: var(--color-on-dark-muted); font-size: 15px; }
@@ -420,13 +423,12 @@ footer { --lang-line: var(--color-dark-line); --lang-ink: var(--color-on-dark-mu
     <div class="container">
       <div class="sec-head">
         <h2 id="h-sol" data-i18n="a.sol">Пять направлений. Данные в основе.</h2>
-        <p>Финансы и консалтинг подключаются там, где усиливают результат проекта по данным, автоматизации или финтеху.</p>
       </div>
       <div class="dirs">
         <article class="lead">
           <span class="n">01, главное направление</span>
           <h3 data-i18n="dir.1">Данные и дата-аналитика</h3>
-          <p>Собираем данные из 1С, CRM, касс и банков в одно хранилище. Дашборды и отчёты обновляются сами.</p>
+          <p>1С, CRM, кассы и банки в одном хранилище. Отчёты обновляются сами.</p>
           <div>
             <div class="bars" aria-hidden="true"><i style="height:34%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:51%"></i><i style="height:47%"></i><i style="height:58%"></i><i style="height:55%"></i><i style="height:66%"></i><i style="height:63%"></i><i style="height:74%"></i><i style="height:81%"></i><i style="height:92%"></i></div>
             <div class="bars-cap" style="margin-top:10px"><span>KPI-дашборд, 12 месяцев</span><span>демо</span></div>
@@ -438,25 +440,25 @@ footer { --lang-line: var(--color-dark-line); --lang-ink: var(--color-on-dark-mu
           <article><span class="n">02</span><h3 data-i18n="dir.2">Автоматизация бизнес-процессов</h3><p>Интеграции систем, боты, ЭДО и RPA вместо ручного ввода и пересылки файлов.</p></article>
           <article><span class="n">03</span><h3 data-i18n="dir.3">Финтех-решения</h3><p>Платёжные и банковские интеграции, API, клиентские порталы под ключ.</p></article>
           <article><span class="n">04</span><h3 data-i18n="dir.4">Финансы и бухгалтерия</h3><p>Учёт на автомате, ИИ-ассистенты для первички, налоговый контроль ООО и ИП.</p></article>
-          <article><span class="n">05</span><h3 data-i18n="dir.5">Консалтинг и исследования</h3><p>ИТ, финтех, финансы, ведение и оптимизация бизнеса: аудит и дорожная карта.</p></article>
+          <article><span class="n">05</span><h3 data-i18n="dir.5">Консалтинг и исследования</h3><p>Аудит процессов и дорожная карта.</p></article>
         </div>
       </div>
     </div>
   </section>
 
   <section id="relocation" class="reg" aria-labelledby="h-reg" style="padding-top:0"><div class="container"><div class="reg-wrap">
-<div class="reg-side"><h2 id="h-reg" data-i18n="reg.title">Бизнес в Узбекистане под ключ</h2><p>Сопровождаем иностранных граждан и компании: от ПИНФЛ до статуса резидента IT Park и IT Card.</p><p class="reg-goal">Берём на себя документы и процедуры, чтобы вы занимались переездом и бизнесом.</p><a class="btn btn-primary" href="#contact">Обсудить регистрацию</a><p class="reg-note">Сроки и стоимость: [срок], [цена].</p></div>
-<ol class="reg-steps"><li class=""><span class="rn">Шаг 1</span><div><b>Персональный идентификационный номер</b><span class="rk">ПИНФЛ</span><p>Готовим документы и сопровождаем получение ПИНФЛ.</p></div></li><li class=""><span class="rn">Шаг 2</span><div><b>Доступ к госуслугам</b><span class="rk">id.egov.uz</span><p>Регистрируем в системе электронного правительства и настраиваем доступ к госуслугам.</p></div></li><li class="open"><span class="rn">Шаг 3</span><div><b>Регистрация юридического лица</b><span class="rk">Компания</span><p>Полное сопровождение создания компании.</p><ul class="bl"><li>Проверка и бронирование названия</li><li>Юридический адрес</li><li>Устав и решение учредителей</li><li>Документы для госрегистрации</li><li>Печать компании</li><li>Первые кадровые документы</li><li>Открытие банковского счёта</li></ul></div></li><li class="open"><span class="rn">Шаг 4</span><div><b>Статус резидента IT Park</b><span class="rk">IT Park</span><p>Готовим и подаём пакет, ведём общение с IT Park до результата.</p><ul class="bl"><li>Бизнес-план</li><li>Пакет документов и подача</li><li>Сопровождение регистрации</li><li>Ответы на запросы IT Park</li></ul></div></li><li class=""><span class="rn">Шаг 5</span><div><b>IT Card для вас и семьи</b><span class="rk">IT Card</span><p>Оформляем IT Card для заявителя и членов его семьи.</p></div></li></ol></div></div></section>
+<div class="reg-side"><h2 id="h-reg" data-i18n="reg.title">Бизнес в Узбекистане под ключ</h2><p>Сопровождаем иностранных граждан и компании: от ПИНФЛ до статуса резидента IT Park и IT Card.</p><a class="btn btn-primary" href="#contact">Обсудить регистрацию</a></div>
+<ol class="reg-steps"><li class=""><span class="rn">Шаг 1</span><div><b>Персональный идентификационный номер</b><span class="rk">ПИНФЛ</span><p>Документы и получение ПИНФЛ.</p></div></li><li class=""><span class="rn">Шаг 2</span><div><b>Доступ к госуслугам</b><span class="rk">id.egov.uz</span><p>Регистрация и доступ к госуслугам.</p></div></li><li class="open"><span class="rn">Шаг 3</span><div><b>Регистрация юридического лица</b><span class="rk">Компания</span><p>Полное сопровождение создания компании.</p><ul class="bl"><li>Проверка и бронирование названия</li><li>Юридический адрес</li><li>Устав и решение учредителей</li><li>Документы для госрегистрации</li><li>Печать компании</li><li>Первые кадровые документы</li><li>Открытие банковского счёта</li></ul></div></li><li class="open"><span class="rn">Шаг 4</span><div><b>Статус резидента IT Park</b><span class="rk">IT Park</span><p>Пакет, подача и общение с IT Park.</p><ul class="bl"><li>Бизнес-план</li><li>Пакет документов и подача</li><li>Сопровождение регистрации</li><li>Ответы на запросы IT Park</li></ul></div></li><li class=""><span class="rn">Шаг 5</span><div><b>IT Card для вас и семьи</b><span class="rk">IT Card</span><p>Для заявителя и членов семьи.</p></div></li></ol></div></div></section>
 
   <section aria-labelledby="h-proc" style="padding-top: 0">
     <div class="container">
       <div class="sec-head">
         <h2 id="h-proc">Одна заявка, и команда в работе</h2>
-        <p>Номер заявки приходит сразу. Дальше этапы, вопросы и документы видны в одном месте.</p>
+        <p>Номер заявки приходит сразу.</p>
       </div>
       <ol class="steps">
         <li><span>Шаг 1</span><b>Опишите задачу</b><p>Пара предложений и направление. Форма подскажет остальное.</p></li>
-        <li><span>Шаг 2</span><b>Получите номер</b><p>FP-… сразу после отправки, подтверждение на e-mail.</p></li>
+        <li><span>Шаг 2</span><b>Получите номер</b><p>Сразу после отправки.</p></li>
         <li><span>Шаг 3</span><b>Команда подключается</b><p>Аналитики, разработчики и финансисты под вашу задачу.</p></li>
         <li><span>Шаг 4</span><b>Видите результат</b><p>Этапы, документы и итог без лишних звонков.</p></li>
       </ol>
@@ -467,14 +469,12 @@ footer { --lang-line: var(--color-dark-line); --lang-ink: var(--color-on-dark-mu
     <div class="container">
       <div class="sec-head">
         <h2 id="h-cases" data-i18n="sec.cases">Кейсы и проекты</h2>
-        <p>Здесь будут реальные проекты: задача, решение и измеримый итог.</p>
       </div>
       <div class="cases">
         <article class="case"><div class="shot" data-slot="case-1">[скриншот проекта, 1200×900]</div><span class="t">Дата-аналитика</span><h3>[Название проекта]</h3><dl><dt>Клиент</dt><dd>[компания, отрасль]</dd><dt>Задача</dt><dd>[что нужно было решить]</dd><dt>Результат</dt><dd>[измеримый итог]</dd></dl></article>
         <article class="case"><div class="shot" data-slot="case-2">[скриншот проекта, 1200×900]</div><span class="t">Автоматизация</span><h3>[Название проекта]</h3><dl><dt>Клиент</dt><dd>[компания, отрасль]</dd><dt>Задача</dt><dd>[что нужно было решить]</dd><dt>Результат</dt><dd>[измеримый итог]</dd></dl></article>
         <article class="case"><div class="shot" data-slot="case-3">[скриншот проекта, 1200×900]</div><span class="t">Финтех</span><h3>[Название проекта]</h3><dl><dt>Клиент</dt><dd>[компания, отрасль]</dd><dt>Задача</dt><dd>[что нужно было решить]</dd><dt>Результат</dt><dd>[измеримый итог]</dd></dl></article>
       </div>
-      <p class="note">Кейсы публикуются только с согласия клиентов.</p>
     </div>
   </section>
 
@@ -482,7 +482,6 @@ footer { --lang-line: var(--color-dark-line); --lang-ink: var(--color-on-dark-mu
     <div class="container">
       <div class="sec-head">
         <h2 id="h-trust" data-i18n="sec.trust">Нам доверяют</h2>
-        <p>Логотипы и отзывы появятся после согласования с клиентами.</p>
       </div>
       <ul class="logos"><li>[логотип клиента]</li><li>[логотип клиента]</li><li>[логотип клиента]</li><li>[логотип клиента]</li><li>[логотип клиента]</li><li>[логотип клиента]</li></ul>
       <div class="quotes">
@@ -496,7 +495,7 @@ footer { --lang-line: var(--color-dark-line); --lang-ink: var(--color-on-dark-mu
     <div class="container">
       <div>
         <h2 id="h-contact" data-i18n="a.cta">Ваш бизнес. Наш пульс.</h2>
-        <p class="lede">Заявка займёт около трёх минут. Номер FP-… приходит сразу после отправки.</p>
+        <p class="lede">Ответим в рабочее время.</p>
         <dl>
           <dt>Телефон</dt><dd><a href="tel:+998555005999">+998 555 005 999</a></dd>
           <dt>E-mail</dt><dd><a href="mailto:info@finpulse.uz">info@finpulse.uz</a></dd>

@@ -120,7 +120,8 @@ document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && 
   const onScroll = () => {
     const y = scrollY, h = doc.scrollHeight - innerHeight;
     bar.style.transform = `scaleX(${h > 0 ? Math.min(1, y / h) : 0})`;
-    top.classList.toggle("is-on", y > innerHeight * 1.2);
+    top.classList.toggle("is-on", y > innerHeight * 1.2 && h - y > 140);
+    const dz = document.querySelector(".dz2"); if (dz) dz.classList.toggle("is-end", h - y < 140);
     if (hdr && !(sheet && sheet.classList.contains("is-open"))) {
       hdr.classList.toggle("is-scrolled", y > 8);
       const hide = y > lastY && y > 320;

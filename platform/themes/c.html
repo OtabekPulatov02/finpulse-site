@@ -113,6 +113,8 @@ body.no-scroll .dz2, body.no-scroll .totop { opacity: 0; pointer-events: none; }
 [aria-invalid="true"] { border-color: var(--color-accent) !important; }
 
 /* design switcher v2: compact popover */
+.dz2.is-end { opacity: 0; pointer-events: none; }
+.dz2 { transition: opacity .2s ease; }
 .dz2 { position: fixed; z-index: 50; left: 16px; bottom: 16px; font-family: var(--font-body); font-size: 14px; }
 .dz2 > button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--dz-bg); color: var(--dz-ink); font-weight: 600; box-shadow: 0 12px 28px -12px var(--dz-shadow); }
 .dz2 > button svg { width: 14px; height: 14px; transition: transform .2s ease; }
@@ -161,6 +163,7 @@ footer li, footer a { overflow-wrap: break-word; hyphens: auto; }
 #fp-loader.out { opacity: 0; visibility: hidden; }
 #fp-loader > i { display: block; width: min(320px, 64vw); aspect-ratio: 1361 / 456; }
 html.fp-wait, html.fp-wait body { overflow: hidden; }
+@media (max-width: 40rem) { :is(footer, #contact) a:is([href^="tel:"], [href^="mailto:"], [href^="https://t.me"]) { display: inline-flex; align-items: center; min-height: 40px; } }
 
 h1, h2, h3 { font-weight: 400; }
 .btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 28px; border-radius: 2px; background: var(--color-ink); color: var(--color-on-ink); text-decoration: none; font-weight: 500; font-size: 16px; transition: background-color .18s ease, transform .18s ease; }
@@ -247,7 +250,7 @@ section { padding: 128px 0; }
 .talk dd { font-family: var(--font-display); font-size: 28px; }
 @media (max-width: 60rem) { .talk { grid-template-columns: minmax(0, 1fr); } }
 
-footer { background: var(--color-band); padding: 72px 0 112px; }
+footer { background: var(--color-band); padding: 72px 0 40px; }
 footer .top { display: grid; grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2.4fr)); gap: var(--gap); }
 footer .logo img { width: 160px; }
 footer .tag { margin-top: 16px; font-family: var(--font-display); font-size: 22px; max-width: 16ch; }
@@ -321,31 +324,31 @@ footer .legal { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(-
   <section aria-labelledby="h-about">
     <div class="container kicker">
       <h2 id="h-about">О компании</h2>
-      <p class="statement" data-scrub data-sr>FinPulse объединяет данные, автоматизацию и финтех-решения. Финансовая экспертиза встроена в каждый проект: от аналитики до ИИ-ассистентов.</p>
+      <p class="statement" data-scrub data-sr>Данные, автоматизация и финтех с финансовой экспертизой внутри.</p>
     </div>
   </section>
 
   <section id="solutions" aria-labelledby="h-sol" style="padding-top:0">
     <div class="container">
-      <div class="toc-head"><h2 id="h-sol" data-i18n="c.sol">Направления</h2><p>В порядке приоритета. Каждое можно заказать отдельно или вместе.</p></div>
+      <div class="toc-head"><h2 id="h-sol" data-i18n="c.sol">Направления</h2></div>
       <ol class="toc">
-        <li class="main"><span class="n num">01</span><h3 data-i18n="dir.1">Данные и дата-аналитика</h3><div><p>Сбор, очистка и структурирование данных, хранилища, KPI-дашборды и регулярная отчётность для решений.</p><p class="get">Единый источник правды по продажам, финансам и операциям. Дашборды обновляются сами.</p><p class="tags">ETL, хранилища, BI-дашборды, прогнозы</p></div></li>
+        <li class="main"><span class="n num">01</span><h3 data-i18n="dir.1">Данные и дата-аналитика</h3><div><p>Хранилища, KPI-дашборды и отчётность, которые обновляются сами.</p><p class="tags">ETL, хранилища, BI-дашборды, прогнозы</p></div></li>
         <li><span class="n num">02</span><h3 data-i18n="dir.2">Автоматизация бизнес-процессов</h3><div><p>Интеграции систем, боты, электронный документооборот и RPA вместо ручного ввода.</p><p class="tags">Интеграции, боты, ЭДО, RPA</p></div></li>
-        <li><span class="n num">03</span><h3 data-i18n="dir.3">Финтех-решения</h3><div><p>Платёжные и банковские интеграции, API, клиентские порталы и финансовые продукты под ключ.</p><p class="tags">Платежи, API, порталы</p></div></li>
-        <li><span class="n num">04</span><h3 data-i18n="dir.4">Финансы и бухгалтерия</h3><div><p>Учёт и отчётность на автомате, ИИ-ассистенты для финансовых задач, налоговый контроль ООО и ИП.</p><p class="tags">Учёт на автомате, ИИ-ассистенты, ОСН, УСН, ИП</p></div></li>
-        <li><span class="n num">05</span><h3 data-i18n="dir.5">Консалтинг и исследования</h3><div><p>ИТ, финтех, финансы и бухгалтерия, ведение и оптимизация бизнеса: аудит, исследования рынка, дорожные карты.</p><p class="tags">Аудит процессов, исследования, дорожные карты</p></div></li>
+        <li><span class="n num">03</span><h3 data-i18n="dir.3">Финтех-решения</h3><div><p>Платёжные интеграции, API, клиентские порталы под ключ.</p><p class="tags">Платежи, API, порталы</p></div></li>
+        <li><span class="n num">04</span><h3 data-i18n="dir.4">Финансы и бухгалтерия</h3><div><p>Учёт на автомате, ИИ-ассистенты, налоговый контроль ООО и ИП.</p><p class="tags">Учёт на автомате, ИИ-ассистенты, ОСН, УСН, ИП</p></div></li>
+        <li><span class="n num">05</span><h3 data-i18n="dir.5">Консалтинг и исследования</h3><div><p>Аудит процессов, исследования рынка, дорожные карты.</p><p class="tags">Аудит процессов, исследования, дорожные карты</p></div></li>
       </ol>
     </div>
   </section>
 
   <section id="relocation" aria-labelledby="h-reg" style="padding-top:0"><div class="container">
 <div class="toc-head"><h2 id="h-reg" data-i18n="reg.title">Бизнес в Узбекистане под ключ</h2><p>Сопровождаем иностранных граждан и компании: от ПИНФЛ до статуса резидента IT Park и IT Card.</p></div>
-<ol class="toc reg-toc"><li><span class="n num">1</span><div><h3>Персональный идентификационный номер</h3><span class="rk">ПИНФЛ</span></div><div><p>Готовим документы и сопровождаем получение ПИНФЛ.</p></div></li><li><span class="n num">2</span><div><h3>Доступ к госуслугам</h3><span class="rk">id.egov.uz</span></div><div><p>Регистрируем в системе электронного правительства и настраиваем доступ к госуслугам.</p></div></li><li><span class="n num">3</span><div><h3>Регистрация юридического лица</h3><span class="rk">Компания</span></div><div><p>Полное сопровождение создания компании.</p><ul class="bl"><li>Проверка и бронирование названия</li><li>Юридический адрес</li><li>Устав и решение учредителей</li><li>Документы для госрегистрации</li><li>Печать компании</li><li>Первые кадровые документы</li><li>Открытие банковского счёта</li></ul></div></li><li><span class="n num">4</span><div><h3>Статус резидента IT Park</h3><span class="rk">IT Park</span></div><div><p>Готовим и подаём пакет, ведём общение с IT Park до результата.</p><ul class="bl"><li>Бизнес-план</li><li>Пакет документов и подача</li><li>Сопровождение регистрации</li><li>Ответы на запросы IT Park</li></ul></div></li><li><span class="n num">5</span><div><h3>IT Card для вас и семьи</h3><span class="rk">IT Card</span></div><div><p>Оформляем IT Card для заявителя и членов его семьи.</p></div></li></ol>
-<div class="reg-end"><p class="reg-quote">«Берём на себя документы и процедуры, чтобы вы занимались переездом и бизнесом.»</p><div><a class="btn" href="#contact">Обсудить регистрацию</a><p class="reg-note">Сроки и стоимость: [срок], [цена].</p></div></div></div></section>
+<ol class="toc reg-toc"><li><span class="n num">1</span><div><h3>Персональный идентификационный номер</h3><span class="rk">ПИНФЛ</span></div><div><p>Документы и получение ПИНФЛ.</p></div></li><li><span class="n num">2</span><div><h3>Доступ к госуслугам</h3><span class="rk">id.egov.uz</span></div><div><p>Регистрация и доступ к госуслугам.</p></div></li><li><span class="n num">3</span><div><h3>Регистрация юридического лица</h3><span class="rk">Компания</span></div><div><p>Полное сопровождение создания компании.</p><ul class="bl"><li>Проверка и бронирование названия</li><li>Юридический адрес</li><li>Устав и решение учредителей</li><li>Документы для госрегистрации</li><li>Печать компании</li><li>Первые кадровые документы</li><li>Открытие банковского счёта</li></ul></div></li><li><span class="n num">4</span><div><h3>Статус резидента IT Park</h3><span class="rk">IT Park</span></div><div><p>Пакет, подача и общение с IT Park.</p><ul class="bl"><li>Бизнес-план</li><li>Пакет документов и подача</li><li>Сопровождение регистрации</li><li>Ответы на запросы IT Park</li></ul></div></li><li><span class="n num">5</span><div><h3>IT Card для вас и семьи</h3><span class="rk">IT Card</span></div><div><p>Для заявителя и членов семьи.</p></div></li></ol>
+<div class="reg-end"><p class="reg-quote">«»</p><div><a class="btn" href="#contact">Обсудить регистрацию</a></div></div></div></section>
 
   <section id="cases" class="band" aria-labelledby="h-cases">
     <div class="container">
-      <div class="toc-head"><h2 id="h-cases" data-i18n="c.port">Портфолио</h2><p>Кейсы публикуются только с согласия клиентов.</p></div>
+      <div class="toc-head"><h2 id="h-cases" data-i18n="c.port">Портфолио</h2></div>
       <div class="port">
         <article class="pc big"><div class="ph" data-slot="case-main">[фото или скриншот проекта, 1600×1100]</div><span class="t">Дата-аналитика</span><h3>[Название проекта]</h3><p>[Клиент, отрасль]. [Задача в одном предложении.] [Измеримый результат.]</p></article>
         <div class="two">
@@ -384,7 +387,7 @@ footer .legal { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(-
   <section id="contact" aria-labelledby="h-talk">
     <div class="container">
       <div class="talk">
-        <div><h2 id="h-talk" data-i18n="c.cta">Начнём с разговора</h2><p class="lede">Опишите задачу в двух предложениях. Номер заявки придёт сразу, план приходит после брифа.</p><a class="btn" href="mailto:info@finpulse.uz" data-i18n="cta.request">Отправить заявку</a></div>
+        <div><h2 id="h-talk" data-i18n="c.cta">Начнём с разговора</h2><p class="lede">Опишите задачу в двух предложениях, пришлём план.</p><a class="btn" href="mailto:info@finpulse.uz" data-i18n="cta.request">Отправить заявку</a></div>
         <dl><dt>Телефон</dt><dd><a href="tel:+998555005999">+998 555 005 999</a></dd><dt>E-mail</dt><dd><a href="mailto:info@finpulse.uz">info@finpulse.uz</a></dd><dt>Офис</dt><dd>Ташкент, ул. Ниёзбек йули, 2А</dd></dl>
       </div>
     </div>

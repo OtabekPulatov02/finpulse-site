@@ -54,10 +54,10 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         </aside>
         <div className="main">
           <header className="top">
-            <div id="top-slot" />
             <div className="sp" />
             <Link className="chip-theme" href="/admin/themes" title="Активный шаблон сайта"><b>{slug.toUpperCase()}</b>Активна тема «{t.name}»</Link>
             <a className="btn sm ghost" href="/" target="_blank" rel="noopener"><I.ext />Сайт</a>
+            <form action={logout} className="me-m"><button className="btn sm" type="submit">Выйти</button></form>
           </header>
           <main className="content" id="main">{children}</main>
         </div>

@@ -4,6 +4,7 @@ import path from "node:path";
 import { parse, HTMLElement } from "node-html-parser";
 import type { L3, SiteData, Plan, Service } from "@/lib/site-data";
 import { LEAD_URL } from "@/lib/env";
+import { walkTexts, applyLayout, ensureIds, type Layout } from "@/lib/theme-texts";
 
 export const THEME_SLUGS = ["a", "b", "c", "d", "e", "f", "g", "h"] as const;
 const DARK_THEMES = new Set(["b"]);
@@ -65,18 +66,24 @@ function pricingHtml(d: SiteData, slug: string, dict: Dict) {
 <h3 ${key(`${b}.name`, p.name)}>${esc(name)}</h3><p class="fp-price">${pr}</p><ul class="fp-feat">${feats}</ul>${l3(p.note) ? `<p class="fp-note" ${key(`${b}.note`, p.note)}>${esc(l3(p.note))}</p>` : ""}
 <a class="fp-btn" href="#contact" data-fp-lead="${esc(name)}" ${key(`${b}.cta`, l3(p.cta) ? p.cta : { ru: "Выбрать тариф", uz: "Tarifni tanlash", en: "Choose plan" })}>${esc(l3(p.cta) || "Выбрать тариф")}</a></article>`;
   };
-  const svc = (x: Service) => {
+  const svc = (x: Service, showPrice = true) => {
     const b = `db.svc.${x.id}`;
     const sum = l3(x.summary);
-    return `<li><b ${key(`${b}.t`, x.title)}>${esc(l3(x.title))}</b>${price(x, x.price_unit && l3(x.price_unit) ? x.price_unit : null, "UZS", b)}${sum ? `<p ${key(`${b}.s`, x.summary)}>${esc(sum)}</p>` : ""}</li>`;
+    return `<li><b ${key(`${b}.t`, x.title)}>${esc(l3(x.title))}</b>${showPrice ? price(x, x.price_unit && l3(x.price_unit) ? x.price_unit : null, "UZS", b) : ""}${sum ? `<p ${key(`${b}.s`, x.summary)}>${esc(sum)}</p>` : ""}</li>`;
   };
   const extra = d.services.filter((x) => x.category === "extra");
+  // a list where nothing has a price says "on request" once, not on every line
+  const list = (arr: Service[], title: string) => {
+    const priced = arr.some((x) => x.price != null);
+    return `<div><h3>${title}</h3>${priced ? "" : `<p class="fp-req" data-i18n="pricing.all_request">${esc(dict["pricing.all_request"]?.[0] || "Стоимость по запросу")}</p>`}<ul class="fp-list">${arr.map((x) => svc(x, priced)).join("")}</ul></div>`;
+  };
+  if (!dict["pricing.all_request"]) dict["pricing.all_request"] = ["Стоимость по запросу", "Narxi so‘rov bo‘yicha", "Price on request"];
   const reloc = s.show_relocation === false ? [] : d.services.filter((x) => x.category === "relocation");
   if (!dict["pricing.popular"]) dict["pricing.popular"] = ["Чаще выбирают", "Ko‘p tanlanadi", "Most chosen"];
   return `<section id="pricing" class="fp-pricing" aria-labelledby="h-pricing"><div class="container">
 <h2 id="h-pricing">${T("pricing.title", "Тарифы на бухгалтерское сопровождение")}</h2><p class="fp-lede">${T("pricing.lede", "")}</p>
 ${d.plans.length ? `<div class="fp-plans">${d.plans.map(plan).join("")}</div>` : ""}
-${extra.length || reloc.length ? `<div class="fp-extra">${extra.length ? `<div><h3>${T("pricing.extra", "Дополнительные услуги")}</h3><ul class="fp-list">${extra.map(svc).join("")}</ul></div>` : ""}${reloc.length ? `<div><h3>${T("pricing.reloc", "Регистрация бизнеса")}</h3><ul class="fp-list">${reloc.map(svc).join("")}</ul></div>` : ""}</div>` : ""}
+${extra.length || reloc.length ? `<div class="fp-extra">${extra.length ? list(extra, T("pricing.extra", "Дополнительные услуги")) : ""}${reloc.length ? list(reloc, T("pricing.reloc", "Регистрация бизнеса")) : ""}</div>` : ""}
 </div></section>`;
 }
 
@@ -92,20 +99,13 @@ function faqHtml(d: SiteData, slug: string, dict: Dict) {
   return `<section id="faq" class="fp-faq" aria-labelledby="h-fpfaq"><div class="container"><h2 id="h-fpfaq" data-i18n="faq.title">${esc(dict["faq.title"][0])}</h2><div class="fp-qa">${items}</div></div></section>`;
 }
 
-export async function renderTheme(d: SiteData, slug: string, opts: { preview?: boolean; origin: string }) {
-  let html = await template(slug);
-  const dict: Dict = { ...d.i18n };
+export async function renderTheme(d: SiteData, slug: string, opts: { preview?: boolean; origin: string; embed?: boolean }) {
+  const html = await template(slug);
+  // only this theme's per-line overrides travel to the browser
+  const dict: Dict = Object.fromEntries(Object.entries(d.i18n).filter(([k]) => !k.startsWith("x.") || k.startsWith(`x.${slug}.`)));
   const c = d.contacts;
 
-  // shared contacts, edited once in the admin
-  if (c.phone) html = html.replaceAll("tel:+998555005999", `tel:${phoneHref(c.phone)}`).replaceAll("+998 555 005 999", esc(c.phone));
-  if (c.email) html = html.replaceAll("info@finpulse.uz", esc(c.email));
-  const addr = l3(c.address);
-  if (addr) html = html.replaceAll("Ташкент, ул. Ниёзбек йули, 2А", esc(addr));
-  html = html.replaceAll("[Telegram]", tgLink(c.telegram)).replaceAll("[@username]", tgLink(c.telegram));
-
   const root = parse(html, { comment: true, blockTextElements: { script: true, style: true, noscript: true } });
-  const head = root.querySelector("head")!;
 
   // SEO
   const title = l3(d.settings.seo?.title as L3 | string);
@@ -115,6 +115,15 @@ export async function renderTheme(d: SiteData, slug: string, opts: { preview?: b
 
   // DB translations override template text (ru server-side; uz/en switch on the client)
   root.querySelectorAll("[data-i18n]").forEach((el) => { const r = dict[el.getAttribute("data-i18n")!]; if (r && r[0] && !el.querySelector("*")) el.set_content(esc(r[0])); });
+
+  ensureIds(root);
+  // any other line of the theme: keyed by its original wording, overridable per theme from the admin
+  walkTexts(root, slug, (el, it) => {
+    el.setAttribute("data-i18n", it.key);
+    const ov = dict[it.key];
+    if (ov && (ov[0] || ov[1] || ov[2])) { dict[it.key] = [ov[0] || it.text, ov[1], ov[2]]; if (ov[0]) el.set_content(esc(ov[0])); }
+    else delete dict[it.key];
+  });
 
   // pricing: nav link + section before #contact
   const pricing = pricingHtml(d, slug, dict);
@@ -140,8 +149,12 @@ export async function renderTheme(d: SiteData, slug: string, opts: { preview?: b
     else root.querySelector("#contact")?.insertAdjacentHTML("beforebegin", faq);
   }
 
-  // theme banner
   const th = d.themes.find((t) => t.slug === slug);
+  // per-theme section order and visibility
+  applyLayout(root, (th?.settings as { layout?: Layout } | undefined)?.layout);
+  if ((th?.settings as { layout?: Layout } | undefined)?.layout?.hidden?.includes("pricing")) root.querySelector('[href="#pricing"][data-i18n="nav.pricing"]')?.remove();
+
+  // theme banner
   const bn = th?.settings?.banner;
   let bannerHtml = "";
   if (bn?.enabled && l3(bn.text)) {
@@ -152,7 +165,7 @@ export async function renderTheme(d: SiteData, slug: string, opts: { preview?: b
 
   // loader
   let loaderHtml = "";
-  if (d.loader && d.settings.loader_mode !== "off") {
+  if (d.loader && d.settings.loader_mode !== "off" && !opts.embed) {
     const variant = th?.settings?.loader_variant ?? (DARK_THEMES.has(slug) ? "light" : "dark");
     const anim = (variant === "light" ? d.loader.light : d.loader.dark) ?? (await builtinLoader(d.loader.slug, variant)) ?? (await builtinLoader("silk", variant));
     loaderHtml = `<div id="fp-loader" data-theme="${variant}" role="status" aria-live="polite" aria-busy="true" aria-label="Загрузка страницы"><i aria-hidden="true"></i></div>` +
@@ -167,7 +180,12 @@ export async function renderTheme(d: SiteData, slug: string, opts: { preview?: b
     .replace("<!--FP:HEAD-->", headExtra)
     .replace("<!--FP:LOADER-->", loaderHtml + bannerHtml)
     .replace("<!--FP:DATA-->", `<script>window.FP_DATA=${safeJson(data)}</script>`);
-  if (!head) out = out;
+  // shared contacts, edited once in the admin
+  if (c.phone) out = out.replaceAll("tel:+998555005999", `tel:${phoneHref(c.phone)}`).replaceAll("+998 555 005 999", esc(c.phone));
+  if (c.email) out = out.replaceAll("info@finpulse.uz", esc(c.email));
+  const addr = l3(c.address);
+  if (addr) out = out.replaceAll("Ташкент, ул. Ниёзбек йули, 2А", esc(addr));
+  out = out.replaceAll("[Telegram]", tgLink(c.telegram)).replaceAll("[@username]", tgLink(c.telegram));
   // every executable inline/external script gets the per-request nonce
   out = out.replace(/<script(?![^>]*type="application\/(?:ld\+)?json")/g, '<script nonce="__NONCE__"');
   return out;

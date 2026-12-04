@@ -25,7 +25,11 @@ export const CAN = {
 export type Cap = keyof typeof CAN;
 export const can = (s: Pick<Staff, "role">, cap: Cap) => (CAN[cap] as Role[]).includes(s.role);
 
+// Local visual QA only: `FP_DEV_MOCK=1 next dev`. Never active in production builds; data access still goes through RLS as anon.
+const MOCK = process.env.NODE_ENV === "development" && process.env.FP_DEV_MOCK === "1" && !process.env.VERCEL;
+
 export const getStaff = cache(async (): Promise<Staff | null> => {
+  if (MOCK) return { id: "00000000-0000-0000-0000-000000000000", full_name: "Отабек", login: "otabek", role: "owner", is_active: true, must_change_password: false, email: null };
   const sb = await supabaseServer();
   const { data: u } = await sb.auth.getUser();
   if (!u.user) return null;

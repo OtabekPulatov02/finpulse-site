@@ -114,6 +114,8 @@ body.no-scroll .dz2, body.no-scroll .totop { opacity: 0; pointer-events: none; }
 [aria-invalid="true"] { border-color: var(--color-accent) !important; }
 
 /* design switcher v2: compact popover */
+.dz2.is-end { opacity: 0; pointer-events: none; }
+.dz2 { transition: opacity .2s ease; }
 .dz2 { position: fixed; z-index: 50; left: 16px; bottom: 16px; font-family: var(--font-body); font-size: 14px; }
 .dz2 > button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--dz-bg); color: var(--dz-ink); font-weight: 600; box-shadow: 0 12px 28px -12px var(--dz-shadow); }
 .dz2 > button svg { width: 14px; height: 14px; transition: transform .2s ease; }
@@ -162,6 +164,7 @@ footer li, footer a { overflow-wrap: break-word; hyphens: auto; }
 #fp-loader.out { opacity: 0; visibility: hidden; }
 #fp-loader > i { display: block; width: min(320px, 64vw); aspect-ratio: 1361 / 456; }
 html.fp-wait, html.fp-wait body { overflow: hidden; }
+@media (max-width: 40rem) { :is(footer, #contact) a:is([href^="tel:"], [href^="mailto:"], [href^="https://t.me"]) { display: inline-flex; align-items: center; min-height: 40px; } }
 
 body { font-weight: 500; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; border: 2px solid transparent; transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease; }
@@ -277,7 +280,7 @@ input::placeholder, textarea::placeholder { color: var(--color-muted); opacity: 
 [data-result] { min-height: 1lh; font-size: 14px; color: var(--color-accent-ink); }
 @media (max-width: 60rem) { .req { grid-template-columns: minmax(0, 1fr); } form { padding: 24px; } .two { grid-template-columns: minmax(0, 1fr); } .req .pic .over { left: 24px; top: 28px; } }
 
-footer { background: var(--color-surface); border-top: 4px solid var(--color-accent); padding: 64px 0 112px; }
+footer { background: var(--color-surface); border-top: 4px solid var(--color-accent); padding: 64px 0 40px; }
 footer .top { display: grid; grid-template-columns: minmax(0, 4fr) repeat(3, minmax(0, 2.6fr)); gap: 32px; }
 footer .logo img { width: 170px; }
 footer .tag { margin-top: 16px; color: var(--color-muted); }
@@ -367,27 +370,27 @@ footer .bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(
 
   <section id="solutions" aria-labelledby="h-sol">
     <div class="container">
-      <div class="sh"><h2 id="h-sol" data-i18n="d.sol">Что мы делаем</h2><p>Пять направлений в порядке приоритета. Финансы и консалтинг усиливают проекты по данным и автоматизации.</p></div>
+      <div class="sh"><h2 id="h-sol" data-i18n="d.sol">Что мы делаем</h2></div>
       <div class="rows">
-        <article class="r main" id="d1"><div class="hd"><span class="n">01, главное направление</span><h3><span data-i18n="dir.1">Данные и дата-аналитика</span></h3></div><div><p>Сбор, очистка и структурирование данных, хранилища, KPI-дашборды и регулярная отчётность. Единый источник правды по продажам, финансам и операциям.</p><p class="tg">Хранилища, дашборды, прогнозы</p><a class="btn" href="#contact">Запросить аналитику</a></div></article>
-        <article class="r" id="d2"><div class="hd"><span class="n">02</span><h3><span data-i18n="dir.2">Автоматизация бизнес-процессов</span></h3></div><div><p>Убираем ручной ввод и пересылку файлов: интеграции систем, боты, ЭДО, RPA.</p><p class="tg">Интеграции, боты, ЭДО, RPA</p></div></article>
-        <article class="r" id="d3"><div class="hd"><span class="n">03</span><h3><span data-i18n="dir.3">Финтех-решения</span></h3></div><div><p>Платёжные и банковские интеграции, API, клиентские порталы и продукты под ключ.</p><p class="tg">Платежи, API, порталы</p></div></article>
-        <article class="r" id="d4"><div class="hd"><span class="n">04</span><h3><span data-i18n="dir.4">Финансы и бухгалтерия</span></h3></div><div><p>Учёт на автомате, ИИ-ассистенты для финансовых задач, налоговый контроль ООО и ИП.</p><p class="tg">Учёт на автомате, ИИ-ассистенты, ОСН, УСН, ИП</p></div></article>
-        <article class="r" id="d5"><div class="hd"><span class="n">05</span><h3><span data-i18n="dir.5">Консалтинг и исследования</span></h3></div><div><p>ИТ, финтех, финансы и бухгалтерия, ведение и оптимизация бизнеса: аудит, исследования, дорожные карты.</p><p class="tg">Аудит, исследования, дорожные карты</p></div></article>
+        <article class="r main" id="d1"><div class="hd"><span class="n">01, главное направление</span><h3><span data-i18n="dir.1">Данные и дата-аналитика</span></h3></div><div><p>Хранилища, KPI-дашборды и отчётность, которые обновляются сами.</p><p class="tg">Хранилища, дашборды, прогнозы</p><a class="btn" href="#contact">Запросить аналитику</a></div></article>
+        <article class="r" id="d2"><div class="hd"><span class="n">02</span><h3><span data-i18n="dir.2">Автоматизация бизнес-процессов</span></h3></div><div><p>Интеграции, боты, ЭДО и RPA вместо ручного ввода.</p><p class="tg">Интеграции, боты, ЭДО, RPA</p></div></article>
+        <article class="r" id="d3"><div class="hd"><span class="n">03</span><h3><span data-i18n="dir.3">Финтех-решения</span></h3></div><div><p>Платёжные интеграции, API, клиентские порталы под ключ.</p><p class="tg">Платежи, API, порталы</p></div></article>
+        <article class="r" id="d4"><div class="hd"><span class="n">04</span><h3><span data-i18n="dir.4">Финансы и бухгалтерия</span></h3></div><div><p>Учёт на автомате, ИИ-ассистенты, налоговый контроль ООО и ИП.</p><p class="tg">Учёт на автомате, ИИ-ассистенты, ОСН, УСН, ИП</p></div></article>
+        <article class="r" id="d5"><div class="hd"><span class="n">05</span><h3><span data-i18n="dir.5">Консалтинг и исследования</span></h3></div><div><p>Аудит процессов, исследования рынка, дорожные карты.</p><p class="tg">Аудит, исследования, дорожные карты</p></div></article>
       </div>
     </div>
   </section>
 
   <section id="relocation" class="reg" aria-labelledby="h-reg"><div class="container">
-<div class="reg-card"><div class="reg-head"><h2 id="h-reg" data-i18n="reg.title">Бизнес в Узбекистане под ключ</h2><p>Сопровождаем иностранных граждан и компании: от ПИНФЛ до статуса резидента IT Park и IT Card.</p><a class="btn btn-white" href="#contact" data-magnetic>Обсудить регистрацию</a><small>Сроки и стоимость: [срок], [цена].</small></div>
-<ol class="reg-list"><li><span class="rn" aria-hidden="true">1</span><div><span class="rk">ПИНФЛ</span><b>Персональный идентификационный номер</b><p>Готовим документы и сопровождаем получение ПИНФЛ.</p></div></li><li><span class="rn" aria-hidden="true">2</span><div><span class="rk">id.egov.uz</span><b>Доступ к госуслугам</b><p>Регистрируем в системе электронного правительства и настраиваем доступ к госуслугам.</p></div></li><li><span class="rn" aria-hidden="true">3</span><div><span class="rk">Компания</span><b>Регистрация юридического лица</b><p>Полное сопровождение создания компании.</p><ul class="bl"><li>Проверка и бронирование названия</li><li>Юридический адрес</li><li>Устав и решение учредителей</li><li>Документы для госрегистрации</li><li>Печать компании</li><li>Первые кадровые документы</li><li>Открытие банковского счёта</li></ul></div></li><li><span class="rn" aria-hidden="true">4</span><div><span class="rk">IT Park</span><b>Статус резидента IT Park</b><p>Готовим и подаём пакет, ведём общение с IT Park до результата.</p><ul class="bl"><li>Бизнес-план</li><li>Пакет документов и подача</li><li>Сопровождение регистрации</li><li>Ответы на запросы IT Park</li></ul></div></li><li><span class="rn" aria-hidden="true">5</span><div><span class="rk">IT Card</span><b>IT Card для вас и семьи</b><p>Оформляем IT Card для заявителя и членов его семьи.</p></div></li></ol></div></div></section>
+<div class="reg-card"><div class="reg-head"><h2 id="h-reg" data-i18n="reg.title">Бизнес в Узбекистане под ключ</h2><p>Сопровождаем иностранных граждан и компании: от ПИНФЛ до статуса резидента IT Park и IT Card.</p><a class="btn btn-white" href="#contact" data-magnetic>Обсудить регистрацию</a></div>
+<ol class="reg-list"><li><span class="rn" aria-hidden="true">1</span><div><span class="rk">ПИНФЛ</span><b>Персональный идентификационный номер</b><p>Документы и получение ПИНФЛ.</p></div></li><li><span class="rn" aria-hidden="true">2</span><div><span class="rk">id.egov.uz</span><b>Доступ к госуслугам</b><p>Регистрация и доступ к госуслугам.</p></div></li><li><span class="rn" aria-hidden="true">3</span><div><span class="rk">Компания</span><b>Регистрация юридического лица</b><p>Полное сопровождение создания компании.</p><ul class="bl"><li>Проверка и бронирование названия</li><li>Юридический адрес</li><li>Устав и решение учредителей</li><li>Документы для госрегистрации</li><li>Печать компании</li><li>Первые кадровые документы</li><li>Открытие банковского счёта</li></ul></div></li><li><span class="rn" aria-hidden="true">4</span><div><span class="rk">IT Park</span><b>Статус резидента IT Park</b><p>Пакет, подача и общение с IT Park.</p><ul class="bl"><li>Бизнес-план</li><li>Пакет документов и подача</li><li>Сопровождение регистрации</li><li>Ответы на запросы IT Park</li></ul></div></li><li><span class="rn" aria-hidden="true">5</span><div><span class="rk">IT Card</span><b>IT Card для вас и семьи</b><p>Для заявителя и членов семьи.</p></div></li></ol></div></div></section>
 
   <section aria-labelledby="h-proc" style="padding-top:0">
     <div class="container">
-      <div class="sh"><h2 id="h-proc">Как начать</h2><p>Заявка займёт около трёх минут. Документы можно приложить позже.</p></div>
+      <div class="sh"><h2 id="h-proc">Как начать</h2><p>Документы можно приложить позже.</p></div>
       <ol class="steps">
         <li><span class="n" aria-hidden="true">1</span><b>Опишите задачу</b><p>Направление и пара предложений о цели.</p></li>
-        <li><span class="n" aria-hidden="true">2</span><b>Получите номер</b><p>FP-… сразу после отправки, копия на e-mail.</p></li>
+        <li><span class="n" aria-hidden="true">2</span><b>Получите номер</b><p>Сразу после отправки.</p></li>
         <li><span class="n" aria-hidden="true">3</span><b>Команда подключается</b><p>Аналитики, разработчики и финансисты под задачу.</p></li>
         <li><span class="n" aria-hidden="true">4</span><b>Видите результат</b><p>Этапы, документы и итог без лишних звонков.</p></li>
       </ol>
@@ -396,7 +399,7 @@ footer .bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(
 
   <section id="cases" aria-labelledby="h-cases" style="padding-top:0">
     <div class="container">
-      <div class="sh"><h2 id="h-cases" data-i18n="sec.cases">Кейсы и проекты</h2><p>Кейсы публикуются только с согласия клиентов.</p></div>
+      <div class="sh"><h2 id="h-cases" data-i18n="sec.cases">Кейсы и проекты</h2></div>
       <div class="cases">
         <article class="case"><div class="shot" data-slot="case-1">[скриншот проекта, 1000×800]</div><span class="t">Дата-аналитика</span><h3>[Название проекта]</h3><p>[Клиент, отрасль]. [Задача]. [Измеримый результат].</p></article>
         <article class="case"><div class="shot" data-slot="case-2">[скриншот проекта, 1000×800]</div><span class="t">Автоматизация</span><h3>[Название проекта]</h3><p>[Клиент, отрасль]. [Задача]. [Измеримый результат].</p></article>
@@ -407,7 +410,7 @@ footer .bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(
 
   <section id="trust" class="trust" aria-labelledby="h-trust">
     <div class="container">
-      <div class="sh"><h2 id="h-trust" data-i18n="sec.trust">Нам доверяют</h2><p>Отзывы и логотипы публикуем только с письменного согласия клиентов.</p></div>
+      <div class="sh"><h2 id="h-trust" data-i18n="sec.trust">Нам доверяют</h2></div>
       <div class="qs">
         <figure><blockquote>«[Отзыв клиента: задача и результат]»</blockquote><figcaption>[Имя Фамилия], [должность, компания]</figcaption></figure>
         <figure><blockquote>«[Отзыв клиента: задача и результат]»</blockquote><figcaption>[Имя Фамилия], [должность, компания]</figcaption></figure>
@@ -421,7 +424,7 @@ footer .bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(
     <div class="container req">
       <figure class="pic">
         <img src="/assets/silk.webp" alt="Красная шёлковая лента на белом фоне" width="1672" height="941">
-        <div class="over"><h2 id="h-req" data-i18n="d.cta">Расскажите о задаче</h2><p>Номер FP-… придёт сразу. Специалист свяжется в течение [срок].</p></div>
+        <div class="over"><h2 id="h-req" data-i18n="d.cta">Расскажите о задаче</h2><p>Ответим в рабочее время.</p></div>
         <figcaption>Изображение сгенерировано AI</figcaption>
       </figure>
       <form data-demo novalidate>

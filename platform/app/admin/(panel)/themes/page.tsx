@@ -25,8 +25,9 @@ export default async function Themes() {
             <div className="sw" style={{ background: slug === "d" ? t.accent : t.side.startsWith("rgba") ? "linear-gradient(135deg,#EEF1F6,#D9DEE8)" : t.side, color: slug === "c" || slug === "e" || slug === "h" ? t.ink : "#fff", border: "1px solid var(--line-soft)" }}>{slug.toUpperCase()}<i style={{ background: slug === "d" ? "#fff" : t.accent }} /></div>
             <div><b>{t.name}</b>{slug === active ? <span className="badge won" style={{ marginLeft: 8 }}>на сайте</span> : null}<div className="small muted">{t.note}</div></div>
             <div className="actions">
-              <a className="btn sm" href={`/preview/${slug}`} target="_blank" rel="noopener">Предпросмотр</a>
-              {slug !== active && can(me, "site") ? <form action={activateTheme}><input type="hidden" name="slug" value={slug} /><Submit className="btn sm acc" pendingText="Включаем…">Сделать активным</Submit></form> : null}
+              <a className="btn sm pri" href={`/admin/themes/${slug}`}>Редактировать</a>
+              <a className="btn sm" href={`/preview/${slug}`} target="_blank" rel="noopener">Открыть</a>
+              {slug !== active && can(me, "site") ? <form action={activateTheme}><input type="hidden" name="slug" value={slug} /><Submit className="btn sm acc-o" pendingText="Включаем…">Включить на сайте</Submit></form> : null}
             </div>
           </article>
         ))}

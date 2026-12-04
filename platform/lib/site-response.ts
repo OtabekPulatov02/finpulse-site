@@ -8,14 +8,16 @@ export async function siteResponse(req: Request, slug?: string) {
   const active = THEME_SLUGS.includes(d.settings.active_theme as never) ? d.settings.active_theme : "a";
   const theme = slug ?? active;
   if (!THEME_SLUGS.includes(theme as never)) return new Response("Not found", { status: 404 });
-  const origin = new URL(req.url).origin;
+  const url = new URL(req.url), origin = url.origin;
+  const embed = !!slug && url.searchParams.get("embed") === "1";
   const n = nonce();
-  const html = (await renderTheme(d, theme, { preview: !!slug, origin })).replaceAll("__NONCE__", n);
+  const html = (await renderTheme(d, theme, { preview: !!slug, origin, embed })).replaceAll("__NONCE__", n);
   return new Response(html, {
     headers: {
       ...BASE_HEADERS,
       "Content-Type": "text/html; charset=utf-8",
-      "Content-Security-Policy": csp(n),
+      "Content-Security-Policy": csp(n, { frameSelf: embed }),
+      ...(embed ? { "X-Frame-Options": "SAMEORIGIN" } : {}),
       "Cache-Control": "private, no-store",
     },
   });

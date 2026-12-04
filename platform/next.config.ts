@@ -4,7 +4,7 @@ const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   outputFileTracingIncludes: { "/**": ["./themes/**", "./loaders/**"] },
-  experimental: { serverActions: { bodySizeLimit: "3mb" } },
+  experimental: { serverActions: { bodySizeLimit: "3mb" }, agentUpgrade: false },
   async headers() {
     return [
       { source: "/assets/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }, { key: "X-Content-Type-Options", value: "nosniff" }] },

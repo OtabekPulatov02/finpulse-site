@@ -26,7 +26,8 @@ export async function proxy(req: NextRequest) {
     },
   });
   const { data } = await sb.auth.getUser();
-  const user = data.user;
+  const mock = process.env.NODE_ENV === "development" && process.env.FP_DEV_MOCK === "1" && !process.env.VERCEL;
+  const user = data.user ?? (mock ? ({ id: "mock" } as unknown as NonNullable<typeof data.user>) : null);
   const path = req.nextUrl.pathname;
   const isPublic = PUBLIC_ADMIN.some((p) => path === p || path.startsWith(p + "/"));
   const now = Date.now();
