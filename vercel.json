@@ -1,4 +1,8 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/platform/:path*", "destination": "/", "permanent": false },
+    { "source": "/supabase/:path*", "destination": "/", "permanent": false }
+  ],
   "headers": [{ "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }]
 }
