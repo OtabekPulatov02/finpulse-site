@@ -13,6 +13,7 @@ export async function proxy(req: NextRequest) {
   reqHeaders.set("x-nonce", n);
   reqHeaders.set("Content-Security-Policy", policy);
   reqHeaders.set("x-path", req.nextUrl.pathname);
+  reqHeaders.delete("x-fp-uid");
 
   let res = NextResponse.next({ request: { headers: reqHeaders } });
   const sb = createServerClient(SUPABASE_URL, SUPABASE_ANON, {
@@ -29,6 +30,12 @@ export async function proxy(req: NextRequest) {
   const mock = process.env.NODE_ENV === "development" && process.env.FP_DEV_MOCK === "1" && !process.env.VERCEL;
   const user = data.user ?? (mock ? ({ id: "mock" } as unknown as NonNullable<typeof data.user>) : null);
   const path = req.nextUrl.pathname;
+  if (user) {
+    // hand the verified user id to the app so pages skip a second auth round-trip; cookies refreshed above are carried over
+    reqHeaders.set("x-fp-uid", user.id);
+    const prev = res; res = NextResponse.next({ request: { headers: reqHeaders } });
+    prev.cookies.getAll().forEach((c) => res.cookies.set(c));
+  }
   const isPublic = PUBLIC_ADMIN.some((p) => path === p || path.startsWith(p + "/"));
   const now = Date.now();
 

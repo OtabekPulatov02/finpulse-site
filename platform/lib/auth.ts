@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { supabaseServer } from "@/lib/supabase/server";
 import { SUPABASE_URL } from "@/lib/env";
 
@@ -31,11 +32,14 @@ const MOCK = process.env.NODE_ENV === "development" && process.env.FP_DEV_MOCK =
 export const getStaff = cache(async (): Promise<Staff | null> => {
   if (MOCK) return { id: "00000000-0000-0000-0000-000000000000", full_name: "Отабек", login: "otabek", role: "owner", is_active: true, must_change_password: false, email: null };
   const sb = await supabaseServer();
-  const { data: u } = await sb.auth.getUser();
-  if (!u.user) return null;
-  const { data: p } = await sb.from("profiles").select("id, full_name, login, role, is_active, must_change_password").eq("id", u.user.id).single();
+  // the proxy has already verified the session and passes the user id (it strips any client-sent value)
+  let uid = (await headers()).get("x-fp-uid");
+  if (!uid || !/^[0-9a-f-]{36}$/.test(uid)) { const { data: u } = await sb.auth.getUser(); uid = u.user?.id ?? null; }
+  if (!uid) return null;
+  // RLS still applies: the query runs with the caller's own JWT, so a profile is only visible to its owner or an admin
+  const { data: p } = await sb.from("profiles").select("id, full_name, login, role, is_active, must_change_password").eq("id", uid).single();
   if (!p || !p.is_active) return null;
-  return { ...(p as Omit<Staff, "email">), email: u.user.email ?? null };
+  return { ...(p as Omit<Staff, "email">), email: null };
 });
 
 export async function requireStaff(cap?: Cap) {

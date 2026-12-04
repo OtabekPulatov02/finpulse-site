@@ -6,17 +6,21 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { themeUi } from "@/lib/theme-ui";
 import { Nav, type NavItem } from "@/components/Nav";
 import { I } from "@/components/icons";
+import { LoaderWarm } from "@/components/AdminLoader";
 import { logout, setUi } from "@/app/admin/actions";
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
-  const me = await requireStaff();
-  const path = (await headers()).get("x-path") ?? "";
-  if (me.must_change_password && path !== "/admin/password") redirect("/admin/password?r=first");
   const sb = await supabaseServer();
-  const { data: st } = await sb.from("site_settings").select("active_theme").eq("id", 1).single();
+  const [me, { data: st }, h, ck] = await Promise.all([
+    requireStaff(),
+    sb.from("site_settings").select("active_theme").eq("id", 1).single(),
+    headers(), cookies(),
+  ]);
+  const path = h.get("x-path") ?? "";
+  if (me.must_change_password && path !== "/admin/password") redirect("/admin/password?r=first");
   const slug = st?.active_theme ?? "a";
   const t = themeUi(slug);
-  const ui = (await cookies()).get("fp_ui")?.value === "dark" ? "dark" : "light";
+  const ui = ck.get("fp_ui")?.value === "dark" ? "dark" : "light";
   const items: NavItem[] = [
     { href: "/admin", label: "Обзор", icon: "home" },
     ...(can(me, "leads") ? [{ href: "/admin/leads", label: "Заявки", icon: "leads", group: "Работа" } as NavItem] : []),
@@ -42,6 +46,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   const logo = ui === "dark" ? "/assets/finpulse_logo_light.svg" : "/assets/finpulse_logo_primary.svg";
   return (
     <div data-ui={ui}>
+      <LoaderWarm />
       <div className="shell">
         <aside className="side">
           <Link className="brand" href="/admin" aria-label="FinPulse, обзор"><img src={logo} alt="FinPulse" width={120} height={26} /></Link>

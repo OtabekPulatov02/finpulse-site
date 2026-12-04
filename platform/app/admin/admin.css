@@ -235,3 +235,10 @@ details.sum > .body { padding: 0 18px 18px; }
 [data-ui] { color: var(--ink); background: var(--paper); min-height: 100dvh; }
 [data-ui] .top { background: color-mix(in oklab, var(--paper) 88%, transparent); }
 .f { align-content: start; } .f .in { height: 40px; } .signin .fld .in { height: 50px; }
+/* page-transition loader: the site's Lottie, shown in the content area while the next page loads */
+.adm-loader { min-height: 60dvh; display: grid; place-items: center; animation: adm-fade .2s ease .15s both; }
+.adm-loader-anim { width: min(260px, 60vw); aspect-ratio: 16 / 9; }
+@keyframes adm-fade { from { opacity: 0; } }
+.nav-pending { margin-left: auto; width: 14px; height: 14px; border-radius: 50%; border: 2px solid color-mix(in oklab, var(--side-ink) 25%, transparent); border-top-color: var(--accent); animation: adm-spin .7s linear infinite; }
+@keyframes adm-spin { to { transform: rotate(360deg); } }
+.side nav a:has(.nav-pending)::after { display: none; }
