@@ -77,9 +77,9 @@ header[data-hdr] { position: sticky; top: 0; z-index: 40; background: var(--hdr-
 .progress { position: fixed; z-index: 60; left: 0; top: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--color-accent); pointer-events: none; }
 
 .burger { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--color-line); background: transparent; color: var(--color-ink); place-items: center; transition: background-color .18s ease, border-color .18s ease; }
-.burger:hover { border-color: var(--color-muted); }
+@media (hover: hover) { .burger:hover { border-color: var(--color-muted); } }
 .burger svg { width: 20px; height: 20px; }
-.burger path { stroke: currentColor; stroke-width: 2; stroke-linecap: round; transition: transform .28s ease, opacity .2s ease; transform-origin: 12px 12px; }
+.burger path { stroke: currentColor; stroke-width: 2; stroke-linecap: round; transition: transform .28s ease, opacity .2s ease; transform-box: fill-box; transform-origin: center; }
 .burger[aria-expanded="true"] .b1 { transform: translateY(5px) rotate(45deg); }
 .burger[aria-expanded="true"] .b2 { opacity: 0; }
 .burger[aria-expanded="true"] .b3 { transform: translateY(-5px) rotate(-45deg); }
@@ -91,7 +91,10 @@ header[data-hdr] { position: sticky; top: 0; z-index: 40; background: var(--hdr-
 .sheet .sheet-end { margin-top: auto; display: grid; gap: 16px; }
 .sheet .sheet-cta { display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 999px; background: var(--color-ink); color: var(--color-paper); font-weight: 600; text-decoration: none; }
 .sheet .lang { justify-self: start; }
-body.no-scroll { overflow: hidden; }
+/* lock page scroll on the root: overflow on <body>
+<!--FP:LOADER--> would make it a scroll container and detach the sticky header (iOS Safari) */
+html.no-scroll { overflow: hidden; }
+.sheet { overscroll-behavior: contain; }
 body.no-scroll .dz2, body.no-scroll .totop { opacity: 0; pointer-events: none; }
 
 .js .totop { position: fixed; z-index: 30; right: 16px; bottom: 16px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--color-line); background: var(--color-paper); color: var(--color-ink); display: grid; place-items: center; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .24s ease, transform .24s ease, visibility 0s linear .24s, background-color .18s ease; box-shadow: 0 10px 24px -14px var(--hdr-shadow, var(--color-ink)); }
@@ -359,7 +362,6 @@ footer { --lang-line: var(--color-dark-line); --lang-ink: var(--color-on-dark-mu
 </style>
 </head>
 <body>
-<!--FP:LOADER-->
 <header class="nav" data-hdr>
   <div class="container">
     <a class="logo" href="#top" aria-label="FinPulse, на главную"><img src="/assets/finpulse_logo_primary.svg" alt="FinPulse" width="1361" height="456"></a>

@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F6F9">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FinPulse"><meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="FinPulse: данные, автоматизация и финтех"><meta property="og:description" content="Дата-аналитика, автоматизация бизнес-процессов и финтех-решения. Финансы и бухгалтерия на автомате, с ИИ-ассистентами.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"FinPulse","description":"Данные, автоматизация бизнес-процессов и финтех-решения","areaServed":"UZ","address":{"@type":"PostalAddress","addressLocality":"Ташкент","addressCountry":"UZ"}}</script>
+
+<title>FinPulse: данные, автоматизация и финтех для бизнеса</title>
+<meta name="description" content="Дата-аналитика, автоматизация бизнес-процессов и финтех-решения. Финансы и бухгалтерия на автомате, с ИИ-ассистентами. Ташкент.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+/* Hallmark · shape: Cabinet (the product first, the offer beside it) · genre: modern-minimal · theme: custom (brand: FinPulse brandbook v1.0) · job: hire · idea: "show the client cabinet the visitor will get, not a promise about it" · vibe: "precise, calm, businesslike, one red signal"
+ * paper: Ice #F4F6F9 · accent: Impulse Red #F8051F · display: Inter Tight 800 · body: Inter · hero: split, words on 5 columns, the cabinet on 7 · nav: edge-aligned bar, wordmark, four links, language, one action · footer: Obsidian slab, wordmark over three link groups · imagery: the product, built (demo data, labelled) · signature: the request cabinet with a live status list
+ * axes: ice/grotesk/red · posture: brand-strict, red under 5% · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V3 · weakest: V, the brand pins Inter and the split hero; moved variety into a dark data panel leading the directions instead of a card grid */
+/* waive 1: Inter is the brandbook face, set on small headings by the brand rule */
+/* waive 42: the edge-aligned nav is the brandbook's own business register; named above */
+:root {
+  --color-paper: #F4F6F9; --color-surface: #FFFFFF; --color-ink: #1C1E2A; --color-muted: #585966; --color-line: #DFE3EA; --color-line-2: #C9CED8;
+  --color-accent: #F8051F; --color-accent-ink: #C8031A; --color-dark: #1C1E2A; --color-dark-2: #262938; --color-dark-line: #3A3D4E; --color-on-dark: #F4F6F9; --color-on-dark-muted: #A0A3B5;
+  --color-ok: #1F7A4D; --color-focus: #F8051F; --color-shadow: #1C1E2A2E;
+  --font-display: "Inter Tight", "Inter", sans-serif; --font-body: "Inter", sans-serif;
+  --container: 1240px; --gutter: 40px; --gap: 24px; --r-1: 20px; --r-2: 12px; --r-3: 8px;
+  --dz-bg: #1C1E2A; --dz-ink: #F4F6F9; --dz-hover: #2E3142; --dz-on: #F4F6F9; --dz-on-ink: #1C1E2A; --dz-shadow: #1C1E2A80;
+}
+@media (max-width: 60rem) { :root { --gutter: 24px; } }
+@media (max-width: 40rem) { :root { --gutter: 18px; } }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: 96px; scroll-behavior: smooth; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); font-feature-settings: "cv11", "ss01"; }
+::selection { background: color-mix(in oklab, var(--color-accent) 24%, transparent); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-synthesis: none; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, video { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled, .btn[aria-disabled="true"], input:disabled, select:disabled, textarea:disabled { opacity: .5; cursor: not-allowed; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-slot] { position: relative; overflow: hidden; }
+[data-slot] > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+[data-slot]:has(> img) > :not(img):not([data-keep]) { display: none !important; }
+
+/* language switch: shared shape, page colours */
+.lang { display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; border: 1px solid var(--lang-line, var(--color-line)); }
+.lang button { border: 0; background: transparent; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--lang-ink, var(--color-muted)); transition: background-color .18s ease, color .18s ease; }
+.lang button:hover { color: var(--lang-ink-on, var(--color-ink)); }
+.lang button[aria-pressed="true"] { background: var(--lang-on, var(--color-ink)); color: var(--lang-on-ink, var(--color-paper)); }
+
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+
+/* ===== shared UX layer v5 ===== */
+.skip { position: absolute; left: 16px; top: -64px; z-index: 100; padding: 12px 16px; border-radius: 8px; background: var(--color-ink); color: var(--color-paper); text-decoration: none; font-weight: 600; transition: top .18s ease; }
+.skip:focus { top: 12px; }
+header[data-hdr] { position: sticky; top: 0; z-index: 40; background: var(--hdr-bg, var(--color-paper)); transition: transform .32s cubic-bezier(.2,.7,.2,1), box-shadow .24s ease; }
+[data-hdr].is-hidden { transform: translateY(-100%); }
+[data-hdr].is-scrolled { box-shadow: 0 1px 0 var(--color-line), 0 12px 32px -24px var(--hdr-shadow, var(--color-ink)); }
+[data-hdr] ul a[aria-current="true"] { color: var(--color-ink); }
+.progress { position: fixed; z-index: 60; left: 0; top: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--color-accent); pointer-events: none; }
+
+.burger { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--color-line); background: transparent; color: var(--color-ink); place-items: center; transition: background-color .18s ease, border-color .18s ease; }
+@media (hover: hover) { .burger:hover { border-color: var(--color-muted); } }
+.burger svg { width: 20px; height: 20px; }
+.burger path { stroke: currentColor; stroke-width: 2; stroke-linecap: round; transition: transform .28s ease, opacity .2s ease; transform-box: fill-box; transform-origin: center; }
+.burger[aria-expanded="true"] .b1 { transform: translateY(5px) rotate(45deg); }
+.burger[aria-expanded="true"] .b2 { opacity: 0; }
+.burger[aria-expanded="true"] .b3 { transform: translateY(-5px) rotate(-45deg); }
+@media (max-width: 64rem) { .burger { display: inline-grid; } [data-hdr] .end .lang { display: none; } }
+.sheet { position: fixed; inset: 0; z-index: 39; background: var(--color-paper); color: var(--color-ink); padding: 96px var(--gutter) 96px; display: flex; flex-direction: column; gap: 32px; overflow-y: auto; opacity: 0; visibility: hidden; transform: translateY(-12px); transition: opacity .28s ease, transform .28s ease, visibility 0s linear .28s; }
+.sheet.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .28s ease, transform .28s ease; }
+.sheet ul { display: grid; }
+.sheet ul a { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--color-line); text-decoration: none; font-family: var(--font-display); font-size: 28px; letter-spacing: -0.02em; color: var(--color-ink); }
+.sheet .sheet-end { margin-top: auto; display: grid; gap: 16px; }
+.sheet .sheet-cta { display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 999px; background: var(--color-ink); color: var(--color-paper); font-weight: 600; text-decoration: none; }
+.sheet .lang { justify-self: start; }
+/* lock page scroll on the root: overflow on <body>
+<div id="fp-loader" data-theme="dark" role="status" aria-live="polite" aria-busy="true" aria-label="Загрузка страницы"><i aria-hidden="true"></i></div><script src="assets/loader.js"></script> would make it a scroll container and detach the sticky header (iOS Safari) */
+html.no-scroll { overflow: hidden; }
+.sheet { overscroll-behavior: contain; }
+body.no-scroll .dz2, body.no-scroll .totop { opacity: 0; pointer-events: none; }
+
+.js .totop { position: fixed; z-index: 30; right: 16px; bottom: 16px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--color-line); background: var(--color-paper); color: var(--color-ink); display: grid; place-items: center; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .24s ease, transform .24s ease, visibility 0s linear .24s, background-color .18s ease; box-shadow: 0 10px 24px -14px var(--hdr-shadow, var(--color-ink)); }
+.js .totop.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .24s ease, transform .24s ease, background-color .18s ease; }
+.js .totop:hover { background: var(--color-line); }
+.js .totop svg { width: 18px; height: 18px; }
+.js .totop path { stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.toast { position: fixed; z-index: 70; left: 50%; bottom: 88px; max-width: min(92vw, 440px); transform: translate(-50%, 16px); opacity: 0; visibility: hidden; padding: 16px 20px; border-radius: 14px; background: var(--color-ink); color: var(--color-paper); font-size: 15px; line-height: 1.4; box-shadow: 0 20px 40px -20px var(--hdr-shadow, var(--color-ink)); transition: opacity .24s ease, transform .24s ease, visibility 0s linear .24s; }
+.toast.is-on { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .24s ease, transform .24s ease; }
+
+/* reveal: only when JS runs, so content shows without it */
+.js .rv { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 70ms); }
+.js .rv.in { opacity: 1; transform: none; }
+.js .enter { opacity: 0; transform: translateY(18px); animation: enter .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i, 0) * 110ms + 80ms); }
+@keyframes enter { to { opacity: 1; transform: none; } }
+.js .words-in .w { display: inline-block; opacity: 0; transform: translateY(.5em); animation: enter .8s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--w, 0) * 60ms + 60ms); }
+
+/* inline field errors */
+.err { display: block; min-height: 1lh; font-size: 13px; color: var(--color-accent-ink, var(--color-accent)); }
+[aria-invalid="true"] { border-color: var(--color-accent) !important; }
+
+/* design switcher v2: compact popover */
+.dz2.is-end { opacity: 0; pointer-events: none; }
+.dz2 { transition: opacity .2s ease; }
+.dz2 { position: fixed; z-index: 50; left: 16px; bottom: 16px; font-family: var(--font-body); font-size: 14px; }
+.dz2 > button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--dz-bg); color: var(--dz-ink); font-weight: 600; box-shadow: 0 12px 28px -12px var(--dz-shadow); }
+.dz2 > button svg { width: 14px; height: 14px; transition: transform .2s ease; }
+.dz2 > button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.dz2 > button path { stroke: currentColor; stroke-width: 2; fill: none; }
+.js .dz2 .pop { position: absolute; left: 0; bottom: 52px; width: 260px; padding: 8px; border-radius: 16px; background: var(--dz-bg); color: var(--dz-ink); box-shadow: 0 20px 48px -16px var(--dz-shadow); display: grid; gap: 2px; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s; }
+.js .dz2 .pop.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .2s ease, transform .2s ease; }
+.dz2 .pop a { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; padding: 8px 12px; border-radius: 12px; text-decoration: none; color: inherit; transition: background-color .18s ease; }
+.dz2 .pop a:hover { background: var(--dz-hover); }
+.dz2 .pop a b { font-weight: 700; }
+.dz2 .pop a small { grid-column: 2; opacity: .7; font-size: 12px; }
+.dz2 .pop a[aria-current="page"] { background: var(--dz-on); color: var(--dz-on-ink); }
+
+/* marquee */
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, var(--color-ink) 8%, var(--color-ink) 92%, transparent); mask-image: linear-gradient(90deg, transparent, var(--color-ink) 8%, var(--color-ink) 92%, transparent); }
+.marquee .track { display: flex; width: max-content; animation: marquee var(--marquee-dur, 40s) linear infinite; }
+.marquee:hover .track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .rv, .js .enter, .js .words-in .w { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .marquee .track { animation: none; }
+}
+@media print { [data-hdr], .dz2, .totop, .progress, .toast, .sheet { display: none !important; } }
+
+/* smooth details (progressive) */
+:root { interpolate-size: allow-keywords; }
+details::details-content { block-size: 0; overflow: hidden; transition: block-size .32s ease, content-visibility .32s allow-discrete; }
+details[open]::details-content { block-size: auto; }
+.swap { animation: enter .5s cubic-bezier(.2,.7,.2,1); }
+@media (prefers-reduced-motion: reduce) { .swap { animation: none; } }
+
+footer li, footer a { overflow-wrap: break-word; hyphens: auto; }
+@media (max-width: 23.75rem) { footer .top, footer .glass, footer > .container { grid-template-columns: minmax(0, 1fr) !important; } }
+
+.btn:active, button:active:not(:disabled) { transform: translateY(1px); }
+@media (max-width: 40rem) {
+  main > section:first-of-type .actions, main > section:first-of-type .act { flex-direction: column; align-items: stretch; }
+  main > section:first-of-type .actions > .btn, main > section:first-of-type .act > .btn { width: 100%; }
+  main > section:first-of-type .act > .tlink { justify-content: center; }
+}
+
+/* page loader (Lottie, five bars) */
+#fp-loader { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; background: var(--color-paper); transition: opacity .45s ease, visibility 0s linear .45s; }
+.js #fp-loader { display: grid; }
+#fp-loader.out { opacity: 0; visibility: hidden; }
+#fp-loader > i { display: block; width: min(320px, 64vw); aspect-ratio: 1361 / 456; }
+html.fp-wait, html.fp-wait body { overflow: hidden; }
+@media (max-width: 40rem) { :is(footer, #contact) a:is([href^="tel:"], [href^="mailto:"], [href^="https://t.me"]) { display: inline-flex; align-items: center; min-height: 40px; } }
+
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 24px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; border: 1px solid transparent; transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease; }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--color-ink); color: var(--color-paper); }
+.btn-primary:hover { background: var(--color-dark-2); }
+.btn-primary .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); }
+.btn-ghost { border-color: var(--color-line-2); color: var(--color-ink); background: transparent; }
+.btn-ghost:hover { border-color: var(--color-ink); }
+
+/* nav */
+.nav { background: color-mix(in oklab, var(--color-paper) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--color-line); }
+.nav .container { display: flex; align-items: center; gap: 32px; min-height: 76px; }
+.nav .logo img { width: 132px; }
+.nav ul { display: flex; gap: 28px; margin-left: 12px; }
+.nav ul a { text-decoration: none; font-size: 15px; font-weight: 500; color: var(--color-muted); transition: color .18s ease; }
+.nav ul a:hover { color: var(--color-ink); }
+.nav .end { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+.nav .btn { min-height: 42px; padding: 0 20px; font-size: 15px; }
+@media (max-width: 64rem) { .nav ul { display: none; } }
+@media (max-width: 40rem) { .nav .btn { display: none; } .nav .logo img { width: 120px; } }
+
+/* hero */
+.hero { padding: 64px 0 88px; }
+.hero .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+.hero h1 { font-size: clamp(44px, 6.2vw, 80px); line-height: 1.02; font-weight: 800; letter-spacing: -0.035em; }
+.hero .lede { margin-top: 24px; font-size: 20px; line-height: 1.5; color: var(--color-muted); max-width: 30ch; }
+.hero .actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 60rem) { .hero .container { grid-template-columns: minmax(0, 1fr); gap: 48px; } .hero { padding-top: 40px; } }
+
+.cab { background: var(--color-surface); border-radius: var(--r-1); border: 1px solid var(--color-line); box-shadow: 0 30px 60px -36px var(--color-shadow); overflow: hidden; }
+.cab-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 24px; border-bottom: 1px solid var(--color-line); }
+.cab-top b { font-family: var(--font-display); font-size: 17px; font-weight: 700; }
+.cab-top small { font-size: 13px; color: var(--color-muted); }
+.tag-demo { font-size: 12px; font-weight: 600; color: var(--color-muted); background: var(--color-paper); border: 1px solid var(--color-line); padding: 4px 8px; border-radius: 999px; }
+.cab-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.cab-chart { padding: 24px; border-right: 1px solid var(--color-line); }
+.cab-chart .k { font-size: 13px; color: var(--color-muted); }
+.cab-chart .v { font-family: var(--font-display); font-size: 40px; font-weight: 700; letter-spacing: -0.02em; margin-top: 2px; }
+.cab-chart .v small { font-size: 15px; font-weight: 600; color: var(--color-ok); margin-left: 8px; letter-spacing: 0; }
+.cab-chart svg { width: 100%; height: auto; margin-top: 16px; }
+.cab-chart .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--color-line); }
+.cab-chart .row b { display: block; font-family: var(--font-display); font-size: 22px; font-weight: 700; }
+.cab-chart .row span { font-size: 13px; color: var(--color-muted); }
+.reqs { padding: 16px; display: grid; gap: 8px; align-content: start; }
+.reqs .rh { font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--color-muted); padding: 8px 8px 2px; }
+.req { padding: 12px 16px; border-radius: var(--r-2); border: 1px solid var(--color-line); background: var(--color-surface); }
+.req.need { border-color: var(--color-accent); box-shadow: inset 3px 0 0 var(--color-accent); }
+.req .id { font-size: 12px; color: var(--color-muted); }
+.req p { font-size: 14px; font-weight: 600; line-height: 1.35; margin-top: 2px; }
+.req .st { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--color-paper); color: var(--color-ink); }
+.req.need .st { background: var(--color-accent-ink); color: var(--color-surface); }
+@media (max-width: 40rem) { .cab-body { grid-template-columns: minmax(0, 1fr); } .cab-chart { border-right: 0; border-bottom: 1px solid var(--color-line); } }
+
+/* sections */
+section { padding: 112px 0; }
+.sec-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: end; margin-bottom: 56px; }
+.sec-head h2 { font-size: clamp(34px, 4.2vw, 54px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; }
+.sec-head p { color: var(--color-muted); font-size: 18px; max-width: 46ch; }
+@media (max-width: 60rem) { section { padding: 80px 0; } .sec-head { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 40px; } }
+
+/* directions */
+.dirs { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); }
+.lead { background: var(--color-dark); color: var(--color-on-dark); border-radius: var(--r-1); padding: 40px; display: flex; flex-direction: column; gap: 28px; }
+.lead .n { font-size: 14px; color: var(--color-on-dark-muted); }
+.lead h3 { font-size: clamp(30px, 3.4vw, 44px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+.lead p { color: var(--color-on-dark-muted); font-size: 17px; max-width: 44ch; }
+.bars { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; gap: 8px; height: 170px; padding-top: 8px; border-bottom: 1px solid var(--color-dark-line); }
+.bars i { display: block; border-radius: 6px 6px 0 0; background: var(--color-dark-line); }
+.bars i:last-child { background: var(--color-accent); }
+.bars-cap { display: flex; justify-content: space-between; font-size: 13px; color: var(--color-on-dark-muted); margin-top: -16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { font-size: 13px; font-weight: 500; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--color-line-2); color: var(--color-ink); }
+.lead .chips li { border-color: var(--color-dark-line); color: var(--color-on-dark); }
+.lead .btn { align-self: flex-start; background: var(--color-on-dark); color: var(--color-ink); }
+.lead .btn:hover { background: var(--color-surface); }
+.rest { display: grid; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--r-1); }
+.rest article { padding: 28px 32px; border-top: 1px solid var(--color-line); display: grid; gap: 12px; }
+.rest article:first-child { border-top: 0; }
+.rest .n { font-size: 13px; color: var(--color-muted); }
+.rest h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.015em; }
+.rest p { font-size: 15px; color: var(--color-muted); }
+@media (max-width: 60rem) { .dirs { grid-template-columns: minmax(0, 1fr); } .lead { padding: 28px; } }
+
+/* process */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); counter-reset: s; }
+.steps li { padding-top: 24px; border-top: 2px solid var(--color-ink); }
+.steps li:first-child { border-top-color: var(--color-accent); }
+.steps b { display: block; font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+.steps span { display: block; font-size: 13px; color: var(--color-muted); margin-bottom: 16px; }
+.steps p { font-size: 15px; color: var(--color-muted); margin-top: 8px; }
+@media (max-width: 60rem) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; } }
+@media (max-width: 40rem) { .steps { grid-template-columns: minmax(0, 1fr); } }
+
+/* cases */
+.cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.case { display: grid; gap: 20px; align-content: start; }
+.shot { aspect-ratio: 4 / 3; border-radius: var(--r-1); background: repeating-linear-gradient(135deg, var(--color-surface) 0 10px, var(--color-paper) 10px 20px); border: 1px dashed var(--color-line-2); display: grid; place-items: center; text-align: center; color: var(--color-muted); font-size: 14px; padding: 20px; }
+.case .t { font-size: 13px; font-weight: 600; color: var(--color-accent-ink); }
+.case h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.015em; }
+.case dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; font-size: 15px; }
+.case dt { color: var(--color-muted); }
+.note { margin-top: 32px; font-size: 14px; color: var(--color-muted); }
+@media (max-width: 60rem) { .cases { grid-template-columns: minmax(0, 1fr); } .shot { aspect-ratio: 16 / 9; } }
+
+/* trust */
+.trust { background: var(--color-surface); border-block: 1px solid var(--color-line); }
+.logos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 1px solid var(--color-line); border-radius: var(--r-1); overflow: hidden; }
+.logos li { min-height: 104px; display: grid; place-items: center; font-size: 14px; color: var(--color-muted); border-left: 1px solid var(--color-line); padding: 12px; text-align: center; }
+.logos li:first-child { border-left: 0; }
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin-top: var(--gap); }
+.quotes figure { padding: 36px; border-radius: var(--r-1); background: var(--color-paper); display: grid; gap: 24px; }
+.quotes blockquote { font-family: var(--font-display); font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
+.quotes figcaption { font-size: 15px; color: var(--color-muted); }
+@media (max-width: 60rem) { .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } .logos li:nth-child(4) { border-left: 0; } .logos li:nth-child(n+4) { border-top: 1px solid var(--color-line); } .quotes { grid-template-columns: minmax(0, 1fr); } }
+
+/* contact */
+.contact .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; }
+.contact h2 { font-size: clamp(36px, 4.6vw, 60px); line-height: 1.02; font-weight: 800; letter-spacing: -0.035em; }
+.contact .lede { margin-top: 20px; font-size: 18px; color: var(--color-muted); max-width: 36ch; }
+.contact dl { margin-top: 40px; display: grid; gap: 16px; }
+.contact dt { font-size: 13px; color: var(--color-muted); }
+.contact dd { font-size: 19px; font-weight: 600; }
+form { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--r-1); padding: 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.field { display: grid; gap: 8px; }
+.field.wide { grid-column: 1 / -1; }
+label { font-size: 14px; font-weight: 600; }
+input, select, textarea { width: 100%; min-height: 50px; padding: 12px 16px; border-radius: var(--r-2); border: 1px solid var(--color-line-2); background: var(--color-surface); color: var(--color-ink); transition: border-color .18s ease; }
+textarea { min-height: 112px; resize: vertical; }
+input:hover, select:hover, textarea:hover { border-color: var(--color-muted); }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; border-color: var(--color-ink); box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 30%, transparent); }
+input::placeholder, textarea::placeholder { color: var(--color-muted); opacity: .75; }
+.form-end { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+.form-end small { font-size: 13px; color: var(--color-muted); }
+[data-result] { grid-column: 1 / -1; min-height: 1lh; font-size: 14px; color: var(--color-accent-ink); }
+@media (max-width: 60rem) { .contact .container { grid-template-columns: minmax(0, 1fr); } form { grid-template-columns: minmax(0, 1fr); padding: 24px; } }
+
+/* footer */
+footer { background: var(--color-dark); color: var(--color-on-dark); padding: 72px 0 40px; }
+footer .top { display: grid; grid-template-columns: minmax(0, 4fr) repeat(3, minmax(0, 2.6fr)); gap: 40px; }
+footer .logo img { width: 160px; }
+footer .tag { margin-top: 16px; color: var(--color-on-dark-muted); font-size: 15px; }
+footer h3 { font-family: var(--font-body); font-size: 14px; font-weight: 600; color: var(--color-on-dark-muted); margin-bottom: 16px; }
+footer li { margin-bottom: 12px; font-size: 15px; }
+footer a { text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+footer .bottom { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--color-dark-line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--color-on-dark-muted); }
+footer { --lang-line: var(--color-dark-line); --lang-ink: var(--color-on-dark-muted); --lang-ink-on: var(--color-on-dark); --lang-on: var(--color-on-dark); --lang-on-ink: var(--color-ink); }
+@media (max-width: 60rem) { footer .top { grid-template-columns: repeat(2, minmax(0, 1fr)); } footer .brand { grid-column: 1 / -1; } }
+
+.js .cab .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.8s .7s cubic-bezier(.4,.1,.2,1) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.cab .ring { transform-box: fill-box; transform-origin: center; animation: ring 2.2s ease-out infinite; }
+@keyframes ring { 0% { transform: scale(.6); opacity: .5; } 100% { transform: scale(2.2); opacity: 0; } }
+.cab { transition: transform .5s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
+.req { transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease; }
+.req:hover { transform: translateX(-4px); border-color: var(--color-line-2); }
+.req.tick { animation: tick .6s ease; }
+@keyframes tick { 40% { background: var(--color-paper); } }
+.js .bars i { transform: scaleY(0); transform-origin: 50% 100%; transition: transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--b) * 45ms); }
+.js .bars.in i { transform: none; }
+.rest article { transition: background-color .24s ease; }
+.rest article:hover { background: var(--color-paper); }
+.rest article h3 { transition: transform .24s ease; }
+.rest article:hover h3 { transform: translateX(6px); }
+.shot { transition: transform .4s cubic-bezier(.2,.7,.2,1), border-color .24s ease; }
+.case:hover .shot { transform: translateY(-4px); border-color: var(--color-muted); }
+.btn-primary .dot { animation: beat 1.6s ease-in-out infinite; }
+@keyframes beat { 0%, 60%, 100% { transform: scale(1); } 30% { transform: scale(1.5); } }
+@media (prefers-reduced-motion: reduce) { .js .cab .draw { stroke-dashoffset: 0; animation: none; } .js .bars i { transform: none; } .cab .ring, .btn-primary .dot { animation: none; } }
+
+
+/* relocation / registration service */
+.reg-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+.reg-side { position: sticky; top: 100px; display: grid; gap: 20px; justify-items: start; }
+.reg-side h2 { font-size: clamp(34px, 4.2vw, 54px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; }
+.reg-side p { color: var(--color-muted); font-size: 18px; max-width: 40ch; }
+.reg-side .reg-goal { color: var(--color-ink); font-weight: 500; }
+.reg-note { font-size: 14px !important; }
+.reg-steps { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--r-1); }
+.reg-steps > li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; padding: 28px 32px; border-top: 1px solid var(--color-line); }
+.reg-steps > li:first-child { border-top: 0; }
+.reg-steps .rn { font-size: 13px; color: var(--color-muted); padding-top: 4px; }
+.reg-steps b { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -0.015em; }
+.reg-steps .rk { display: inline-block; margin-left: 10px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--color-paper); vertical-align: 3px; }
+.reg-steps p { margin-top: 6px; font-size: 15px; color: var(--color-muted); }
+.reg-steps .bl { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; font-size: 14px; }
+.reg-steps .bl li { padding-left: 16px; position: relative; }
+.reg-steps .bl li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 2px; background: var(--color-accent); }
+@media (max-width: 60rem) { .reg-wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; } .reg-side { position: static; } .reg-steps > li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 22px; } .reg-steps .bl { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="nav" data-hdr>
+  <div class="container">
+    <a class="logo" href="#top" aria-label="FinPulse, на главную"><img src="assets/finpulse_logo_primary.svg" alt="FinPulse" width="1361" height="456"></a>
+    <ul>
+      <li><a href="#solutions" data-i18n="nav.solutions">Решения</a></li>
+      <li><a href="#relocation" data-i18n="nav.reg">Регистрация</a></li><li><a href="#cases" data-i18n="nav.cases">Кейсы</a></li>
+      <li><a href="#trust" data-i18n="nav.clients">Клиенты</a></li>
+      <li><a href="#contact" data-i18n="nav.contacts">Контакты</a></li>
+    </ul>
+    <div class="end">
+      <div class="lang" role="group" aria-label="Язык"><button type="button" data-lang="uz" aria-pressed="false" lang="uz">O‘z</button><button type="button" data-lang="ru" aria-pressed="true" lang="ru">Рус</button><button type="button" data-lang="en" aria-pressed="false" lang="en">Eng</button></div>
+      <a class="btn btn-primary" href="#contact" data-i18n="cta.request">Отправить заявку</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h-hero">
+    <div class="container">
+      <div>
+        <h1 id="h-hero" data-i18n="a.hero">Данные в пульсе бизнеса</h1>
+        <p class="lede" data-enter="1" data-i18n="a.lede">Аналитика, автоматизация и финтех с финансовой экспертизой внутри.</p>
+        <div class="actions" data-enter="2">
+          <a class="btn btn-primary" href="#contact" data-magnetic><span class="dot" aria-hidden="true"></span><span data-i18n="cta.request">Отправить заявку</span></a>
+          <a class="btn btn-ghost" href="#solutions" data-i18n="cta.solutions">Смотреть решения</a>
+        </div>
+      </div>
+
+      <div class="cab" data-enter="3" role="img" aria-label="Концепт кабинета клиента FinPulse с демонстрационными данными: выручка, источники данных и статусы трёх заявок">
+        <div class="cab-top">
+          <div><b>Кабинет FinPulse</b><br><small>ООО «Пример Трейд»</small></div>
+          <span class="tag-demo">демо-данные</span>
+        </div>
+        <div class="cab-body">
+          <div class="cab-chart">
+            <div class="k">Выручка по каналам, ноябрь</div>
+            <div class="v num"><span data-count="1.84">1,84</span> млрд <small class="num" data-count="18.4" data-pre="+" data-suf="%">+18,4%</small></div>
+            <svg viewBox="0 0 320 120" aria-hidden="true">
+              <path class="draw" pathLength="1" d="M0 96 C30 92 44 80 70 84 S120 66 146 70 S196 46 222 52 S270 28 300 22" fill="none" stroke="var(--color-ink)" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M0 108 C40 104 60 100 90 102 S150 92 180 94 S250 84 300 80" fill="none" stroke="var(--color-line-2)" stroke-width="2" stroke-dasharray="4 5"/>
+              <circle cx="300" cy="22" r="6" fill="var(--color-accent)"/>
+              <circle class="ring" cx="300" cy="22" r="12" fill="var(--color-accent)" opacity=".16"/>
+            </svg>
+            <div class="row">
+              <div><b class="num" data-count="7">7</b><span>источников данных</span></div>
+              <div><b class="num">пн, 09:00</b><span>следующий отчёт</span></div>
+            </div>
+          </div>
+          <div class="reqs">
+            <p class="rh">Мои заявки</p>
+            <div class="req need"><div class="id num">FP-2026-00431</div><p>Интеграция банк-клиента с учётом</p><span class="st">Нужно уточнение</span></div>
+            <div class="req"><div class="id num">FP-2026-00428</div><p>Дашборд продаж по филиалам</p><span class="st">В работе</span></div>
+            <div class="req"><div class="id num">FP-2026-00419</div><p>Обзор рынка B2B-платежей</p><span class="st">Готово к проверке</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="solutions" aria-labelledby="h-sol" style="padding-top: 0">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="h-sol" data-i18n="a.sol">Пять направлений. Данные в основе.</h2>
+      </div>
+      <div class="dirs">
+        <article class="lead">
+          <span class="n">01, главное направление</span>
+          <h3 data-i18n="dir.1">Данные и дата-аналитика</h3>
+          <p>1С, CRM, кассы и банки в одном хранилище. Отчёты обновляются сами.</p>
+          <div>
+            <div class="bars" aria-hidden="true"><i style="height:34%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:51%"></i><i style="height:47%"></i><i style="height:58%"></i><i style="height:55%"></i><i style="height:66%"></i><i style="height:63%"></i><i style="height:74%"></i><i style="height:81%"></i><i style="height:92%"></i></div>
+            <div class="bars-cap" style="margin-top:10px"><span>KPI-дашборд, 12 месяцев</span><span>демо</span></div>
+          </div>
+          <ul class="chips"><li>ETL и хранилища</li><li>BI-дашборды</li><li>Отчётность</li><li>Прогнозы</li></ul>
+          <a class="btn" href="#contact">Запросить аналитику</a>
+        </article>
+        <div class="rest">
+          <article><span class="n">02</span><h3 data-i18n="dir.2">Автоматизация бизнес-процессов</h3><p>Интеграции систем, боты, ЭДО и RPA вместо ручного ввода и пересылки файлов.</p></article>
+          <article><span class="n">03</span><h3 data-i18n="dir.3">Финтех-решения</h3><p>Платёжные и банковские интеграции, API, клиентские порталы под ключ.</p></article>
+          <article><span class="n">04</span><h3 data-i18n="dir.4">Финансы и бухгалтерия</h3><p>Учёт на автомате, ИИ-ассистенты для первички, налоговый контроль ООО и ИП.</p></article>
+          <article><span class="n">05</span><h3 data-i18n="dir.5">Консалтинг и исследования</h3><p>Аудит процессов и дорожная карта.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="relocation" class="reg" aria-labelledby="h-reg" style="padding-top:0"><div class="container"><div class="reg-wrap">
+<div class="reg-side"><h2 id="h-reg" data-i18n="reg.title">Бизнес в Узбекистане под ключ</h2><p>Сопровождаем иностранных граждан и компании: от ПИНФЛ до статуса резидента IT Park и IT Card.</p><a class="btn btn-primary" href="#contact">Обсудить регистрацию</a></div>
+<ol class="reg-steps"><li class=""><span class="rn">Шаг 1</span><div><b>Персональный идентификационный номер</b><span class="rk">ПИНФЛ</span><p>Документы и получение ПИНФЛ.</p></div></li><li class=""><span class="rn">Шаг 2</span><div><b>Доступ к госуслугам</b><span class="rk">id.egov.uz</span><p>Регистрация и доступ к госуслугам.</p></div></li><li class="open"><span class="rn">Шаг 3</span><div><b>Регистрация юридического лица</b><span class="rk">Компания</span><p>Полное сопровождение создания компании.</p><ul class="bl"><li>Проверка и бронирование названия</li><li>Юридический адрес</li><li>Устав и решение учредителей</li><li>Документы для госрегистрации</li><li>Печать компании</li><li>Первые кадровые документы</li><li>Открытие банковского счёта</li></ul></div></li><li class="open"><span class="rn">Шаг 4</span><div><b>Статус резидента IT Park</b><span class="rk">IT Park</span><p>Пакет, подача и общение с IT Park.</p><ul class="bl"><li>Бизнес-план</li><li>Пакет документов и подача</li><li>Сопровождение регистрации</li><li>Ответы на запросы IT Park</li></ul></div></li><li class=""><span class="rn">Шаг 5</span><div><b>IT Card для вас и семьи</b><span class="rk">IT Card</span><p>Для заявителя и членов семьи.</p></div></li></ol></div></div></section>
+
+  <section aria-labelledby="h-proc" style="padding-top: 0">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="h-proc">Одна заявка, и команда в работе</h2>
+        <p>Номер заявки приходит сразу.</p>
+      </div>
+      <ol class="steps">
+        <li><span>Шаг 1</span><b>Опишите задачу</b><p>Пара предложений и направление. Форма подскажет остальное.</p></li>
+        <li><span>Шаг 2</span><b>Получите номер</b><p>Сразу после отправки.</p></li>
+        <li><span>Шаг 3</span><b>Команда подключается</b><p>Аналитики, разработчики и финансисты под вашу задачу.</p></li>
+        <li><span>Шаг 4</span><b>Видите результат</b><p>Этапы, документы и итог без лишних звонков.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="cases" aria-labelledby="h-cases" style="padding-top: 0">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="h-cases" data-i18n="sec.cases">Кейсы и проекты</h2>
+      </div>
+      <div class="cases">
+        <article class="case"><div class="shot" data-slot="case-1">[скриншот проекта, 1200×900]</div><span class="t">Дата-аналитика</span><h3>[Название проекта]</h3><dl><dt>Клиент</dt><dd>[компания, отрасль]</dd><dt>Задача</dt><dd>[что нужно было решить]</dd><dt>Результат</dt><dd>[измеримый итог]</dd></dl></article>
+        <article class="case"><div class="shot" data-slot="case-2">[скриншот проекта, 1200×900]</div><span class="t">Автоматизация</span><h3>[Название проекта]</h3><dl><dt>Клиент</dt><dd>[компания, отрасль]</dd><dt>Задача</dt><dd>[что нужно было решить]</dd><dt>Результат</dt><dd>[измеримый итог]</dd></dl></article>
+        <article class="case"><div class="shot" data-slot="case-3">[скриншот проекта, 1200×900]</div><span class="t">Финтех</span><h3>[Название проекта]</h3><dl><dt>Клиент</dt><dd>[компания, отрасль]</dd><dt>Задача</dt><dd>[что нужно было решить]</dd><dt>Результат</dt><dd>[измеримый итог]</dd></dl></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="trust" class="trust" aria-labelledby="h-trust">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="h-trust" data-i18n="sec.trust">Нам доверяют</h2>
+      </div>
+      <ul class="logos"><li>[логотип клиента]</li><li>[логотип клиента]</li><li>[логотип клиента]</li><li>[логотип клиента]</li><li>[логотип клиента]</li><li>[логотип клиента]</li></ul>
+      <div class="quotes">
+        <figure><blockquote>«[Отзыв клиента: задача и результат в двух-трёх предложениях]»</blockquote><figcaption>[Имя Фамилия], [должность, компания]</figcaption></figure>
+        <figure><blockquote>«[Отзыв клиента: задача и результат в двух-трёх предложениях]»</blockquote><figcaption>[Имя Фамилия], [должность, компания]</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="h-contact">
+    <div class="container">
+      <div>
+        <h2 id="h-contact" data-i18n="a.cta">Ваш бизнес. Наш пульс.</h2>
+        <p class="lede">Ответим в рабочее время.</p>
+        <dl>
+          <dt>Телефон</dt><dd><a href="tel:+998555005999">+998 555 005 999</a></dd>
+          <dt>E-mail</dt><dd><a href="mailto:info@finpulse.uz">info@finpulse.uz</a></dd>
+          <dt>Офис</dt><dd>Ташкент, ул. Ниёзбек йули, 2А</dd>
+        </dl>
+      </div>
+      <form data-demo novalidate>
+        <div class="field wide"><label for="a-dir">Направление</label>
+          <select id="a-dir" name="dir" required><option>Данные и аналитика</option><option>Автоматизация процессов</option><option>Финтех-решения</option><option>Финансы и бухгалтерия</option><option>Консалтинг и исследования</option><option>Регистрация бизнеса в Узбекистане</option><option>Пока не знаю</option></select></div>
+        <div class="field wide"><label for="a-task">Коротко о задаче</label><textarea id="a-task" name="task" required placeholder="Например: хотим видеть продажи по филиалам в одном дашборде"></textarea></div>
+        <div class="field"><label for="a-name">Имя</label><input id="a-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="a-tel">Телефон или Telegram</label><input id="a-tel" name="tel" autocomplete="tel" required placeholder="+998 XX XXX XX XX"></div>
+        <div class="form-end"><button class="btn btn-primary" type="submit"><span class="dot" aria-hidden="true"></span><span data-i18n="cta.request">Отправить заявку</span></button><small>Документы можно приложить позже.</small></div>
+        <p data-result role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="top">
+      <div class="brand"><a class="logo" href="#top" aria-label="FinPulse, наверх"><img src="assets/finpulse_logo_light.svg" alt="FinPulse" width="1361" height="456"></a><p class="tag" data-i18n="foot.tag">Данные в пульсе бизнеса</p></div>
+      <div><h3 data-i18n="nav.solutions">Решения</h3><ul><li><a href="#solutions" data-i18n="dir.1">Данные и дата-аналитика</a></li><li><a href="#solutions" data-i18n="dir.2">Автоматизация бизнес-процессов</a></li><li><a href="#solutions" data-i18n="dir.3">Финтех-решения</a></li><li><a href="#solutions" data-i18n="dir.4">Финансы и бухгалтерия</a></li><li><a href="#solutions" data-i18n="dir.5">Консалтинг и исследования</a></li><li><a href="#relocation" data-i18n="nav.reg2">Регистрация бизнеса в Узбекистане</a></li></ul></div>
+      <div><h3>Компания</h3><ul><li><a href="#top">О FinPulse</a></li><li><a href="#cases" data-i18n="nav.cases">Кейсы</a></li><li><a href="#trust" data-i18n="nav.clients">Клиенты</a></li><li><a href="#top">Политика конфиденциальности</a></li></ul></div>
+      <div><h3 data-i18n="nav.contacts">Контакты</h3><ul><li><a href="tel:+998555005999">+998 555 005 999</a></li><li><a href="mailto:info@finpulse.uz">info@finpulse.uz</a></li><li>[Telegram]</li><li>Ташкент, ул. Ниёзбек йули, 2А</li></ul></div>
+    </div>
+    <div class="bottom"><span>© 2026 FinPulse</span><div class="lang" role="group" aria-label="Язык"><button type="button" data-lang="uz" aria-pressed="false" lang="uz">O‘z</button><button type="button" data-lang="ru" aria-pressed="true" lang="ru">Рус</button><button type="button" data-lang="en" aria-pressed="false" lang="en">Eng</button></div></div>
+  </div>
+</footer>
+<div class="dz2"><button type="button" aria-expanded="false" aria-controls="dz-pop">Вариант A: Кабинет <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><nav class="pop" id="dz-pop" aria-label="Варианты дизайна"><a href="index.html" aria-current="page"><b>A</b><span>Кабинет</span><small>Строго по брендбуку</small></a><a href="b.html"><b>B</b><span>Обсидиан</span><small>Тёмный, поток данных</small></a><a href="c.html"><b>C</b><span>Атлас</span><small>Журнальный, фото</small></a><a href="d.html"><b>D</b><span>Импульс</span><small>Красное поле</small></a><a href="e.html"><b>E</b><span>Ведомость</span><small>Таблица, живые расчёты</small></a><a href="f.html"><b>F</b><span>Пульс</span><small>Кардиограмма, стек карточек</small></a><a href="g.html"><b>G</b><span>Кинетика</span><small>Швейцарская сетка</small></a><a href="h.html"><b>H</b><span>Стекло</span><small>Glass и бенто</small></a></nav></div>
+<script>window.PAGE_DICT = {
+  "a.hero": ["Данные в пульсе бизнеса", "Ma’lumotlar biznes pulsida", "Data at the pulse of business"],
+  "a.lede": ["Аналитика, автоматизация и финтех с финансовой экспертизой внутри.", "Tahlil, avtomatlashtirish va fintex, ichida moliyaviy ekspertiza bilan.", "Analytics, automation and fintech, with finance expertise built in."],
+  "a.sol": ["Пять направлений. Данные в основе.", "Besh yo‘nalish. Asosida ma’lumotlar.", "Five practices. Data comes first."],
+  "a.cta": ["Ваш бизнес. Наш пульс.", "Sizning biznesingiz. Bizning pulsimiz.", "Your business. Our pulse."]
+};</script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });
+(() => {
+  const doc = document.documentElement;
+  doc.classList.add("js");
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.FP = { RM };
+
+  /* ---------- i18n ---------- */
+  const D = {
+    "nav.solutions": ["Решения", "Yechimlar", "Solutions"],
+    "nav.cases": ["Кейсы", "Keyslar", "Cases"],
+    "nav.clients": ["Клиенты", "Mijozlar", "Clients"],
+    "nav.faq": ["Вопросы", "Savollar", "FAQ"],
+    "nav.insights": ["Insights", "Insights", "Insights"],
+    "nav.contacts": ["Контакты", "Aloqa", "Contacts"],
+    "nav.process": ["Как работаем", "Qanday ishlaymiz", "How we work"],
+    "cta.request": ["Отправить заявку", "Ariza yuborish", "Send a request"],
+    "cta.solutions": ["Смотреть решения", "Yechimlarni ko‘rish", "See solutions"],
+    "dir.1": ["Данные и дата-аналитика", "Ma’lumotlar va data-tahlil", "Data and analytics"],
+    "dir.2": ["Автоматизация бизнес-процессов", "Biznes-jarayonlarni avtomatlashtirish", "Business process automation"],
+    "dir.3": ["Финтех-решения", "Fintex yechimlar", "Fintech solutions"],
+    "dir.4": ["Финансы и бухгалтерия", "Moliya va buxgalteriya", "Finance and accounting"],
+    "dir.5": ["Консалтинг и исследования", "Konsalting va tadqiqotlar", "Consulting and research"],
+    "sec.cases": ["Кейсы и проекты", "Keyslar va loyihalar", "Cases and projects"],
+    "sec.trust": ["Нам доверяют", "Bizga ishonishadi", "Trusted by"],
+    "foot.tag": ["Данные в пульсе бизнеса", "Ma’lumotlar biznes pulsida", "Data at the pulse of business"],
+    "ui.menu": ["Меню", "Menyu", "Menu"],
+    "nav.reg": ["Регистрация", "Ro‘yxatdan o‘tish", "Registration"],
+    "nav.reg2": ["Регистрация бизнеса в Узбекистане", "O‘zbekistonda biznesni ro‘yxatdan o‘tkazish", "Business registration in Uzbekistan"],
+    "reg.title": ["Бизнес в Узбекистане под ключ", "O‘zbekistonda biznes: kalit topshirish", "Business in Uzbekistan, turnkey"],
+    "ui.top": ["Наверх", "Yuqoriga", "Back to top"],
+  };
+  const LANGS = ["ru", "uz", "en"];
+  const dict = Object.assign({}, D, window.PAGE_DICT || {});
+  const apply = (lang) => {
+    const i = Math.max(0, LANGS.indexOf(lang));
+    doc.lang = LANGS[i];
+    document.querySelectorAll("[data-i18n]").forEach((el) => { const row = dict[el.dataset.i18n]; if (row && row[i]) el.textContent = row[i]; });
+    document.querySelectorAll("[data-i18n-label]").forEach((el) => { const row = dict[el.dataset.i18nLabel]; if (row && row[i]) el.setAttribute("aria-label", row[i]); });
+    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === LANGS[i])));
+    try { localStorage.setItem("fp-lang", LANGS[i]); } catch (e) {}
+  };
+
+  /* ---------- toast ---------- */
+  const toast = document.createElement("div");
+  toast.className = "toast"; toast.setAttribute("role", "status"); toast.setAttribute("aria-live", "polite");
+  document.body.append(toast);
+  let tt;
+  window.FP.toast = (msg) => { toast.textContent = msg; toast.classList.add("is-on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("is-on"), 4200); };
+
+  /* ---------- skip link, progress, back to top ---------- */
+  const main = document.querySelector("main");
+  if (main) {
+    main.id = main.id || "main";
+    if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
+    const skip = document.createElement("a");
+    skip.className = "skip"; skip.href = "#" + main.id; skip.textContent = "К содержанию";
+    document.body.prepend(skip);
+  }
+  const bar = document.createElement("div"); bar.className = "progress"; bar.setAttribute("aria-hidden", "true"); document.body.append(bar);
+  const top = document.createElement("button");
+  top.className = "totop"; top.type = "button"; top.dataset.i18nLabel = "ui.top"; top.setAttribute("aria-label", "Наверх");
+  top.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" }));
+  document.body.append(top);
+
+  /* ---------- header: hide on scroll down, burger + sheet ---------- */
+  const hdr = document.querySelector("[data-hdr]");
+  let sheet, burger;
+  if (hdr) {
+    const links = [...hdr.querySelectorAll("ul a")];
+    const end = hdr.querySelector(".end") || hdr.querySelector(".container");
+    burger = document.createElement("button");
+    burger.className = "burger"; burger.type = "button";
+    burger.setAttribute("aria-expanded", "false"); burger.setAttribute("aria-controls", "fp-sheet");
+    burger.dataset.i18nLabel = "ui.menu"; burger.setAttribute("aria-label", "Меню");
+    burger.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="b1" d="M4 7h16"/><path class="b2" d="M4 12h16"/><path class="b3" d="M4 17h16"/></svg>';
+    end.append(burger);
+    sheet = document.createElement("div");
+    sheet.className = "sheet"; sheet.id = "fp-sheet"; sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true"); sheet.setAttribute("aria-label", "Меню");
+    const ul = document.createElement("ul");
+    links.forEach((a) => { const li = document.createElement("li"); const c = a.cloneNode(true); c.removeAttribute("aria-current"); li.append(c); ul.append(li); });
+    const sEnd = document.createElement("div"); sEnd.className = "sheet-end";
+    const cta = document.createElement("a"); cta.className = "sheet-cta"; cta.href = "#contact"; cta.dataset.i18n = "cta.request"; cta.textContent = "Отправить заявку";
+    const lang = hdr.querySelector(".lang");
+    sEnd.append(cta); if (lang) sEnd.append(lang.cloneNode(true));
+    sheet.append(ul, sEnd);
+    hdr.after(sheet);
+    const setOpen = (on) => {
+      burger.setAttribute("aria-expanded", String(on));
+      sheet.classList.toggle("is-open", on);
+      document.body.classList.toggle("no-scroll", on); doc.classList.toggle("no-scroll", on);
+      hdr.classList.remove("is-hidden");
+      if (on) sheet.querySelector("a")?.focus();
+    };
+    burger.addEventListener("click", () => setOpen(burger.getAttribute("aria-expanded") !== "true"));
+    sheet.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sheet.classList.contains("is-open")) { setOpen(false); burger.focus(); } });
+    sheet.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab") return;
+      const f = [...sheet.querySelectorAll("a, button")], first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); burger.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); burger.focus(); }
+    });
+    matchMedia("(min-width: 64.01rem)").addEventListener("change", (m) => { if (m.matches) setOpen(false); });
+
+    /* scrollspy */
+    const map = new Map();
+    links.forEach((a) => { const id = a.getAttribute("href"); if (id && id.length > 1) { const s = document.querySelector(id); if (s) map.set(s, a); } });
+    if (map.size) {
+      const spy = new IntersectionObserver((es) => es.forEach((en) => {
+        const a = map.get(en.target);
+        if (en.isIntersecting) { links.forEach((l) => l.removeAttribute("aria-current")); a.setAttribute("aria-current", "true"); }
+      }), { rootMargin: "-45% 0px -50% 0px" });
+      map.forEach((_, s) => spy.observe(s));
+    }
+  }
+  let lastY = scrollY, ticking = false;
+  const onScroll = () => {
+    const y = scrollY, h = doc.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${h > 0 ? Math.min(1, y / h) : 0})`;
+    top.classList.toggle("is-on", y > innerHeight * 1.2 && h - y > 140);
+    const dz = document.querySelector(".dz2"); if (dz) dz.classList.toggle("is-end", h - y < 140);
+    if (hdr && !(sheet && sheet.classList.contains("is-open"))) {
+      hdr.classList.toggle("is-scrolled", y > 8);
+      const hide = y > lastY && y > 320;
+      hdr.classList.toggle("is-hidden", hide && !hdr.contains(document.activeElement));
+    }
+    lastY = y; ticking = false;
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  /* ---------- language ---------- */
+  document.addEventListener("click", (e) => { const b = e.target.closest(".lang button"); if (b) apply(b.dataset.lang); });
+  let saved = "ru";
+  try { saved = localStorage.getItem("fp-lang") || "ru"; } catch (e) {}
+  if (saved !== "ru") apply(saved);
+
+  /* ---------- hero entrance + reveal ---------- */
+  const hero = main && main.querySelector("section");
+  if (hero && !RM) {
+    const h1 = hero.querySelector("h1");
+    if (h1 && !h1.hasAttribute("data-no-split")) {
+      const words = h1.textContent.trim().split(/\s+/);
+      h1.setAttribute("aria-label", h1.textContent.trim());
+      h1.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true" style="--w:${i}">${w}</span>`).join(" ");
+      h1.classList.add("words-in");
+    }
+    [...hero.querySelectorAll("[data-enter]")].forEach((el, i) => { el.classList.add("enter"); el.style.setProperty("--i", el.dataset.enter || i); });
+  }
+  const sel = window.REVEAL || "main section:not(:first-of-type) .container > *, main section:not(:first-of-type) [data-rv] > *";
+  const rvs = [...document.querySelectorAll(sel)].filter((el) => !el.closest("[data-no-rv]"));
+  if (!RM && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    rvs.forEach((el) => {
+      const sib = [...el.parentElement.children].indexOf(el);
+      el.style.setProperty("--i", Math.min(sib, 6));
+      if (el.getBoundingClientRect().top < innerHeight * 0.92) return; // already on screen: leave visible
+      el.classList.add("rv"); io.observe(el);
+    });
+  }
+
+  /* ---------- count-up ---------- */
+  const fmt = (v, d) => v.toLocaleString("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const counters = document.querySelectorAll("[data-count]");
+  const runCount = (el) => {
+    const to = parseFloat(el.dataset.count), d = (el.dataset.count.split(".")[1] || "").length, pre = el.dataset.pre || "", suf = el.dataset.suf || "";
+    if (RM) { el.textContent = pre + fmt(to, d) + suf; return; }
+    const t0 = performance.now(), dur = 1400;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = pre + fmt(to * e, d) + suf; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  if (counters.length) {
+    const co = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { runCount(en.target); co.unobserve(en.target); } }), { threshold: 0.4 });
+    counters.forEach((c) => co.observe(c));
+  }
+
+  /* ---------- forms: inline validation, phone mask, demo submit ---------- */
+  const MSG = {
+    valueMissing: "Заполните это поле.",
+    tel: "Введите номер полностью: +998 XX XXX XX XX, или Telegram в формате @username.",
+    email: "Введите e-mail полностью, например name@company.uz.",
+    short: "Опишите задачу чуть подробнее, хотя бы 10 символов.",
+  };
+  const fieldErr = (el) => {
+    if (el.validity.valueMissing) return MSG.valueMissing;
+    if (el.type === "email" && el.validity.typeMismatch) return MSG.email;
+    if (el.dataset.kind === "tel") {
+      const v = el.value.trim();
+      if (!(v.startsWith("@") ? /^@[A-Za-z0-9_]{4,}$/.test(v) : v.replace(/\D/g, "").length === 12)) return MSG.tel;
+    }
+    if (el.tagName === "TEXTAREA" && el.required && el.value.trim().length < 10) return MSG.short;
+    return "";
+  };
+  const showErr = (el, msg) => {
+    let e = document.getElementById(el.id + "-err");
+    if (!e) { e = document.createElement("span"); e.className = "err"; e.id = el.id + "-err"; el.after(e); el.setAttribute("aria-describedby", e.id); }
+    e.textContent = msg; el.setAttribute("aria-invalid", msg ? "true" : "false");
+  };
+  document.querySelectorAll("input[autocomplete='tel']").forEach((el) => {
+    el.dataset.kind = "tel"; el.setAttribute("inputmode", "tel");
+    el.addEventListener("input", () => {
+      const v = el.value;
+      if (v.trim().startsWith("@")) return;
+      let d = v.replace(/\D/g, "");
+      if (!d) { el.value = ""; return; }
+      if (!d.startsWith("998")) d = "998" + d.replace(/^998?/, "");
+      d = d.slice(0, 12);
+      const p = [d.slice(0, 3), d.slice(3, 5), d.slice(5, 8), d.slice(8, 10), d.slice(10, 12)].filter(Boolean);
+      el.value = "+" + p.join(" ");
+    });
+  });
+  document.querySelectorAll("form[data-demo]").forEach((f) => {
+    f.setAttribute("novalidate", "");
+    const els = [...f.querySelectorAll("input:not([type=radio]):not([type=checkbox]), select, textarea")].filter((el) => el.id);
+    els.forEach((el) => el.addEventListener("blur", () => { if (el.value || el.getAttribute("aria-invalid") === "true") showErr(el, fieldErr(el)); }));
+    els.forEach((el) => el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") showErr(el, fieldErr(el)); }));
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let first = null;
+      els.forEach((el) => { const m = fieldErr(el); showErr(el, m); if (m && !first) first = el; });
+      if (first) { first.focus(); return; }
+      const btn = f.querySelector("[type=submit]");
+      if (btn) { btn.disabled = true; btn.setAttribute("aria-busy", "true"); }
+      setTimeout(() => {
+        if (btn) { btn.disabled = false; btn.removeAttribute("aria-busy"); }
+        const out = f.querySelector("[data-result]");
+        const msg = "Это демо: заявка не отправлена. Перед запуском подключим отправку в CRM или Telegram.";
+        if (out) out.textContent = msg;
+        window.FP.toast(msg);
+      }, 700);
+    });
+  });
+
+  /* ---------- tabs ---------- */
+  document.querySelectorAll("[data-tabs]").forEach((root) => {
+    const tabs = [...root.querySelectorAll('[role="tab"]')];
+    const show = (t) => tabs.forEach((x) => {
+      const on = x === t, p = document.getElementById(x.getAttribute("aria-controls"));
+      x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; p.hidden = !on;
+      if (on && !RM) { p.classList.remove("swap"); void p.offsetWidth; p.classList.add("swap"); }
+    });
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => show(t));
+      t.addEventListener("keydown", (e) => {
+        const d = ["ArrowDown", "ArrowRight"].includes(e.key) ? 1 : ["ArrowUp", "ArrowLeft"].includes(e.key) ? -1 : 0;
+        if (e.key === "Home" || e.key === "End") { e.preventDefault(); const n = e.key === "Home" ? tabs[0] : tabs[tabs.length - 1]; n.focus(); show(n); return; }
+        if (!d) return;
+        e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); show(n);
+      });
+    });
+    show(tabs[0]);
+  });
+
+  /* ---------- carousels: buttons + keyboard ---------- */
+  document.querySelectorAll("[data-carousel]").forEach((c) => {
+    const track = c.querySelector("[data-track]"), prev = c.querySelector("[data-prev]"), next = c.querySelector("[data-next]");
+    const by = () => track.querySelector(":scope > *")?.getBoundingClientRect().width + 24 || 320;
+    const upd = () => { if (prev) prev.disabled = track.scrollLeft < 4; if (next) next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4; };
+    prev?.addEventListener("click", () => track.scrollBy({ left: -by(), behavior: RM ? "auto" : "smooth" }));
+    next?.addEventListener("click", () => track.scrollBy({ left: by(), behavior: RM ? "auto" : "smooth" }));
+    track.addEventListener("scroll", () => requestAnimationFrame(upd), { passive: true });
+    addEventListener("resize", upd); upd();
+  });
+
+  /* ---------- magnetic buttons (pointer: fine only) ---------- */
+  if (!RM && matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll("[data-magnetic]").forEach((b) => {
+      b.addEventListener("pointermove", (e) => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.28}px)`; });
+      b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+    });
+  }
+
+  /* ---------- design switcher ---------- */
+  const dz = document.querySelector(".dz2");
+  if (dz) {
+    const btn = dz.querySelector("button"), pop = dz.querySelector(".pop");
+    const set = (on) => { btn.setAttribute("aria-expanded", String(on)); pop.classList.toggle("is-open", on); };
+    btn.addEventListener("click", (e) => { e.stopPropagation(); set(btn.getAttribute("aria-expanded") !== "true"); });
+    document.addEventListener("click", (e) => { if (!dz.contains(e.target)) set(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && pop.classList.contains("is-open")) { set(false); btn.focus(); } });
+  }
+})();
+</script>
+<script>
+(() => {
+  const RM = window.FP.RM;
+  document.querySelectorAll(".bars i").forEach((b, i) => b.style.setProperty("--b", i));
+  const bars = document.querySelector(".bars");
+  new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); o.disconnect(); } }), { threshold: .3 }).observe(bars);
+  if (RM) return;
+  const cab = document.querySelector(".cab");
+  if (matchMedia("(pointer: fine)").matches) {
+    cab.parentElement.addEventListener("pointermove", (e) => { const r = cab.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; cab.style.transform = `perspective(1400px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`; });
+    cab.parentElement.addEventListener("pointerleave", () => { cab.style.transform = ""; });
+  }
+  const reqs = [...document.querySelectorAll(".req")]; let k = 0;
+  setInterval(() => { reqs.forEach((r) => r.classList.remove("tick")); reqs[k % reqs.length].classList.add("tick"); k++; }, 2600);
+})();
+</script>
+</body>
+</html>

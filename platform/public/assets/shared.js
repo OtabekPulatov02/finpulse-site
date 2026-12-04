@@ -90,7 +90,7 @@ document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && 
     const setOpen = (on) => {
       burger.setAttribute("aria-expanded", String(on));
       sheet.classList.toggle("is-open", on);
-      document.body.classList.toggle("no-scroll", on);
+      document.body.classList.toggle("no-scroll", on); doc.classList.toggle("no-scroll", on);
       hdr.classList.remove("is-hidden");
       if (on) sheet.querySelector("a")?.focus();
     };
