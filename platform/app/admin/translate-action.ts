@@ -21,6 +21,7 @@ export async function translateTexts(items: { text: string; from: string }[]): P
     return { ok: true, out: await translateBatch(clean) };
   } catch (e) {
     const msg = String((e as Error)?.message ?? "");
-    return { ok: false, error: /credit|quota|402|insufficient/i.test(msg) ? "Закончились кредиты переводчика на этот месяц." : "Переводчик не ответил. Попробуйте ещё раз." };
+    if (/credit card|add a credit/i.test(msg)) return { ok: false, error: "Переводчик ещё не подключён: нужен ключ Gemini или карта в Vercel AI Gateway." };
+    return { ok: false, error: /credit|quota|429|402|insufficient/i.test(msg) ? "Лимит переводчика исчерпан, попробуйте позже." : "Переводчик не ответил. Попробуйте ещё раз." };
   }
 }

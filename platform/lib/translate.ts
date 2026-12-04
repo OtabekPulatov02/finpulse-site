@@ -1,7 +1,7 @@
 import "server-only";
 import { generateText } from "ai";
 
-/** Machine translation through Vercel AI Gateway (auth: the deployment's OIDC token, no API key stored). */
+/** Machine translation. Uses Google Gemini when GEMINI_API_KEY is set (free tier), otherwise Vercel AI Gateway (OIDC auth, no stored key). */
 export const LANGS = ["ru", "uz", "en"] as const;
 export type Lang = (typeof LANGS)[number];
 export type Tri = Record<Lang, string>;
@@ -17,11 +17,11 @@ Answer with JSON only: an array with one object per input item, in the same orde
 
 export async function translateBatch(items: { text: string; from: Lang }[]): Promise<Tri[]> {
   const input = items.map((it, i) => ({ i, from: NAMES[it.from].split(" ")[0], text: it.text }));
-  const { text } = await generateText({
+  const text = process.env.GEMINI_API_KEY ? await gemini(JSON.stringify(input)) : (await generateText({
     model: MODEL, system: SYSTEM, temperature: 0.2, maxOutputTokens: 4000,
     prompt: JSON.stringify(input),
     abortSignal: AbortSignal.timeout(25_000),
-  });
+  })).text;
   const json = text.slice(text.indexOf("["), text.lastIndexOf("]") + 1);
   const out = JSON.parse(json) as Partial<Tri>[];
   if (!Array.isArray(out) || out.length !== items.length) throw new Error("shape");
@@ -30,4 +30,15 @@ export async function translateBatch(items: { text: string; from: Lang }[]): Pro
     for (const l of LANGS) r[l] = l === items[i].from ? items[i].text : String(o[l] ?? "").trim();
     return r;
   });
+}
+
+async function gemini(prompt: string) {
+  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
+    method: "POST", signal: AbortSignal.timeout(25_000),
+    headers: { "content-type": "application/json", authorization: `Bearer ${process.env.GEMINI_API_KEY}` },
+    body: JSON.stringify({ model: process.env.FP_GEMINI_MODEL ?? "gemini-2.5-flash", temperature: 0.2, messages: [{ role: "system", content: SYSTEM }, { role: "user", content: prompt }] }),
+  });
+  if (!r.ok) throw new Error(`gemini ${r.status} ${(await r.text()).slice(0, 200)}`);
+  const j = (await r.json()) as { choices?: { message?: { content?: string } }[] };
+  return j.choices?.[0]?.message?.content ?? "";
 }
