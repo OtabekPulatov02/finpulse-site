@@ -1,7 +1,7 @@
 import "server-only";
 import { generateText } from "ai";
 
-/** Machine translation. Uses Google Gemini when GEMINI_API_KEY is set (free tier), otherwise Vercel AI Gateway (OIDC auth, no stored key). */
+/** Machine translation. Provider by available secret: OPENAI_API_KEY, then GEMINI_API_KEY, then Vercel AI Gateway (OIDC). */
 export const LANGS = ["ru", "uz", "en"] as const;
 export type Lang = (typeof LANGS)[number];
 export type Tri = Record<Lang, string>;
@@ -17,7 +17,7 @@ Answer with JSON only: an array with one object per input item, in the same orde
 
 export async function translateBatch(items: { text: string; from: Lang }[]): Promise<Tri[]> {
   const input = items.map((it, i) => ({ i, from: NAMES[it.from].split(" ")[0], text: it.text }));
-  const text = process.env.GEMINI_API_KEY ? await gemini(JSON.stringify(input)) : (await generateText({
+  const text = process.env.OPENAI_API_KEY ? await openai(JSON.stringify(input)) : process.env.GEMINI_API_KEY ? await gemini(JSON.stringify(input)) : (await generateText({
     model: MODEL, system: SYSTEM, temperature: 0.2, maxOutputTokens: 4000,
     prompt: JSON.stringify(input),
     abortSignal: AbortSignal.timeout(25_000),
@@ -39,6 +39,18 @@ async function gemini(prompt: string) {
     body: JSON.stringify({ model: process.env.FP_GEMINI_MODEL ?? "gemini-2.5-flash", temperature: 0.2, messages: [{ role: "system", content: SYSTEM }, { role: "user", content: prompt }] }),
   });
   if (!r.ok) throw new Error(`gemini ${r.status} ${(await r.text()).slice(0, 200)}`);
+  const j = (await r.json()) as { choices?: { message?: { content?: string } }[] };
+  return j.choices?.[0]?.message?.content ?? "";
+}
+
+async function openai(prompt: string) {
+  const model = process.env.FP_OPENAI_MODEL ?? "gpt-5.4-mini";
+  const r = await fetch("https://api.openai.com/v1/chat/completions", {
+    method: "POST", signal: AbortSignal.timeout(25_000),
+    headers: { "content-type": "application/json", authorization: `Bearer ${process.env.OPENAI_API_KEY}` },
+    body: JSON.stringify({ model, reasoning_effort: "low", messages: [{ role: "system", content: SYSTEM }, { role: "user", content: prompt }] }),
+  });
+  if (!r.ok) throw new Error(`openai ${r.status} ${(await r.text()).slice(0, 200)}`);
   const j = (await r.json()) as { choices?: { message?: { content?: string } }[] };
   return j.choices?.[0]?.message?.content ?? "";
 }
