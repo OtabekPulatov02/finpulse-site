@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { parse, HTMLElement } from "node-html-parser";
 import type { L3, SiteData, Plan, Service } from "@/lib/site-data";
-import { LEAD_URL } from "@/lib/env";
+import { LEAD_URL, SUPABASE_URL } from "@/lib/env";
 import { walkTexts, applyLayout, ensureIds, type Layout } from "@/lib/theme-texts";
 
 export const THEME_SLUGS = ["a", "b", "c", "d", "e", "f", "g", "h"] as const;
@@ -99,6 +99,37 @@ function faqHtml(d: SiteData, slug: string, dict: Dict) {
   return `<section id="faq" class="fp-faq" aria-labelledby="h-fpfaq"><div class="container"><h2 id="h-fpfaq" data-i18n="faq.title">${esc(dict["faq.title"][0])}</h2><div class="fp-qa">${items}</div></div></section>`;
 }
 
+const media = (p: string | null) => (p ? `${SUPABASE_URL}/storage/v1/object/public/media/${encodeURI(p)}` : "");
+
+function casesHtml(d: SiteData, dict: Dict) {
+  if (!d.cases.length) return "";
+  const k = (key: string, v: L3) => { dict[key] = tri(v); return `data-i18n="${key}"`; };
+  if (!dict["cases.task"]) { dict["cases.task"] = ["Задача", "Vazifa", "Task"]; dict["cases.solution"] = ["Решение", "Yechim", "Solution"]; dict["cases.result"] = ["Результат", "Natija", "Result"]; }
+  const L = (key: string) => `<dt data-i18n="${key}">${esc(dict[key][0])}</dt>`;
+  const svc = new Map(d.services.map((s) => [s.slug, s]));
+  const cards = d.cases.map((c) => {
+    const b = `db.case.${c.id}`, sv = c.service_slug ? svc.get(c.service_slug) : undefined;
+    const row = (name: string, v: L3) => (l3(v) ? `${L(`cases.${name}`)}<dd ${k(`${b}.${name}`, v)}>${esc(l3(v))}</dd>` : "");
+    return `<article class="fp-case">${c.image_path ? `<div class="fp-case-img"><img src="${media(c.image_path)}" alt="" loading="lazy" decoding="async"></div>` : ""}
+<div class="fp-case-body">${sv || l3(c.client) ? `<p class="fp-case-meta">${sv ? `<span ${k(`${b}.svc`, sv.title)}>${esc(l3(sv.title))}</span>` : ""}${l3(c.client) ? `<span ${k(`${b}.client`, c.client)}>${esc(l3(c.client))}</span>` : ""}</p>` : ""}
+<h3 ${k(`${b}.title`, c.title)}>${esc(l3(c.title))}</h3><dl>${row("task", c.task)}${row("solution", c.solution)}${row("result", c.result)}</dl></div></article>`;
+  }).join("");
+  return `<section id="cases" class="fp-cases" aria-labelledby="h-fpcases"><div class="container"><h2 id="h-fpcases" data-i18n="sec.cases">${esc(dict["sec.cases"]?.[0] || "Кейсы и проекты")}</h2><div class="fp-case-grid">${cards}</div></div></section>`;
+}
+
+function trustHtml(d: SiteData, dict: Dict) {
+  if (!d.logos.length && !d.testimonials.length) return "";
+  const k = (key: string, v: L3) => { dict[key] = tri(v); return `data-i18n="${key}"`; };
+  const logos = d.logos.map((l) => { const img = `<img src="${media(l.logo_path)}" alt="${esc(l.name)}" loading="lazy" decoding="async">`; return `<li>${l.url ? `<a href="${esc(l.url)}" rel="noopener nofollow" target="_blank">${img}</a>` : img}</li>`; }).join("");
+  const quotes = d.testimonials.map((t) => {
+    const b = `db.tst.${t.id}`;
+    const who = [l3(t.role), t.company].filter(Boolean).join(", ");
+    if (l3(t.role)) dict[`${b}.who`] = tri(t.role).map((r) => [r, t.company].filter(Boolean).join(", ")) as [string, string, string];
+    return `<figure class="fp-quote"><blockquote ${k(`${b}.q`, t.quote)}>${esc(l3(t.quote))}</blockquote><figcaption>${t.avatar_path ? `<img src="${media(t.avatar_path)}" alt="" width="44" height="44" loading="lazy">` : ""}<span><b>${esc(t.author)}</b>${who ? `<small${l3(t.role) ? ` data-i18n="${b}.who"` : ""}>${esc(who)}</small>` : ""}</span></figcaption></figure>`;
+  }).join("");
+  return `<section id="trust" class="fp-trust" aria-labelledby="h-fptrust"><div class="container"><h2 id="h-fptrust" data-i18n="sec.trust">${esc(dict["sec.trust"]?.[0] || "Нам доверяют")}</h2>${logos ? `<ul class="fp-logos">${logos}</ul>` : ""}${quotes ? `<div class="fp-quotes">${quotes}</div>` : ""}</div></section>`;
+}
+
 export async function renderTheme(d: SiteData, slug: string, opts: { preview?: boolean; origin: string; embed?: boolean }) {
   const html = await template(slug);
   // only this theme's per-line overrides travel to the browser
@@ -149,10 +180,23 @@ export async function renderTheme(d: SiteData, slug: string, opts: { preview?: b
     else root.querySelector("#contact")?.insertAdjacentHTML("beforebegin", faq);
   }
 
+  // cases and trust come from the admin; with nothing published the theme's placeholder block is dropped
+  for (const [id, html] of [["cases", casesHtml(d, dict)], ["trust", trustHtml(d, dict)]] as const) {
+    const own = root.querySelector(`section#${id}`);
+    if (own) { if (html) own.replaceWith(parse(html)); else own.remove(); }
+    else if (html) root.querySelector("#contact")?.insertAdjacentHTML("beforebegin", html);
+  }
+
   const th = d.themes.find((t) => t.slug === slug);
   // per-theme section order and visibility
   applyLayout(root, (th?.settings as { layout?: Layout } | undefined)?.layout);
-  if ((th?.settings as { layout?: Layout } | undefined)?.layout?.hidden?.includes("pricing")) root.querySelector('[href="#pricing"][data-i18n="nav.pricing"]')?.remove();
+  // in-page links to blocks that are not on the page any more (hidden or empty) are dropped, with their list item
+  root.querySelectorAll('a[href^="#"]').forEach((a) => {
+    const id = a.getAttribute("href")!.slice(1);
+    if (!id || id === "main" || id === "top" || root.querySelector(`[id="${id}"]`)) return;
+    const li = a.parentNode as HTMLElement;
+    if (li?.tagName === "LI" && li.querySelectorAll("a").length === 1) li.remove(); else a.remove();
+  });
 
   // theme banner
   const bn = th?.settings?.banner;

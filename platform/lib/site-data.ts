@@ -11,13 +11,16 @@ export type SiteData = {
   settings: { active_theme: string; active_loader: string; loader_mode: string; seo: { title?: L3 | string; description?: L3 | string } };
   contacts: { phone: string | null; email: string | null; address: L3 | null; telegram: string | null; instagram: string | null; facebook: string | null; whatsapp: string | null; linkedin: string | null; youtube: string | null; work_hours: L3 | null };
   themes: Theme[]; plans: Plan[]; services: Service[]; faqs: { id: string; question: L3; answer: L3 }[];
+  cases: { id: string; title: L3; client: L3; task: L3; solution: L3; result: L3; image_path: string | null; service_slug: string | null }[];
+  testimonials: { id: string; author: string; company: string | null; role: L3; quote: L3; avatar_path: string | null }[];
+  logos: { id: string; name: string; url: string | null; logo_path: string }[];
   i18n: Record<string, [string, string, string]>;
   loader: { slug: string; dark: unknown; light: unknown } | null;
 };
 
 async function load(): Promise<SiteData> {
   const sb = supabasePublic();
-  const [s, c, th, pl, sv, tr, fq] = await Promise.all([
+  const [s, c, th, pl, sv, tr, fq, cs, ts, lg] = await Promise.all([
     sb.from("site_settings").select("active_theme, active_loader, loader_mode, seo").eq("id", 1).single(),
     sb.from("contacts").select("phone, email, address, telegram, instagram, facebook, whatsapp, linkedin, youtube, work_hours").eq("id", 1).single(),
     sb.from("themes").select("slug, name, description, accent, is_enabled, is_custom, settings, sort").order("sort"),
@@ -25,6 +28,9 @@ async function load(): Promise<SiteData> {
     sb.from("services").select("id, slug, category, sort, is_featured, title, summary, price, price_prefix, price_unit, price_note").eq("is_visible", true).order("sort"),
     sb.from("translations").select("key, ru, uz, en"),
     sb.from("faqs").select("id, question, answer").eq("is_visible", true).order("sort"),
+    sb.from("cases").select("id, title, client, task, solution, result, image_path, service_slug").eq("is_published", true).order("sort"),
+    sb.from("testimonials").select("id, author, company, role, quote, avatar_path").eq("is_published", true).order("sort"),
+    sb.from("client_logos").select("id, name, url, logo_path").eq("is_published", true).order("sort"),
   ]);
   const settings = (s.data ?? { active_theme: "a", active_loader: "silk", loader_mode: "full", seo: {} }) as SiteData["settings"];
   let loader: SiteData["loader"] = null;
@@ -37,8 +43,8 @@ async function load(): Promise<SiteData> {
   return {
     settings, loader, i18n,
     contacts: (c.data ?? {}) as SiteData["contacts"],
-    themes: (th.data ?? []) as Theme[], faqs: (fq.data ?? []) as SiteData["faqs"], plans: (pl.data ?? []) as Plan[], services: (sv.data ?? []) as Service[],
+    themes: (th.data ?? []) as Theme[], faqs: (fq.data ?? []) as SiteData["faqs"], cases: (cs.data ?? []) as SiteData["cases"], testimonials: (ts.data ?? []) as SiteData["testimonials"], logos: (lg.data ?? []) as SiteData["logos"], plans: (pl.data ?? []) as Plan[], services: (sv.data ?? []) as Service[],
   };
 }
 
-export const getSiteData = unstable_cache(load, ["site-data-v1"], { tags: ["site"], revalidate: 300 });
+export const getSiteData = unstable_cache(load, ["site-data-v2"], { tags: ["site"], revalidate: 300 });

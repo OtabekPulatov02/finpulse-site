@@ -242,3 +242,8 @@ details.sum > .body { padding: 0 18px 18px; }
 .nav-pending { margin-left: auto; width: 14px; height: 14px; border-radius: 50%; border: 2px solid color-mix(in oklab, var(--side-ink) 25%, transparent); border-top-color: var(--accent); animation: adm-spin .7s linear infinite; }
 @keyframes adm-spin { to { transform: rotate(360deg); } }
 .side nav a:has(.nav-pending)::after { display: none; }
+.imgf-prev { width: 96px; height: 72px; flex: none; border: 1px solid var(--line-soft); border-radius: var(--r-s); display: grid; place-items: center; overflow: hidden; background: repeating-conic-gradient(var(--line-2) 0 25%, transparent 0 50%) 0 0 / 12px 12px; }
+.imgf-prev.round { width: 72px; border-radius: 50%; }
+.imgf-prev img { width: 100%; height: 100%; object-fit: contain; }
+.imgf-prev.round img { object-fit: cover; }
+.sum-thumb { width: 40px; height: 30px; object-fit: contain; border-radius: 6px; background: var(--line-2); }

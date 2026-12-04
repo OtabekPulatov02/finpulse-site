@@ -14,11 +14,12 @@ export async function themeModel(slug: string) {
   ensureIds(root);
   const items: TextItem[] = [];
   const seen = new Set<string>();
-  walkTexts(root, slug, (_el, it) => { if (!seen.has(it.key)) { seen.add(it.key); items.push(it); } });
+  // blocks that are fed from the admin (cases, trust, faq) are not edited line by line
+  walkTexts(root, slug, (_el, it) => { if (!seen.has(it.key) && !["cases", "trust", "faq"].includes(it.section)) { seen.add(it.key); items.push(it); } });
   const sections = sectionsOf(root);
   // shared blocks are inserted before #contact by the renderer
   const ci = sections.findIndex((s) => s.id === "contact");
-  const shared = [{ id: "pricing", title: "Тарифы" }, ...(sections.some((s) => s.id === "faq") ? [] : [{ id: "faq", title: "Частые вопросы" }])];
+  const shared = [...(sections.some((s) => s.id === "cases") ? [] : [{ id: "cases", title: "Кейсы" }]), ...(sections.some((s) => s.id === "trust") ? [] : [{ id: "trust", title: "Клиенты и отзывы" }]), { id: "pricing", title: "Тарифы" }, ...(sections.some((s) => s.id === "faq") ? [] : [{ id: "faq", title: "Частые вопросы" }])];
   if (ci >= 0) sections.splice(ci, 0, ...shared); else sections.push(...shared);
   return { items, sections };
 }
