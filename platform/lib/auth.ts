@@ -50,12 +50,15 @@ export async function requireStaff(cap?: Cap) {
 }
 
 /** Calls the admin-users edge function with the caller's own access token. */
-export async function adminUsers(body: Record<string, unknown>) {
+export async function adminUsers(body: Record<string, unknown>) { return callFn("admin-users", body); }
+
+/** Calls an edge function as the signed-in staff member (their JWT decides what is allowed). */
+export async function callFn(name: string, body: Record<string, unknown>) {
   const sb = await supabaseServer();
   const { data } = await sb.auth.getSession();
   const token = data.session?.access_token;
   if (!token) return { ok: false, status: 401, data: { error: "auth" } as Record<string, unknown> };
-  const r = await fetch(`${SUPABASE_URL}/functions/v1/admin-users`, {
+  const r = await fetch(`${SUPABASE_URL}/functions/v1/${name}`, {
     method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${token}` }, body: JSON.stringify(body), cache: "no-store",
   });
   return { ok: r.ok, status: r.status, data: (await r.json().catch(() => ({}))) as Record<string, unknown> };

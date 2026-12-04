@@ -1,5 +1,5 @@
 "use server";
-import { requireStaff } from "@/lib/auth";
+import { requireStaff, can } from "@/lib/auth";
 import { translateBatch, LANGS, type Lang, type Tri } from "@/lib/translate";
 
 // simple per-user throttle inside one server instance
@@ -7,7 +7,8 @@ const hits = new Map<string, number[]>();
 const LIMIT = 40, WINDOW = 60_000;
 
 export async function translateTexts(items: { text: string; from: string }[]): Promise<{ ok: true; out: Tri[] } | { ok: false; error: string }> {
-  const me = await requireStaff("content");
+  const me = await requireStaff();
+  if (!can(me, "content") && !can(me, "support")) return { ok: false, error: "Нет прав на перевод." };
   const now = Date.now(), h = (hits.get(me.id) ?? []).filter((t) => now - t < WINDOW);
   if (h.length >= LIMIT) return { ok: false, error: "Слишком много переводов подряд. Подождите минуту." };
   hits.set(me.id, [...h, now]);
