@@ -1,0 +1,174 @@
+import "server-only";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { parse, HTMLElement } from "node-html-parser";
+import type { L3, SiteData, Plan, Service } from "@/lib/site-data";
+import { LEAD_URL } from "@/lib/env";
+
+export const THEME_SLUGS = ["a", "b", "c", "d", "e", "f", "g", "h"] as const;
+const DARK_THEMES = new Set(["b"]);
+const ROOT = process.cwd();
+const tplCache = new Map<string, string>();
+const fileCache = new Map<string, unknown>();
+
+const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
+const l3 = (v: L3 | string | null | undefined, lang: keyof L3 = "ru") => (typeof v === "string" ? v : (v?.[lang] || v?.ru || ""));
+const tri = (v: L3 | string | null | undefined): [string, string, string] => (typeof v === "string" ? [v, v, v] : [v?.ru ?? "", v?.uz || v?.ru || "", v?.en || v?.ru || ""]);
+const NB = " ";
+export const fmtMoney = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, NB);
+const CUR: Record<string, [string, string, string]> = { UZS: ["сум", "so‘m", "UZS"], USD: ["$", "$", "$"] };
+// JSON for an inline <script>: never let data close the tag
+const safeJson = (v: unknown) => JSON.stringify(v).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+
+async function template(slug: string) {
+  if (!tplCache.has(slug)) tplCache.set(slug, await readFile(path.join(ROOT, "themes", `${slug}.html`), "utf8"));
+  return tplCache.get(slug)!;
+}
+async function builtinLoader(slug: string, variant: "dark" | "light") {
+  const k = `${slug}-${variant}`;
+  if (!fileCache.has(k)) {
+    try { fileCache.set(k, JSON.parse(await readFile(path.join(ROOT, "loaders", `${k}.json`), "utf8"))); } catch { fileCache.set(k, null); }
+  }
+  return fileCache.get(k);
+}
+
+function phoneHref(p: string) { const d = p.replace(/[^\d+]/g, ""); return d.startsWith("+") ? d : `+${d}`; }
+function tgLink(t: string | null) {
+  const h = (t || "finpulse_support_bot").replace(/^@|^https?:\/\/t\.me\//, "").replace(/[^A-Za-z0-9_]/g, "");
+  return `<a href="https://t.me/${h}" rel="noopener">@${h}</a>`;
+}
+
+type Dict = Record<string, [string, string, string]>;
+
+function pricingHtml(d: SiteData, slug: string, dict: Dict) {
+  const s = d.themes.find((t) => t.slug === slug)?.settings ?? {};
+  if (s.show_pricing === false || (!d.plans.length && !d.services.length)) return "";
+  const key = (k: string, v: L3 | string | null | undefined) => { dict[k] = tri(v); return `data-i18n="${k}"`; };
+  const T = (k: string, fb: string) => `<span data-i18n="${k}">${esc(dict[k]?.[0] || fb)}</span>`;
+  const price = (p: { id: string; price: number | null; price_prefix: L3 }, unit: L3 | null, cur = "UZS", base: string) => {
+    if (p.price == null) return `<em class="is-req" data-i18n="pricing.on_request">${esc(dict["pricing.on_request"]?.[0] || "по запросу")}</em>`;
+    const pre = l3(p.price_prefix);
+    const c = CUR[cur] ?? [cur, cur, cur];
+    const u = unit ? tri(unit) : (["", "", ""] as [string, string, string]);
+    dict[`${base}.money`] = [0, 1, 2].map((i) => `${tri(p.price_prefix)[i]} ${fmtMoney(p.price!)} ${c[i]}${u[i] ? " " + u[i] : ""}`.trim()) as [string, string, string];
+    return `<em data-i18n="${base}.money">${esc(`${pre} ${fmtMoney(p.price)} ${c[0]}${u[0] ? " " + u[0] : ""}`.trim())}</em>`;
+  };
+  const plan = (p: Plan) => {
+    const b = `db.plan.${p.id}`;
+    const feats = (p.features ?? []).map((f, i) => `<li ${key(`${b}.f${i}`, f as L3 | string)}>${esc(l3(f as L3 | string))}</li>`).join("");
+    const c = CUR[p.currency] ?? [p.currency, p.currency, p.currency];
+    const pr = p.price == null ? `<b data-i18n="pricing.on_request">${esc(dict["pricing.on_request"]?.[0] || "по запросу")}</b>` :
+      `<span ${key(`${b}.pre`, p.price_prefix)}>${esc(l3(p.price_prefix))}</span><b>${fmtMoney(p.price)}</b><span data-i18n="${b}.cur">${esc(c[0])}</span><span ${key(`${b}.per`, p.period)}>${esc(l3(p.period))}</span>`;
+    dict[`${b}.cur`] = c;
+    const name = l3(p.name);
+    return `<article class="fp-plan${p.is_highlighted ? " is-hl" : ""}">${p.is_highlighted ? `<span class="fp-tag" data-i18n="pricing.popular">${esc(dict["pricing.popular"]?.[0] || "Чаще выбирают")}</span>` : ""}
+<h3 ${key(`${b}.name`, p.name)}>${esc(name)}</h3><p class="fp-price">${pr}</p><ul class="fp-feat">${feats}</ul>${l3(p.note) ? `<p class="fp-note" ${key(`${b}.note`, p.note)}>${esc(l3(p.note))}</p>` : ""}
+<a class="fp-btn" href="#contact" data-fp-lead="${esc(name)}" ${key(`${b}.cta`, l3(p.cta) ? p.cta : { ru: "Выбрать тариф", uz: "Tarifni tanlash", en: "Choose plan" })}>${esc(l3(p.cta) || "Выбрать тариф")}</a></article>`;
+  };
+  const svc = (x: Service) => {
+    const b = `db.svc.${x.id}`;
+    const sum = l3(x.summary);
+    return `<li><b ${key(`${b}.t`, x.title)}>${esc(l3(x.title))}</b>${price(x, x.price_unit && l3(x.price_unit) ? x.price_unit : null, "UZS", b)}${sum ? `<p ${key(`${b}.s`, x.summary)}>${esc(sum)}</p>` : ""}</li>`;
+  };
+  const extra = d.services.filter((x) => x.category === "extra");
+  const reloc = s.show_relocation === false ? [] : d.services.filter((x) => x.category === "relocation");
+  if (!dict["pricing.popular"]) dict["pricing.popular"] = ["Чаще выбирают", "Ko‘p tanlanadi", "Most chosen"];
+  return `<section id="pricing" class="fp-pricing" aria-labelledby="h-pricing"><div class="container">
+<h2 id="h-pricing">${T("pricing.title", "Тарифы на бухгалтерское сопровождение")}</h2><p class="fp-lede">${T("pricing.lede", "")}</p>
+${d.plans.length ? `<div class="fp-plans">${d.plans.map(plan).join("")}</div>` : ""}
+${extra.length || reloc.length ? `<div class="fp-extra">${extra.length ? `<div><h3>${T("pricing.extra", "Дополнительные услуги")}</h3><ul class="fp-list">${extra.map(svc).join("")}</ul></div>` : ""}${reloc.length ? `<div><h3>${T("pricing.reloc", "Регистрация бизнеса")}</h3><ul class="fp-list">${reloc.map(svc).join("")}</ul></div>` : ""}</div>` : ""}
+</div></section>`;
+}
+
+function faqHtml(d: SiteData, slug: string, dict: Dict) {
+  const s = d.themes.find((t) => t.slug === slug)?.settings ?? {};
+  const list = d.faqs ?? [];
+  if (s.show_faq === false || !list.length) return "";
+  const items = list.map((f) => {
+    dict[`db.faq.${f.id}.q`] = tri(f.question); dict[`db.faq.${f.id}.a`] = tri(f.answer);
+    return `<details><summary data-i18n="db.faq.${f.id}.q">${esc(l3(f.question))}</summary><p data-i18n="db.faq.${f.id}.a">${esc(l3(f.answer))}</p></details>`;
+  }).join("");
+  if (!dict["faq.title"]) dict["faq.title"] = ["Частые вопросы", "Ko‘p beriladigan savollar", "FAQ"];
+  return `<section id="faq" class="fp-faq" aria-labelledby="h-fpfaq"><div class="container"><h2 id="h-fpfaq" data-i18n="faq.title">${esc(dict["faq.title"][0])}</h2><div class="fp-qa">${items}</div></div></section>`;
+}
+
+export async function renderTheme(d: SiteData, slug: string, opts: { preview?: boolean; origin: string }) {
+  let html = await template(slug);
+  const dict: Dict = { ...d.i18n };
+  const c = d.contacts;
+
+  // shared contacts, edited once in the admin
+  if (c.phone) html = html.replaceAll("tel:+998555005999", `tel:${phoneHref(c.phone)}`).replaceAll("+998 555 005 999", esc(c.phone));
+  if (c.email) html = html.replaceAll("info@finpulse.uz", esc(c.email));
+  const addr = l3(c.address);
+  if (addr) html = html.replaceAll("Ташкент, ул. Ниёзбек йули, 2А", esc(addr));
+  html = html.replaceAll("[Telegram]", tgLink(c.telegram)).replaceAll("[@username]", tgLink(c.telegram));
+
+  const root = parse(html, { comment: true, blockTextElements: { script: true, style: true, noscript: true } });
+  const head = root.querySelector("head")!;
+
+  // SEO
+  const title = l3(d.settings.seo?.title as L3 | string);
+  const descr = l3(d.settings.seo?.description as L3 | string);
+  if (title) { const t = root.querySelector("title"); if (t) t.set_content(esc(title)); }
+  if (descr) { const m = root.querySelector('meta[name="description"]'); if (m) m.setAttribute("content", descr); }
+
+  // DB translations override template text (ru server-side; uz/en switch on the client)
+  root.querySelectorAll("[data-i18n]").forEach((el) => { const r = dict[el.getAttribute("data-i18n")!]; if (r && r[0] && !el.querySelector("*")) el.set_content(esc(r[0])); });
+
+  // pricing: nav link + section before #contact
+  const pricing = pricingHtml(d, slug, dict);
+  if (pricing) {
+    const contact = root.querySelector("#contact");
+    if (contact) contact.insertAdjacentHTML("beforebegin", pricing);
+    const hdr = root.querySelector("header[data-hdr]");
+    const sol = hdr?.querySelector('[data-i18n="nav.solutions"]') as HTMLElement | null;
+    if (sol) {
+      const host = (sol.parentNode as HTMLElement)?.tagName === "LI" ? (sol.parentNode as HTMLElement) : sol;
+      const clone = parse(host.toString()).firstChild as HTMLElement;
+      const a = (clone.getAttribute?.("data-i18n") ? clone : clone.querySelector("[data-i18n]")) as HTMLElement;
+      a.setAttribute("data-i18n", "nav.pricing"); a.setAttribute("href", "#pricing"); a.removeAttribute("aria-current"); a.set_content(esc(dict["nav.pricing"]?.[0] || "Тарифы"));
+      host.insertAdjacentHTML("afterend", clone.toString());
+    }
+  }
+
+  // FAQ: one shared list; replaces a theme's own FAQ block if it has one
+  const faq = faqHtml(d, slug, dict);
+  if (faq) {
+    const own = root.querySelector("section#faq");
+    if (own) own.replaceWith(parse(faq));
+    else root.querySelector("#contact")?.insertAdjacentHTML("beforebegin", faq);
+  }
+
+  // theme banner
+  const th = d.themes.find((t) => t.slug === slug);
+  const bn = th?.settings?.banner;
+  let bannerHtml = "";
+  if (bn?.enabled && l3(bn.text)) {
+    dict["db.banner"] = tri(bn.text);
+    const link = /^(#[\w-]+|https:\/\/[^\s"]+)$/.test(bn.link ?? "") ? bn.link! : "#contact";
+    bannerHtml = `<div class="fp-banner" role="region" aria-label="Объявление" data-v="${esc(l3(bn.text).length + slug)}"><div class="container"><a href="${esc(link)}" data-i18n="db.banner">${esc(l3(bn.text))}</a><button type="button" aria-label="Скрыть">✕</button></div></div>`;
+  }
+
+  // loader
+  let loaderHtml = "";
+  if (d.loader && d.settings.loader_mode !== "off") {
+    const variant = th?.settings?.loader_variant ?? (DARK_THEMES.has(slug) ? "light" : "dark");
+    const anim = (variant === "light" ? d.loader.light : d.loader.dark) ?? (await builtinLoader(d.loader.slug, variant)) ?? (await builtinLoader("silk", variant));
+    loaderHtml = `<div id="fp-loader" data-theme="${variant}" role="status" aria-live="polite" aria-busy="true" aria-label="Загрузка страницы"><i aria-hidden="true"></i></div>` +
+      `<script type="application/json" id="fp-loader-data">${safeJson({ mode: d.settings.loader_mode, anim })}</script><script src="/assets/loader.js"></script>`;
+  }
+
+  const svcNames = d.services.filter((x) => x.category !== "relocation").map((x) => l3(x.title)).concat(d.plans.map((p) => l3(p.name))).filter(Boolean);
+  const data = { theme: slug, leadUrl: LEAD_URL, i18n: dict, services: svcNames };
+  const headExtra = `<link rel="canonical" href="${esc(opts.origin)}/">${opts.preview ? '<meta name="robots" content="noindex, nofollow">' : ""}`;
+
+  let out = root.toString()
+    .replace("<!--FP:HEAD-->", headExtra)
+    .replace("<!--FP:LOADER-->", loaderHtml + bannerHtml)
+    .replace("<!--FP:DATA-->", `<script>window.FP_DATA=${safeJson(data)}</script>`);
+  if (!head) out = out;
+  // every executable inline/external script gets the per-request nonce
+  out = out.replace(/<script(?![^>]*type="application\/(?:ld\+)?json")/g, '<script nonce="__NONCE__"');
+  return out;
+}
