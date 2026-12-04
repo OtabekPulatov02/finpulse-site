@@ -7,7 +7,8 @@ import { themeUi } from "@/lib/theme-ui";
 import { Nav, type NavItem } from "@/components/Nav";
 import { I } from "@/components/icons";
 import { LoaderWarm } from "@/components/AdminLoader";
-import { logout, setUi } from "@/app/admin/actions";
+import { logout } from "@/app/admin/actions";
+import { UiToggle } from "@/components/UiToggle";
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
   const sb = await supabaseServer();
@@ -46,13 +47,12 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       { href: "/admin/audit", label: "Журнал действий", icon: "audit", group: "Доступ" },
     ] as NavItem[] : []),
   ];
-  const logo = ui === "dark" ? "/assets/finpulse_logo_light.svg" : "/assets/finpulse_logo_primary.svg";
   return (
     <div data-ui={ui}>
       <LoaderWarm />
       <div className="shell">
         <aside className="side">
-          <Link className="brand" href="/admin" aria-label="FinPulse, обзор"><img src={logo} alt="FinPulse" width={120} height={26} /></Link>
+          <Link className="brand" href="/admin" aria-label="FinPulse, обзор"><img className="logo-l" src="/assets/finpulse_logo_primary.svg" alt="FinPulse" width={120} height={26} /><img className="logo-d" src="/assets/finpulse_logo_light.svg" alt="" width={120} height={26} /></Link>
           <Nav items={items} />
           <div className="me">
             <div><b>{me.full_name || me.login}</b><br /><small>{ROLE_LABEL[me.role]}</small></div>
@@ -63,10 +63,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         <div className="main">
           <header className="top">
             <div className="sp" />
-            <form action={setUi} className="ui-toggle" aria-label="Оформление панели">
-              <button name="ui" value="light" aria-pressed={ui === "light"}>Светлая</button>
-              <button name="ui" value="dark" aria-pressed={ui === "dark"}>Тёмная</button>
-            </form>
+            <UiToggle initial={ui} />
             <Link className="chip-theme" href="/admin/themes" title="Шаблон, который сейчас видят посетители"><b>{slug.toUpperCase()}</b>На сайте: «{t.name}»</Link>
             <a className="btn sm ghost" href="/" target="_blank" rel="noopener"><I.ext />Сайт</a>
             <form action={logout} className="me-m"><button className="btn sm" type="submit">Выйти</button></form>

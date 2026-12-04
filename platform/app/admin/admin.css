@@ -167,7 +167,7 @@ details.sum > .body { padding: 0 18px 18px; }
 
 /* page head, readability */
 .content h1 + .lede, .content h1 + p { margin-top: 6px; }
-.content > div:first-child h1 { font-size: 28px; }
+.page-in > div:first-child h1 { font-size: 28px; }
 .adm textarea { field-sizing: content; min-height: 40px; max-height: 320px; }
 .tbl .in, .tbl textarea { min-width: 180px; }
 .top .me-m { display: none; }
@@ -290,4 +290,46 @@ details.sum > .body { padding: 0 18px 18px; }
   .chat.has-open .chat-list { display: none; }
   .chat:not(.has-open) .chat-main { display: none; }
   .chat-back { display: inline-flex; }
+}
+
+/* ---------- motion ---------- */
+:root { --ease: cubic-bezier(.2, .7, .2, 1); }
+/* theme switch: cross-fade via View Transitions, or a brief colour transition as fallback */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; animation-timing-function: var(--ease); }
+.ui-anim, .ui-anim * { transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease), fill .3s var(--ease) !important; }
+[data-ui="light"] .logo-d, [data-ui="dark"] .logo-l { display: none; }
+.ui-toggle { position: relative; }
+.ui-toggle button { position: relative; z-index: 1; transition: color .25s var(--ease); }
+.ui-toggle button[aria-pressed="true"] { background: transparent; }
+.ui-thumb { position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--ink); transition: transform .3s var(--ease), background-color .3s var(--ease); }
+.ui-thumb[data-pos="dark"] { transform: translateX(100%); }
+/* pages fade in on navigation */
+.page-in { display: grid; gap: 24px; align-content: start; animation: page-in .28s var(--ease) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } }
+/* accordions open smoothly */
+details.sum { interpolate-size: allow-keywords; }
+details.sum::details-content { block-size: 0; overflow: clip; transition: block-size .3s var(--ease), content-visibility .3s allow-discrete; }
+details.sum[open]::details-content { block-size: auto; }
+details.sum > summary::after { transition: transform .25s var(--ease); }
+details.sum[open] > summary::after { content: "+"; transform: rotate(45deg); }
+details.sum { transition: border-color .2s var(--ease), box-shadow .2s var(--ease); }
+details.sum:hover { border-color: color-mix(in oklab, var(--ink) 18%, var(--line-soft)); }
+/* nav, cards, rows */
+.side nav a { transition: background-color .18s var(--ease), color .18s var(--ease); }
+.side nav a svg { transition: color .18s var(--ease); }
+.card, .th, .blocks li { transition: border-color .2s var(--ease), box-shadow .2s var(--ease), transform .2s var(--ease); }
+.th:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.tbl tbody tr { transition: background-color .15s var(--ease); }
+.in, .adm select, .adm textarea { transition: border-color .15s var(--ease), background-color .15s var(--ease); }
+.msg:not(:empty), .badge { animation: fade-in .25s var(--ease) both; }
+@keyframes fade-in { from { opacity: 0; } }
+.bubble { animation: bubble-in .22s var(--ease) both; }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(4px) scale(.98); } }
+.chat-item { transition: background-color .15s var(--ease); }
+.line.is-changed { transition: border-color .2s var(--ease); }
+.adm-loader { animation: adm-fade .25s var(--ease) .15s both; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  .page-in, .bubble, .msg, .badge { animation: none !important; }
+  details.sum::details-content { transition: none; }
 }
