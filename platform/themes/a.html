@@ -2,7 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add("js")</script>
+<script>try{document.documentElement.classList.add("js")
+}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F4F6F9">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -383,7 +384,7 @@ footer { --lang-line: var(--color-dark-line); --lang-ink: var(--color-on-dark-mu
     <div class="container">
       <div>
         <h1 id="h-hero" data-i18n="a.hero">Данные в пульсе бизнеса</h1>
-        <p class="lede" data-enter="1" data-i18n="a.lede">Аналитика, автоматизация и финтех с финансовой экспертизой внутри.</p>
+        <p class="lede" data-enter="1" data-i18n="a.lede">Автоматизация, аналитика и бухгалтерия в одной команде.</p>
         <div class="actions" data-enter="2">
           <a class="btn btn-primary" href="#contact" data-magnetic><span class="dot" aria-hidden="true"></span><span data-i18n="cta.request">Отправить заявку</span></a>
           <a class="btn btn-ghost" href="#solutions" data-i18n="cta.solutions">Смотреть решения</a>
@@ -456,13 +457,12 @@ footer { --lang-line: var(--color-dark-line); --lang-ink: var(--color-on-dark-mu
     <div class="container">
       <div class="sec-head">
         <h2 id="h-proc">Одна заявка, и команда в работе</h2>
-        <p>Номер заявки приходит сразу.</p>
       </div>
       <ol class="steps">
-        <li><span>Шаг 1</span><b>Опишите задачу</b><p>Пара предложений и направление. Форма подскажет остальное.</p></li>
-        <li><span>Шаг 2</span><b>Получите номер</b><p>Сразу после отправки.</p></li>
-        <li><span>Шаг 3</span><b>Команда подключается</b><p>Аналитики, разработчики и финансисты под вашу задачу.</p></li>
-        <li><span>Шаг 4</span><b>Видите результат</b><p>Этапы, документы и итог без лишних звонков.</p></li>
+        <li><span>Шаг 1</span><b>Опишите задачу</b></li>
+        <li><span>Шаг 2</span><b>Получите номер</b></li>
+        <li><span>Шаг 3</span><b>Команда подключается</b></li>
+        <li><span>Шаг 4</span><b>Видите результат</b></li>
       </ol>
     </div>
   </section>
@@ -531,12 +531,12 @@ footer { --lang-line: var(--color-dark-line); --lang-ink: var(--color-on-dark-mu
 
 <script>window.PAGE_DICT = {
   "a.hero": ["Данные в пульсе бизнеса", "Ma’lumotlar biznes pulsida", "Data at the pulse of business"],
-  "a.lede": ["Аналитика, автоматизация и финтех с финансовой экспертизой внутри.", "Tahlil, avtomatlashtirish va fintex, ichida moliyaviy ekspertiza bilan.", "Analytics, automation and fintech, with finance expertise built in."],
+  "a.lede": ["Автоматизация, аналитика и бухгалтерия в одной команде.", "Tahlil, avtomatlashtirish va fintex, ichida moliyaviy ekspertiza bilan.", "Analytics, automation and fintech, with finance expertise built in."],
   "a.sol": ["Пять направлений. Данные в основе.", "Besh yo‘nalish. Asosida ma’lumotlar.", "Five practices. Data comes first."],
   "a.cta": ["Ваш бизнес. Наш пульс.", "Sizning biznesingiz. Bizning pulsimiz.", "Your business. Our pulse."]
 };</script>
 <!--FP:DATA--><script src="/assets/shared.js"></script><script src="/assets/platform.js"></script>
-<script>
+<script>try{
 (() => {
   const RM = window.FP.RM;
   document.querySelectorAll(".bars i").forEach((b, i) => b.style.setProperty("--b", i));
@@ -551,6 +551,7 @@ footer { --lang-line: var(--color-dark-line); --lang-ink: var(--color-on-dark-mu
   const reqs = [...document.querySelectorAll(".req")]; let k = 0;
   setInterval(() => { reqs.forEach((r) => r.classList.remove("tick")); reqs[k % reqs.length].classList.add("tick"); k++; }, 2600);
 })();
-</script>
+
+}catch(e){}</script>
 </body>
 </html>

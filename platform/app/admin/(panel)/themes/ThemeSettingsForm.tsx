@@ -14,8 +14,8 @@ export function ThemeSettingsForm({ slug, s }: { slug: string; s: S }) {
     <form action={act} className="form">
       <input type="hidden" name="slug" value={slug} />
       <div className="row">
-        <label className="check"><input type="checkbox" name="show_pricing" defaultChecked={s.show_pricing !== false} />Блок «Тарифы»</label>
-        <label className="check"><input type="checkbox" name="show_relocation" defaultChecked={s.show_relocation !== false} />Цены на регистрацию бизнеса</label>
+        <input type="hidden" name="show_pricing" value={s.show_pricing === false ? "" : "on"} />
+        <label className="check"><input type="checkbox" name="show_relocation" defaultChecked={s.show_relocation !== false} />Блок «Бизнес в Узбекистане»</label>
         <label className="check"><input type="checkbox" name="show_faq" defaultChecked={s.show_faq !== false} />Частые вопросы</label>
       </div>
       <label className="f" style={{ maxWidth: 320 }}><span>Вариант загрузчика</span><select name="loader_variant" defaultValue={s.loader_variant ?? "auto"}><option value="auto">Авто по фону шаблона</option><option value="dark">Для светлого фона</option><option value="light">Для тёмного фона</option></select></label>

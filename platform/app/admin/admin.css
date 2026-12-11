@@ -333,3 +333,9 @@ details.sum:hover { border-color: color-mix(in oklab, var(--ink) 18%, var(--line
   .page-in, .bubble, .msg, .badge { animation: none !important; }
   details.sum::details-content { transition: none; }
 }
+.icp { display: flex; flex-wrap: wrap; gap: 6px; }
+.icp button { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--card-bg); color: var(--muted); transition: border-color .15s var(--ease, ease), color .15s ease, background-color .15s ease, transform .15s ease; }
+.icp button svg { width: 20px; height: 20px; }
+.icp button:hover { color: var(--ink); border-color: var(--line); transform: translateY(-1px); }
+.icp button.on { color: #fff; background: var(--accent); border-color: var(--accent); }
+.rep { display: grid; gap: 12px; padding: 14px; border: 1px dashed var(--line); border-radius: var(--r-s); animation: fade-in .25s var(--ease, ease) both; }

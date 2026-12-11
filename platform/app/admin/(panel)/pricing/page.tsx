@@ -13,7 +13,7 @@ export default async function Pricing() {
   const { data } = await sb.from("pricing_plans").select("*").order("sort");
   return (
     <>
-      <div><h1 style={{ fontSize: 28 }}>Тарифы</h1><p className="lede">Блок «Тарифы» одинаков во всех восьми шаблонах: меняете здесь, обновляется везде. Стиль подстраивается под активный шаблон.</p></div>
+      <div><h1 style={{ fontSize: 28 }}>Тарифы</h1><p className="lede">Тарифы показываются на странице «Бухгалтерия» (кнопка «Подробнее» на карточке услуги). Общие для всех шаблонов.</p></div>
       {(data ?? []).map((p) => (
         <details className="sum" key={p.id}>
           <summary>{l3(p.name)} <span className="muted small">{p.price != null ? `${l3(p.price_prefix)} ${money(p.price)} ${p.currency === "UZS" ? "сум" : p.currency}` : "по запросу"}</span>{!p.is_visible ? <span className="badge">скрыт</span> : null}{p.is_highlighted ? <span className="badge new">выделен</span> : null}</summary>

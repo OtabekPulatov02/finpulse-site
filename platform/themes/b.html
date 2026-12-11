@@ -2,7 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add("js")</script>
+<script>try{document.documentElement.classList.add("js")
+}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1C1E2A">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -465,7 +466,7 @@ footer .contacts { display: flex; flex-wrap: wrap; gap: 8px 28px; }
   </div></div>
 </footer>
 
-<script>
+<script>try{
 window.PAGE_DICT = {
   "b.hero": ["Все данные бизнеса на одном экране", "Biznesning barcha ma’lumotlari bitta ekranda", "All your business data on one screen"],
   "b.lede": ["Собираем данные из 1С, CRM и банков и автоматизируем процессы вокруг них.", "1C, CRM va banklardan ma’lumotlarni yig‘amiz va jarayonlarni avtomatlashtiramiz.", "We bring data from 1C, CRM and banks together and automate the work around it."],
@@ -473,13 +474,15 @@ window.PAGE_DICT = {
   "b.cta": ["Запустите данные в движение", "Ma’lumotlarni harakatga keltiring", "Put your data in motion"]
 };
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) { const s = document.getElementById("flow"); s.pauseAnimations(); s.setCurrentTime(1.4); }
-</script>
+
+}catch(e){}</script>
 <!--FP:DATA--><script src="/assets/shared.js"></script><script src="/assets/platform.js"></script>
-<script>
+<script>try{
 (() => {
   const f = document.querySelector(".flow");
   f.addEventListener("pointermove", (e) => { const r = f.getBoundingClientRect(); f.style.setProperty("--mx", e.clientX - r.left + "px"); f.style.setProperty("--my", e.clientY - r.top + "px"); });
 })();
-</script>
+
+}catch(e){}</script>
 </body>
 </html>

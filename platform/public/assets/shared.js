@@ -107,7 +107,7 @@ document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && 
 
     /* scrollspy */
     const map = new Map();
-    links.forEach((a) => { const id = a.getAttribute("href"); if (id && id.length > 1) { const s = document.querySelector(id); if (s) map.set(s, a); } });
+    links.forEach((a) => { const id = a.getAttribute("href"); if (id && id.length > 1 && id[0] === "#") { const s = document.getElementById(id.slice(1)); if (s) map.set(s, a); } });
     if (map.size) {
       const spy = new IntersectionObserver((es) => es.forEach((en) => {
         const a = map.get(en.target);

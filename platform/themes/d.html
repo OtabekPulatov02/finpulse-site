@@ -2,7 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add("js")</script>
+<script>try{document.documentElement.classList.add("js")
+}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F4F6F9">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -355,16 +356,19 @@ footer .bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(
         <div class="main">
           <h1 id="h-hero" data-i18n="d.hero">Ваш бизнес. Наш пульс.</h1>
           <div class="row" data-enter="1">
-            <p class="lede" data-i18n="d.lede">Данные, автоматизация и финтех-продукты. Одна заявка, вся команда.</p>
+            <p class="lede" data-i18n="d.lede">Автоматизация, аналитика и бухгалтерия. Одна заявка, вся команда.</p>
             <div class="actions"><a class="btn btn-white" href="#contact" data-magnetic data-i18n="cta.request">Отправить заявку</a><a class="btn btn-line" href="#solutions" data-magnetic data-i18n="cta.solutions">Смотреть решения</a></div>
           </div>
         </div>
         <nav aria-label="Направления" data-enter="2">
-          <a href="#d1"><span>01</span>Данные</a>
-          <a href="#d2"><span>02</span>Автоматизация</a>
-          <a href="#d3"><span>03</span>Финтех</a>
-          <a href="#d4"><span>04</span>Финансы</a>
-          <a href="#d5"><span>05</span>Консалтинг</a>
+          <a href="#solutions"><span>01</span>Автоматизация</a>
+          <a href="#solutions"><span>02</span>Аналитика</a>
+          <a href="#solutions"><span>03</span>Бухгалтерия</a>
+          <a href="#solutions"><span>04</span>ВЭД</a>
+          <a href="#solutions"><span>05</span>Валюта</a>
+          <a href="#solutions"><span>06</span>Финтех</a>
+          <a href="#solutions"><span>07</span>Стартапы</a>
+          <a href="#solutions"><span>08</span>Регистрация</a>
         </nav>
       </div>
     </div>
@@ -391,10 +395,10 @@ footer .bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(
     <div class="container">
       <div class="sh"><h2 id="h-proc">Как начать</h2><p>Документы можно приложить позже.</p></div>
       <ol class="steps">
-        <li><span class="n" aria-hidden="true">1</span><b>Опишите задачу</b><p>Направление и пара предложений о цели.</p></li>
-        <li><span class="n" aria-hidden="true">2</span><b>Получите номер</b><p>Сразу после отправки.</p></li>
-        <li><span class="n" aria-hidden="true">3</span><b>Команда подключается</b><p>Аналитики, разработчики и финансисты под задачу.</p></li>
-        <li><span class="n" aria-hidden="true">4</span><b>Видите результат</b><p>Этапы, документы и итог без лишних звонков.</p></li>
+        <li><span class="n" aria-hidden="true">1</span><b>Опишите задачу</b></li>
+        <li><span class="n" aria-hidden="true">2</span><b>Получите номер</b></li>
+        <li><span class="n" aria-hidden="true">3</span><b>Команда подключается</b></li>
+        <li><span class="n" aria-hidden="true">4</span><b>Видите результат</b></li>
       </ol>
     </div>
   </section>
@@ -466,18 +470,19 @@ footer .bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(
 
 <script>window.PAGE_DICT = {
   "d.hero": ["Ваш бизнес. Наш пульс.", "Sizning biznesingiz. Bizning pulsimiz.", "Your business. Our pulse."],
-  "d.lede": ["Данные, автоматизация и финтех-продукты. Одна заявка, вся команда.", "Ma’lumotlar, avtomatlashtirish va fintex mahsulotlar. Bitta ariza, butun jamoa.", "Data, automation and fintech products. One request, the whole team."],
+  "d.lede": ["Автоматизация, аналитика и бухгалтерия. Одна заявка, вся команда.", "Ma’lumotlar, avtomatlashtirish va fintex mahsulotlar. Bitta ariza, butun jamoa.", "Data, automation and fintech products. One request, the whole team."],
   "d.sol": ["Что мы делаем", "Biz nima qilamiz", "What we do"],
   "d.cta": ["Расскажите о задаче", "Vazifangiz haqida aytib bering", "Tell us about the task"]
 };</script>
 <!--FP:DATA--><script src="/assets/shared.js"></script><script src="/assets/platform.js"></script>
-<script>
+<script>try{
 (() => {
   if (window.FP.RM || !matchMedia("(pointer: fine)").matches) return;
   const f = document.querySelector(".field"), w = f.querySelector(".wave");
   f.addEventListener("pointermove", (e) => { const r = f.getBoundingClientRect(); w.style.transform = `translate(${((e.clientX - r.left) / r.width - .5) * -24}px, ${((e.clientY - r.top) / r.height - .5) * -16}px)`; });
   f.addEventListener("pointerleave", () => { w.style.transform = ""; });
 })();
-</script>
+
+}catch(e){}</script>
 </body>
 </html>

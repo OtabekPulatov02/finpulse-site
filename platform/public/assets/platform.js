@@ -35,6 +35,13 @@
   }
   window.FPP = { submit };
 
+  // reveal on scroll for platform blocks; without JS everything stays visible
+  if ("IntersectionObserver" in window) {
+    document.documentElement.classList.add("fp-anim");
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    document.querySelectorAll("[data-fp-in]").forEach((el) => io.observe(el));
+  }
+
   // honeypot + fill timer on theme forms
   document.querySelectorAll("form[data-demo]").forEach((f) => {
     f.dataset.t = String(Date.now());

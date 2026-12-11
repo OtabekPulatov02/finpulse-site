@@ -30,5 +30,7 @@ for k in 'abcdefgh':
     h = re.sub(r'<body([^>]*)>', lambda m: '<body' + m.group(1) + '>\n<!--FP:LOADER-->', h, count=1)
     h = re.sub(r'(src|href)="assets/', r'\1="/assets/', h)
     h = h.replace("url(assets/", "url(/assets/").replace("url('assets/", "url('/assets/")
+    # theme scripts target design-specific elements; shared blocks and inner pages may not have them, so failures stay local
+    h = re.sub(r'<script>(?!window\.PAGE_DICT)(.*?)</script>', lambda m: '<script>try{' + m.group(1) + '\n}catch(e){}</script>', h, flags=re.S)
     (OUT / f'{k}.html').write_text(h)
     print('theme', k, len(h))

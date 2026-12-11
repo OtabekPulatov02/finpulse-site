@@ -27,6 +27,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     ...(can(me, "leads") ? [{ href: "/admin/leads", label: "Заявки", icon: "leads", group: "Работа" } as NavItem] : []),
     ...(can(me, "support") ? [{ href: "/admin/support", label: "Поддержка", icon: "support", group: "Работа" } as NavItem] : []),
     ...(can(me, "content") ? [
+      { href: "/admin/pages", label: "Страницы", icon: "pages", group: "Контент" },
       { href: "/admin/pricing", label: "Тарифы", icon: "pricing", group: "Контент" },
       { href: "/admin/services", label: "Услуги и цены", icon: "services", group: "Контент" },
       { href: "/admin/cases", label: "Проекты", icon: "cases", group: "Контент" },

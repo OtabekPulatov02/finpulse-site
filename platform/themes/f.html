@@ -2,7 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add("js")</script>
+<script>try{document.documentElement.classList.add("js")
+}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -336,7 +337,7 @@ footer .bottom { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(
   <section class="hero" aria-labelledby="h-hero">
     <div class="container">
       <h1 id="h-hero" data-i18n="f.hero">Бизнес, у которого есть пульс</h1>
-      <p class="lede" data-enter="1" data-i18n="f.lede">Данные, автоматизация и финтех: от первой выгрузки до готового продукта.</p>
+      <p class="lede" data-enter="1" data-i18n="f.lede">Автоматизация, аналитика и бухгалтерия для вашего бизнеса.</p>
       <div class="actions" data-enter="2"><a class="btn btn-primary" href="#contact" data-magnetic data-i18n="cta.request">Отправить заявку</a><a class="btn btn-ghost" href="#solutions" data-magnetic data-i18n="cta.solutions">Смотреть решения</a></div>
     </div>
     <div class="ecg" data-enter="3" aria-hidden="true">
@@ -379,12 +380,12 @@ footer .bottom { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(
 
   <section id="process" aria-labelledby="h-proc" style="padding-top:0">
     <div class="container">
-      <div class="sh"><h2 id="h-proc">Четыре шага до результата</h2><p>Номер заявки приходит сразу.</p></div>
+      <div class="sh"><h2 id="h-proc">Четыре шага до результата</h2></div>
       <ol class="tl" id="tl">
-        <li><span>Шаг 1</span><b>Опишите задачу</b><p>Направление и пара предложений о цели.</p></li>
-        <li><span>Шаг 2</span><b>Получите номер</b><p>Сразу после отправки.</p></li>
-        <li><span>Шаг 3</span><b>Команда подключается</b><p>Аналитики, разработчики и финансисты под задачу.</p></li>
-        <li><span>Шаг 4</span><b>Видите результат</b><p>Этапы, документы и итог без лишних звонков.</p></li>
+        <li><span>Шаг 1</span><b>Опишите задачу</b></li>
+        <li><span>Шаг 2</span><b>Получите номер</b></li>
+        <li><span>Шаг 3</span><b>Команда подключается</b></li>
+        <li><span>Шаг 4</span><b>Видите результат</b></li>
       </ol>
     </div>
   </section>
@@ -437,12 +438,12 @@ footer .bottom { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(
 
 <script>window.PAGE_DICT = {
   "f.hero": ["Бизнес, у которого есть пульс", "Pulsi bor biznes", "A business with a pulse"],
-  "f.lede": ["Данные, автоматизация и финтех: от первой выгрузки до готового продукта.", "Ma’lumotlar, avtomatlashtirish va fintex: birinchi eksportdan tayyor mahsulotgacha.", "Data, automation and fintech: from the first export to a finished product."],
+  "f.lede": ["Автоматизация, аналитика и бухгалтерия для вашего бизнеса.", "Ma’lumotlar, avtomatlashtirish va fintex: birinchi eksportdan tayyor mahsulotgacha.", "Data, automation and fintech: from the first export to a finished product."],
   "f.sol": ["Пять направлений в одном ритме", "Bir ritmda besh yo‘nalish", "Five practices, one rhythm"],
   "f.cta": ["Ваш бизнес. Наш пульс.", "Sizning biznesingiz. Bizning pulsimiz.", "Your business. Our pulse."]
 };</script>
 <!--FP:DATA--><script src="/assets/shared.js"></script><script src="/assets/platform.js"></script>
-<script>
+<script>try{
 (() => {
   const tl = document.getElementById("tl"), items = [...tl.querySelectorAll("li")];
   const upd = () => {
@@ -462,6 +463,7 @@ footer .bottom { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(
   });
   addEventListener("scroll", () => requestAnimationFrame(sc), { passive: true }); sc();
 })();
-</script>
+
+}catch(e){}</script>
 </body>
 </html>

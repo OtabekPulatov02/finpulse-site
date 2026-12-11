@@ -2,7 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add("js")</script>
+<script>try{document.documentElement.classList.add("js")
+}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -477,7 +478,7 @@ footer .legal { grid-column: 1 / -1; border-top: 1px solid var(--color-line); pa
   "e.cta": ["Пришлите задачу, вернём план", "Vazifani yuboring, reja qaytaramiz", "Send the task, get a plan back"]
 };</script>
 <!--FP:DATA--><script src="/assets/shared.js"></script><script src="/assets/platform.js"></script>
-<script>
+<script>try{
 (() => {
   const RM = window.FP.RM;
   const cells = [...document.querySelectorAll("#grid [data-v]")], vals = cells.map((c) => c.textContent);
@@ -517,6 +518,7 @@ footer .legal { grid-column: 1 / -1; border-top: 1px solid var(--color-line); pa
   };
   [c1, c2, c3].forEach((x) => x.addEventListener("input", calc)); calc();
 })();
-</script>
+
+}catch(e){}</script>
 </body>
 </html>
