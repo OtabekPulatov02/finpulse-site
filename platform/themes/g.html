@@ -180,7 +180,7 @@ body { background-image: linear-gradient(90deg, var(--color-grid) 1px, transpare
 .nav .container { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: center; min-height: 72px; }
 .nav .logo { grid-column: 1 / 4; }
 .nav .logo img { width: 128px; }
-.nav ul { grid-column: 4 / 10; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); }
+.nav ul { grid-column: 4 / 10; display: flex; flex-wrap: nowrap; gap: clamp(14px, 1.6vw, 28px); white-space: nowrap; }
 .nav ul a { text-decoration: none; font-size: 15px; font-weight: 500; color: var(--color-ink); background-image: linear-gradient(var(--color-accent), var(--color-accent)); background-size: 0 2px; background-repeat: no-repeat; background-position: 0 100%; padding-bottom: 4px; transition: background-size .3s ease; }
 .nav ul a:hover, .nav ul a[aria-current="true"] { background-size: 100% 2px; }
 .nav .end { grid-column: 10 / 13; justify-self: end; display: flex; align-items: center; gap: 12px; }
@@ -429,7 +429,7 @@ html:not(.js) .acc .pane h3 { display: none; }
 <script>try{
 (() => {
   const RM = window.FP.RM;
-  const W = { ru: ["Автоматизация", "Аналитика", "Бухгалтерия", "ВЭД", "Валюта", "Финтех", "Стартапы", "Регистрация"], uz: ["Avtomatika", "Tahlil", "Buxgalteriya", "TIF", "Valyuta", "Fintex", "Startaplar", "Ro‘yxat"], en: ["Automation", "Analytics", "Accounting", "Trade", "Currency", "Fintech", "Startups", "Registration"] };
+  const W = { ru: ["Автоматизация", "Аналитика", "Финтех", "Стартапы", "Валюта", "Регистрация", "Бухгалтерия", "ВЭД"], uz: ["Avtomatika", "Tahlil", "Fintex", "Startaplar", "Valyuta", "Ro‘yxat", "Buxgalteriya", "TIF"], en: ["Automation", "Analytics", "Fintech", "Startups", "Currency", "Registration", "Accounting", "Trade"] };
   const w = document.getElementById("rotw"), n = document.getElementById("rotn"), bar = document.getElementById("rotbar");
   let i = 0;
   const words = () => W[document.documentElement.lang] || W.ru;

@@ -15,7 +15,7 @@ export async function siteResponse(req: Request, slug?: string, page: PageKind =
   const url = new URL(req.url), origin = url.origin;
   const embed = !!slug && url.searchParams.get("embed") === "1";
   const n = nonce();
-  if (!["home", "accounting", "about"].includes(page)) return new Response("Not found", { status: 404 });
+  if (!["home", "accounting", "about", "privacy"].includes(page)) return new Response("Not found", { status: 404 });
   const base = slug ? `/preview/${theme}` : "";
   const key = `${theme}|${page}|${slug ? 1 : 0}|${embed ? 1 : 0}|${origin}|${hash(JSON.stringify(d))}`;
   let tpl = memo.get(key);

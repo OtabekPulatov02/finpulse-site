@@ -8,7 +8,7 @@ import { walkTexts, applyLayout, ensureIds, type Layout } from "@/lib/theme-text
 import { iconSvg } from "@/lib/site-icons";
 import type { PageData } from "@/lib/site-data";
 
-export type PageKind = "home" | "accounting" | "about";
+export type PageKind = "home" | "accounting" | "about" | "privacy";
 
 export const THEME_SLUGS = ["a", "b", "c", "d", "e", "f", "g", "h"] as const;
 const DARK_THEMES = new Set(["b"]);
@@ -166,12 +166,20 @@ function relocHtml(d: SiteData, dict: Dict) {
 }
 
 /** Inner page parts. */
+/** Right-hand art for inner page heroes: the page's own icons on tiles, a pulse line drawn across; each theme dresses it differently (platform.css). */
+function heroArt(p: PageData, page: string) {
+  const icons = (p.items?.length ? p.items.map((i) => i.icon ?? "spark") : page === "privacy" ? ["shield", "doc", "id", "mail"] : ["spark", "chart"]).slice(0, 6);
+  const tiles = icons.map((ic, i) => `<span class="fp-art-tile t${i}" style="--i:${i}">${iconSvg(ic)}</span>`).join("");
+  return `<div class="fp-phero-art" aria-hidden="true"><span class="fp-art-glow"></span><span class="fp-art-grid"></span>${tiles}
+<svg class="fp-art-pulse" viewBox="0 0 400 120" preserveAspectRatio="none"><path pathLength="1" d="M0 70 H120 L140 30 L160 100 L178 50 L190 70 H260 L272 58 L284 70 H400"/></svg></div>`;
+}
+
 function pageHeroHtml(p: PageData, page: string, dict: Dict, base: string) {
   const k = keyer(dict);
-  return `<section id="hero" class="fp-phero"><div class="container">
+  return `<section id="hero" class="fp-phero"><div class="container fp-phero-in"><div class="fp-phero-txt">
 <nav class="fp-crumbs" aria-label="Навигация"><a href="${base}/" data-i18n="nav.home">${esc(dict["nav.home"]?.[0] || "Главная")}</a><span aria-hidden="true">/</span><span ${k(`page.${page}.title`, p.title)}>${esc(l3(p.title))}</span></nav>
 <h1 data-fp-in ${k(`page.${page}.h1`, p.title)}>${esc(l3(p.title))}</h1>${l3(p.lede) ? `<p class="fp-lede" data-fp-in style="--i:1" ${k(`page.${page}.lede`, p.lede)}>${esc(l3(p.lede))}</p>` : ""}
-<div class="fp-phero-act" data-fp-in style="--i:2"><a class="fp-btn is-solid" href="#contact" data-fp-lead="${esc(l3(p.title))}" data-i18n="page.cta">${esc(dict["page.cta"]?.[0] || "Оставить заявку")}</a></div></div></section>`;
+${page === "privacy" ? (p.updated ? `<p class="fp-upd" data-fp-in style="--i:2">${esc(p.updated.split("-").reverse().join("."))}</p>` : "") : `<div class="fp-phero-act" data-fp-in style="--i:2"><a class="fp-btn is-solid" href="#contact" data-fp-lead="${esc(l3(p.title))}" data-i18n="page.cta">${esc(dict["page.cta"]?.[0] || "Оставить заявку")}</a></div>`}</div>${heroArt(p, page)}</div></section>`;
 }
 function featuresHtml(p: PageData, page: string, dict: Dict) {
   if (!p.items?.length) return "";
@@ -179,6 +187,28 @@ function featuresHtml(p: PageData, page: string, dict: Dict) {
   const items = p.items.map((it, i) => `<li style="--i:${i}" data-fp-in><span class="fp-svc-ic">${iconSvg(it.icon)}</span><b ${k(`page.${page}.i${i}.t`, it.title)}>${esc(l3(it.title))}</b><small ${k(`page.${page}.i${i}.x`, it.text)}>${esc(l3(it.text))}</small></li>`).join("");
   return `<section id="features" class="fp-feats"><div class="container"><ul class="fp-feat-grid">${items}</ul></div></section>`;
 }
+/** Minimal markdown for legal text: ## headings, - lists, paragraphs. One article per language; platform.js shows the current one. */
+function mdLite(src: string): string {
+  // line-based: "## " heading, "- " list item, blank line ends a paragraph
+  const out: string[] = []; let para: string[] = []; let list: string[] = [];
+  const flush = () => { if (para.length) { out.push(`<p>${para.map(esc).join("<br>")}</p>`); para = []; } if (list.length) { out.push(`<ul>${list.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`); list = []; } };
+  for (const raw of src.replace(/\r/g, "").split("\n")) {
+    const line = raw.trim();
+    if (!line) { flush(); continue; }
+    if (line.startsWith("## ")) { flush(); out.push(`<h2>${esc(line.slice(3))}</h2>`); continue; }
+    if (line.startsWith("- ")) { if (para.length) { out.push(`<p>${para.map(esc).join("<br>")}</p>`); para = []; } list.push(line.slice(2)); continue; }
+    if (list.length) flush();
+    para.push(line);
+  }
+  flush();
+  return out.join("");
+}
+function legalHtml(p: PageData) {
+  if (!p.body) return "";
+  const arts = (["ru", "uz", "en"] as const).filter((l) => p.body?.[l]).map((l) => `<article class="fp-legal" data-lang="${l}"${l === "ru" ? "" : " hidden"}>${mdLite(p.body![l]!)}</article>`).join("");
+  return `<section id="policy" class="fp-legal-wrap"><div class="container">${arts}</div></section>`;
+}
+
 function outroHtml(p: PageData, page: string, dict: Dict) {
   if (!l3(p.outro)) return "";
   return `<section class="fp-outro"><div class="container"><p data-fp-in ${keyer(dict)(`page.${page}.outro`, p.outro)}>${esc(l3(p.outro))}</p></div></section>`;
@@ -203,6 +233,7 @@ export async function renderTheme(d: SiteData, slug: string, opts: { preview?: b
   // DB translations override template text (ru server-side; uz/en switch on the client)
   root.querySelectorAll("[data-i18n]").forEach((el) => { const r = dict[el.getAttribute("data-i18n")!]; if (r && r[0] && !el.querySelector("*")) el.set_content(esc(r[0])); });
 
+  root.querySelector("html")?.setAttribute("data-fp-theme", slug);
   ensureIds(root);
   // any other line of the theme: keyed by its original wording, overridable per theme from the admin
   walkTexts(root, slug, (el, it) => {
@@ -239,8 +270,9 @@ export async function renderTheme(d: SiteData, slug: string, opts: { preview?: b
     const p = d.pages[page] ?? {};
     const parts = page === "accounting"
       ? [pageHeroHtml(p, page, dict, base), featuresHtml(p, page, dict), pricingHtml(d, slug, dict), outroHtml(p, page, dict), faqHtml(d, slug, dict)]
+      : page === "privacy" ? [pageHeroHtml(p, page, dict, base), legalHtml(p)]
       : [pageHeroHtml(p, page, dict, base), featuresHtml(p, page, dict), servicesHtml(d, dict, base, true), outroHtml(p, page, dict), trustHtml(d, dict)];
-    const keepContact = contactEl ? contactEl.toString() : "";
+    const keepContact = contactEl && page !== "privacy" ? contactEl.toString() : "";
     main.set_content(parts.filter(Boolean).join("\n") + keepContact);
     const title = root.querySelector("title");
     if (title && d.pages[page]?.title) title.set_content(esc(`${l3(d.pages[page].title)} · FinPulse`));
@@ -273,6 +305,23 @@ export async function renderTheme(d: SiteData, slug: string, opts: { preview?: b
     sel.set_content((first ? first.toString() : "") + names.map((x) => `<option data-i18n="db.svc.${x.id}.t">${esc(l3(x.title))}</option>`).join(""));
   });
 
+  // privacy policy: footer link (existing one is pointed at the page) and a short notice under every form
+  const privHref = `${base}/privacy`;
+  if (!dict["nav.privacy"]) dict["nav.privacy"] = ["Политика конфиденциальности", "Maxfiylik siyosati", "Privacy policy"];
+  const pol = root.querySelectorAll("footer a").find((a) => /конфиденциальн/i.test(a.text));
+  if (pol) { pol.setAttribute("href", privHref); pol.setAttribute("data-i18n", "nav.privacy"); }
+  else {
+    const copy = root.querySelectorAll("footer *").find((el) => !el.querySelector("*") && /©/.test(el.text));
+    copy?.insertAdjacentHTML("afterend", ` <a class="fp-priv" href="${privHref}" data-i18n="nav.privacy">${esc(dict["nav.privacy"][0])}</a>`);
+  }
+  if (!dict["lead.note"]) dict["lead.note"] = ["Отправляя заявку, вы соглашаетесь с", "Ariza yuborib, siz rozilik bildirasiz:", "By sending a request you agree to the"];
+  if (!dict["lead.policy"]) dict["lead.policy"] = ["политикой конфиденциальности", "maxfiylik siyosati", "privacy policy"];
+  const note = `<p class="fp-consent"><span data-i18n="lead.note">${esc(dict["lead.note"][0])}</span> <a href="${privHref}" data-i18n="lead.policy">${esc(dict["lead.policy"][0])}</a>.</p>`;
+  root.querySelectorAll("form[data-demo]").forEach((f) => {
+    const old = f.querySelectorAll("*").find((el) => !el.querySelector("*") && /соглашаетесь на обработку/i.test(el.text));
+    if (old) old.replaceWith(parse(note)); else f.insertAdjacentHTML("beforeend", note);
+  });
+
   // in-page links to blocks that are not on this page: on the home page they are dropped, on inner pages they lead home
   root.querySelectorAll('a[href^="#"]').forEach((a) => {
     const id = a.getAttribute("href")!.slice(1);
@@ -301,7 +350,7 @@ export async function renderTheme(d: SiteData, slug: string, opts: { preview?: b
   }
 
   const svcNames = d.services.filter((x) => x.category !== "relocation").map((x) => l3(x.title)).concat(d.plans.map((p) => l3(p.name))).filter(Boolean);
-  const data = { theme: slug, leadUrl: LEAD_URL, i18n: dict, services: svcNames };
+  const data = { theme: slug, leadUrl: LEAD_URL, i18n: dict, services: svcNames, privacy: privHref };
   const headExtra = `<link rel="canonical" href="${esc(opts.origin)}/${page === "home" ? "" : page}">${opts.preview ? '<meta name="robots" content="noindex, nofollow">' : ""}`;
 
   let out = root.toString()

@@ -7,6 +7,7 @@ import { themeUi } from "@/lib/theme-ui";
 import { Nav, type NavItem } from "@/components/Nav";
 import { I } from "@/components/icons";
 import { LoaderWarm } from "@/components/AdminLoader";
+import { Toaster } from "@/components/Toaster";
 import { logout } from "@/app/admin/actions";
 import { UiToggle } from "@/components/UiToggle";
 
@@ -51,6 +52,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   return (
     <div data-ui={ui}>
       <LoaderWarm />
+      <Toaster />
       <div className="shell">
         <aside className="side">
           <Link className="brand" href="/admin" aria-label="FinPulse, обзор"><img className="logo-l" src="/assets/finpulse_logo_primary.svg" alt="FinPulse" width={120} height={26} /><img className="logo-d" src="/assets/finpulse_logo_light.svg" alt="" width={120} height={26} /></Link>

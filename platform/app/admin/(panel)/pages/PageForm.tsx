@@ -10,7 +10,7 @@ import { TranslateAll } from "@/components/Translate";
 import type { L3 } from "@/lib/fmt";
 
 type Item = { icon?: string; title?: L3; text?: L3 };
-export type PageRow = { title?: L3; lede?: L3; items?: Item[]; outro?: L3 };
+export type PageRow = { title?: L3; lede?: L3; items?: Item[]; outro?: L3; body?: L3; updated?: string };
 let uid = 0;
 
 export function PageForm({ page, data }: { page: string; data: PageRow }) {
@@ -22,6 +22,10 @@ export function PageForm({ page, data }: { page: string; data: PageRow }) {
       <input type="hidden" name="page" value={page} /><input type="hidden" name="n" value={items.length} />
       <L3Field name="title" label="Заголовок" value={data.title} required max={80} />
       <L3Field name="lede" label="Подзаголовок, одна фраза" value={data.lede} area max={300} />
+      {page === "privacy" ? <>
+        <L3Field name="body" label="Текст политики" value={data.body} area max={5000} />
+        <label className="f" style={{ maxWidth: 240 }}><span>Дата редакции</span><input className="in" type="date" name="updated" defaultValue={data.updated ?? ""} /></label>
+      </> : <>
       <fieldset className="card form" style={{ boxShadow: "none" }}>
         <legend className="small" style={{ fontWeight: 600 }}>Карточки с иконками ({items.length})</legend>
         {items.map((it, i) => (
@@ -42,6 +46,7 @@ export function PageForm({ page, data }: { page: string; data: PageRow }) {
         {items.length < 12 ? <button type="button" className="btn" onClick={() => setItems((a) => [...a, { icon: "spark", _k: ++uid }])}>+ Добавить карточку</button> : null}
       </fieldset>
       <L3Field name="outro" label="Финальная фраза (необязательно)" value={data.outro} max={200} />
+      </>}
       <div className="actions"><Submit>Сохранить страницу</Submit><TranslateAll /><Msg s={s} /></div>
     </form>
   );

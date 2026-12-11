@@ -63,6 +63,7 @@
       <label><span data-i18n="lead.message">${t("lead.message", "Коротко о задаче")}</span><textarea id="fp-l-msg" maxlength="4000"></textarea></label>
       <label class="fp-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
       <button class="fp-btn" type="submit" data-i18n="lead.send">${t("lead.send", "Отправить заявку")}</button>
+      <p class="fp-consent"><span data-i18n="lead.note">${t("lead.note", "Отправляя заявку, вы соглашаетесь с")}</span> <a href="${D.privacy || "/privacy"}" data-i18n="lead.policy">${t("lead.policy", "политикой конфиденциальности")}</a>.</p>
       <p class="fp-out" role="status" aria-live="polite"></p></form>`;
     document.body.append(dlg);
     const f = dlg.querySelector("form");
@@ -103,6 +104,13 @@
     if (!a || !window.HTMLDialogElement) return;
     e.preventDefault(); open(a.dataset.fpLead || "");
   });
+
+  // legal text: one article per language, follow the site language switch
+  const arts = document.querySelectorAll(".fp-legal[data-lang]");
+  if (arts.length) {
+    const sync = () => { const l = document.documentElement.lang || "ru"; const has = [...arts].some((a) => a.dataset.lang === l); arts.forEach((a) => { a.hidden = a.dataset.lang !== (has ? l : "ru"); }); };
+    new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] }); sync();
+  }
 
   // banner dismiss for this session
   const bn = document.querySelector(".fp-banner");
