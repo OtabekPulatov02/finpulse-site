@@ -166,20 +166,12 @@ function relocHtml(d: SiteData, dict: Dict) {
 }
 
 /** Inner page parts. */
-/** Right-hand art for inner page heroes: the page's own icons on tiles, a pulse line drawn across; each theme dresses it differently (platform.css). */
-function heroArt(p: PageData, page: string) {
-  const icons = (p.items?.length ? p.items.map((i) => i.icon ?? "spark") : page === "privacy" ? ["shield", "doc", "id", "mail"] : ["spark", "chart"]).slice(0, 6);
-  const tiles = icons.map((ic, i) => `<span class="fp-art-tile t${i}" style="--i:${i}">${iconSvg(ic)}</span>`).join("");
-  return `<div class="fp-phero-art" aria-hidden="true"><span class="fp-art-glow"></span><span class="fp-art-grid"></span>${tiles}
-<svg class="fp-art-pulse" viewBox="0 0 400 120" preserveAspectRatio="none"><path pathLength="1" d="M0 70 H120 L140 30 L160 100 L178 50 L190 70 H260 L272 58 L284 70 H400"/></svg></div>`;
-}
-
 function pageHeroHtml(p: PageData, page: string, dict: Dict, base: string) {
   const k = keyer(dict);
-  return `<section id="hero" class="fp-phero"><div class="container fp-phero-in"><div class="fp-phero-txt">
+  return `<section id="hero" class="fp-phero"><div class="container"><div class="fp-phero-band"><div class="fp-phero-txt">
 <nav class="fp-crumbs" aria-label="Навигация"><a href="${base}/" data-i18n="nav.home">${esc(dict["nav.home"]?.[0] || "Главная")}</a><span aria-hidden="true">/</span><span ${k(`page.${page}.title`, p.title)}>${esc(l3(p.title))}</span></nav>
 <h1 data-fp-in ${k(`page.${page}.h1`, p.title)}>${esc(l3(p.title))}</h1>${l3(p.lede) ? `<p class="fp-lede" data-fp-in style="--i:1" ${k(`page.${page}.lede`, p.lede)}>${esc(l3(p.lede))}</p>` : ""}
-${page === "privacy" ? (p.updated ? `<p class="fp-upd" data-fp-in style="--i:2">${esc(p.updated.split("-").reverse().join("."))}</p>` : "") : `<div class="fp-phero-act" data-fp-in style="--i:2"><a class="fp-btn is-solid" href="#contact" data-fp-lead="${esc(l3(p.title))}" data-i18n="page.cta">${esc(dict["page.cta"]?.[0] || "Оставить заявку")}</a></div>`}</div>${heroArt(p, page)}</div></section>`;
+${page === "privacy" ? (p.updated ? `<p class="fp-upd" data-fp-in style="--i:2">${esc(p.updated.split("-").reverse().join("."))}</p>` : "") : `<div class="fp-phero-act" data-fp-in style="--i:2"><a class="fp-btn is-solid" href="#contact" data-fp-lead="${esc(l3(p.title))}" data-i18n="page.cta">${esc(dict["page.cta"]?.[0] || "Оставить заявку")}</a></div>`}</div></div></div></section>`;
 }
 function featuresHtml(p: PageData, page: string, dict: Dict) {
   if (!p.items?.length) return "";
@@ -304,6 +296,21 @@ export async function renderTheme(d: SiteData, slug: string, opts: { preview?: b
     const first = sel.querySelector("option[value='']");
     sel.set_content((first ? first.toString() : "") + names.map((x) => `<option data-i18n="db.svc.${x.id}.t">${esc(l3(x.title))}</option>`).join(""));
   });
+  // radio chip groups (theme D) follow the services too; "not sure" stays last
+  root.querySelectorAll("form").forEach((f) => {
+    const radios = f.querySelectorAll('input[type="radio"][name="dir"]');
+    if (!radios.length) return;
+    const box = radios[0].parentNode?.parentNode as HTMLElement | undefined;
+    if (!box) return;
+    const labels = box.querySelectorAll("label");
+    const unknown = labels.find((l) => l.querySelector('input[value="unknown"]'))?.toString() ?? "";
+    const chip = (x: (typeof names)[number], i: number) => `<label><input type="radio" name="dir" value="${esc(l3(x.title))}"${i === 0 ? " checked" : ""}><span data-i18n="db.svc.${x.id}.t">${esc(l3(x.title))}</span></label>`;
+    labels.forEach((l) => l.remove());
+    names.forEach((x) => { dict[`db.svc.${x.id}.t`] = tri(x.title); });
+    const html = names.map(chip).join("") + unknown;
+    const lg = box.querySelector("legend");
+    if (lg) lg.insertAdjacentHTML("afterend", html); else box.insertAdjacentHTML("afterbegin", html);
+  });
 
   // privacy policy: footer link (existing one is pointed at the page) and a short notice under every form
   const privHref = `${base}/privacy`;
@@ -318,7 +325,7 @@ export async function renderTheme(d: SiteData, slug: string, opts: { preview?: b
   if (!dict["lead.policy"]) dict["lead.policy"] = ["политикой конфиденциальности", "maxfiylik siyosati", "privacy policy"];
   const note = `<p class="fp-consent"><span data-i18n="lead.note">${esc(dict["lead.note"][0])}</span> <a href="${privHref}" data-i18n="lead.policy">${esc(dict["lead.policy"][0])}</a>.</p>`;
   root.querySelectorAll("form[data-demo]").forEach((f) => {
-    const old = f.querySelectorAll("*").find((el) => !el.querySelector("*") && /соглашаетесь на обработку/i.test(el.text));
+    const old = f.querySelectorAll("small, p, span, div").find((el) => el.childNodes.every((c) => c.nodeType === 3) && /соглашаетесь на обработку/i.test(el.text));
     if (old) old.replaceWith(parse(note)); else f.insertAdjacentHTML("beforeend", note);
   });
 

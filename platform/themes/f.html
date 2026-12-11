@@ -177,11 +177,12 @@ html.fp-wait, html.fp-wait body { overflow: hidden; }
 .nav .container { display: flex; align-items: center; gap: 32px; min-height: 80px; }
 .nav .logo img { width: 132px; }
 .nav ul { display: flex; gap: 4px; margin-inline: auto; padding: 4px; border-radius: 999px; background: var(--color-ice); }
-.nav ul a { display: block; padding: 8px 16px; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 500; color: var(--color-muted); transition: background-color .2s ease, color .2s ease; }
+.nav ul a { display: block; white-space: nowrap; padding: 8px 14px; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 500; color: var(--color-muted); transition: background-color .2s ease, color .2s ease; }
 .nav ul a:hover { color: var(--color-ink); }
 .nav ul a[aria-current="true"] { background: var(--color-paper); color: var(--color-ink); }
 .nav .end { display: flex; align-items: center; gap: 12px; }
-.nav .btn { min-height: 44px; padding: 0 20px; font-size: 15px; }
+.nav .btn { min-height: 44px; padding: 0 20px; font-size: 15px; white-space: nowrap; }
+@media (max-width: 84rem) { .nav .container { gap: 20px; } .nav ul a { padding: 8px 10px; font-size: 14px; } }
 @media (max-width: 64rem) { .nav ul { display: none; } .nav .end { margin-left: auto; } }
 @media (max-width: 40rem) { .nav .end .btn { display: none; } .nav .logo img { width: 120px; } }
 
@@ -350,8 +351,8 @@ footer .bottom { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(
 
   <div class="mq marquee" style="--marquee-dur:50s"><p class="visually-hidden">Направления: данные и аналитика, автоматизация процессов, финтех-решения, финансы и бухгалтерия, консалтинг и исследования.</p>
     <div class="track" aria-hidden="true">
-      <span>Данные и аналитика <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg> Автоматизация процессов <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg> Финтех-решения <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg> Финансы и бухгалтерия <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg> Консалтинг и исследования <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg></span>
-      <span>Данные и аналитика <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg> Автоматизация процессов <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg> Финтех-решения <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg> Финансы и бухгалтерия <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg> Консалтинг и исследования <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg></span>
+      <span>Автоматизация <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg> Аналитика <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg> Финтех <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg> Финконсалтинг <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg> Валюта и SWIFT <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg> Регистрация <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg> Бухгалтерия <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg> ВЭД <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg></span>
+      <span>Автоматизация <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg> Аналитика <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg> Финтех <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg> Финконсалтинг <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg> Валюта и SWIFT <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg> Регистрация <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg> Бухгалтерия <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg> ВЭД <svg viewBox="0 0 40 20"><path d="M0 12h10l4-8 5 14 4-10h17"/></svg></span>
     </div>
   </div>
 
