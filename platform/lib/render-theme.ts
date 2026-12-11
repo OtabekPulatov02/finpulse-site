@@ -272,7 +272,7 @@ export async function renderTheme(d: SiteData, slug: string, opts: { preview?: b
       ? [pageHeroHtml(p, page, dict, base), featuresHtml(p, page, dict), pricingHtml(d, slug, dict), outroHtml(p, page, dict), faqHtml(d, slug, dict)]
       : page === "privacy" ? [pageHeroHtml(p, page, dict, base), legalHtml(p)]
       : [pageHeroHtml(p, page, dict, base), featuresHtml(p, page, dict), servicesHtml(d, dict, base, true), outroHtml(p, page, dict), trustHtml(d, dict)];
-    const keepContact = contactEl && page !== "privacy" ? contactEl.toString() : "";
+    const keepContact = contactEl ? contactEl.toString() : "";
     main.set_content(parts.filter(Boolean).join("\n") + keepContact);
     const title = root.querySelector("title");
     if (title && d.pages[page]?.title) title.set_content(esc(`${l3(d.pages[page].title)} · FinPulse`));
