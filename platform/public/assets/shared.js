@@ -30,6 +30,7 @@ document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && 
     "nav.reg2": ["Регистрация бизнеса в Узбекистане", "O‘zbekistonda biznesni ro‘yxatdan o‘tkazish", "Business registration in Uzbekistan"],
     "reg.title": ["Бизнес в Узбекистане под ключ", "O‘zbekistonda biznes: kalit topshirish", "Business in Uzbekistan, turnkey"],
     "ui.top": ["Наверх", "Yuqoriga", "Back to top"],
+    "ui.skip": ["К содержанию", "Asosiy qismga", "Skip to content"],
   };
   const LANGS = ["ru", "uz", "en"];
   const dict = Object.assign({}, D, window.PAGE_DICT || {}, (window.FP_DATA && window.FP_DATA.i18n) || {});
@@ -38,6 +39,7 @@ document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && 
     doc.lang = LANGS[i];
     document.querySelectorAll("[data-i18n]").forEach((el) => { const row = dict[el.dataset.i18n]; if (row && row[i]) el.textContent = row[i]; });
     document.querySelectorAll("[data-i18n-label]").forEach((el) => { const row = dict[el.dataset.i18nLabel]; if (row && row[i]) el.setAttribute("aria-label", row[i]); });
+    document.querySelectorAll("[data-i18n-ph]").forEach((el) => { const row = dict[el.dataset.i18nPh]; if (row && row[i]) el.setAttribute("placeholder", row[i]); });
     document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === LANGS[i])));
     try { localStorage.setItem("fp-lang", LANGS[i]); } catch (e) {}
   };
@@ -55,7 +57,7 @@ document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && 
     main.id = main.id || "main";
     if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
     const skip = document.createElement("a");
-    skip.className = "skip"; skip.href = "#" + main.id; skip.textContent = "К содержанию";
+    skip.className = "skip"; skip.href = "#" + main.id; skip.textContent = "К содержанию"; skip.dataset.i18n = "ui.skip";
     document.body.prepend(skip);
   }
   const bar = document.createElement("div"); bar.className = "progress"; bar.setAttribute("aria-hidden", "true"); document.body.append(bar);

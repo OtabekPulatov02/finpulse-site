@@ -4,7 +4,7 @@ import path from "node:path";
 import { parse, HTMLElement } from "node-html-parser";
 import type { L3, SiteData, Plan, Service } from "@/lib/site-data";
 import { LEAD_URL, SUPABASE_URL } from "@/lib/env";
-import { walkTexts, applyLayout, ensureIds, type Layout } from "@/lib/theme-texts";
+import { walkTexts, applyLayout, ensureIds, textKey, type Layout } from "@/lib/theme-texts";
 import { iconSvg } from "@/lib/site-icons";
 import type { PageData } from "@/lib/site-data";
 
@@ -234,6 +234,16 @@ export async function renderTheme(d: SiteData, slug: string, opts: { preview?: b
     if (ov && (ov[0] || ov[1] || ov[2])) { dict[it.key] = [ov[0] || it.text, ov[1], ov[2]]; if (ov[0]) el.set_content(esc(ov[0])); }
     else delete dict[it.key];
   });
+  // placeholders and screen-reader labels are keyed the same way
+  for (const [attr, data] of [["placeholder", "data-i18n-ph"], ["aria-label", "data-i18n-label"]] as const) {
+    root.querySelectorAll(`[${attr}]`).forEach((el) => {
+      const v = (el.getAttribute(attr) ?? "").trim();
+      if (!/[А-Яа-яЁё]/.test(v) || el.getAttribute(data)) return;
+      const key = textKey(slug, v);
+      const ov = dict[key];
+      if (ov && (ov[0] || ov[1] || ov[2])) { el.setAttribute(data, key); dict[key] = [ov[0] || v, ov[1], ov[2]]; if (ov[0]) el.setAttribute(attr, ov[0]); }
+    });
+  }
 
   const main = root.querySelector("main");
   const contactEl = root.querySelector("section#contact");
@@ -357,6 +367,13 @@ export async function renderTheme(d: SiteData, slug: string, opts: { preview?: b
   }
 
   const svcNames = d.services.filter((x) => x.category !== "relocation").map((x) => l3(x.title)).concat(d.plans.map((p) => l3(p.name))).filter(Boolean);
+  // the address is a contact, translated on the Contacts page
+  if (l3(c.address)) {
+    dict["db.addr"] = tri(c.address);
+    root.querySelectorAll("p, span, small, li, address, div, a, dd, td").forEach((el) => {
+      if (el.childNodes.length === 1 && el.childNodes[0].nodeType === 3 && /Ниёзбек/.test(el.text) && el.text.trim().length < 60) el.setAttribute("data-i18n", "db.addr");
+    });
+  }
   const data = { theme: slug, leadUrl: LEAD_URL, i18n: dict, services: svcNames, privacy: privHref };
   const headExtra = `<link rel="canonical" href="${esc(opts.origin)}/${page === "home" ? "" : page}">${opts.preview ? '<meta name="robots" content="noindex, nofollow">' : ""}`;
 

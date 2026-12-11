@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import type { HTMLElement, Node } from "node-html-parser";
+import { parse, type HTMLElement, type Node } from "node-html-parser";
 
 /** Every leaf text in a theme gets a stable key derived from its original wording, so any line can be overridden from the admin. */
 export type TextItem = { key: string; text: string; section: string; tag: string };
@@ -24,6 +24,17 @@ function sectionOf(el: HTMLElement): string {
 export function walkTexts(root: HTMLElement, slug: string, cb: (el: HTMLElement, item: TextItem) => void) {
   const visit = (el: HTMLElement) => {
     if (!el.tagName) return;
+    if (el.tagName === "SVG" || el.tagName === "svg") {
+      // diagram labels drawn in SVG are text too
+      if (el.getAttribute("aria-hidden") === "true") return;
+      el.querySelectorAll("text, tspan").forEach((t) => {
+        if (t.querySelector("tspan") || t.getAttribute("data-i18n")) return;
+        const text = t.text.replace(/\s+/g, " ").trim();
+        if (text.length < 2 || !/[А-Яа-яЁё]/.test(text)) return;
+        cb(t, { key: textKey(slug, text), text, section: sectionOf(t), tag: "text" });
+      });
+      return;
+    }
     if (SKIP.has(el.tagName)) return;
     if (el.classList?.contains("dz2") || el.getAttribute?.("aria-hidden") === "true" || el.id === "fp-loader") return;
     const kids = el.childNodes.filter((n: Node) => n.nodeType === 1) as HTMLElement[];
@@ -36,6 +47,23 @@ export function walkTexts(root: HTMLElement, slug: string, cb: (el: HTMLElement,
       if (/^(tel:|mailto:)/.test(href) || /\[(Telegram|@username)\]|Ниёзбек|^\+998[\d ]+$|@finpulse\.uz$/.test(text)) return;
       cb(el, { key: textKey(slug, text), text, section: sectionOf(el), tag: el.tagName.toLowerCase() });
       return;
+    }
+    // loose words next to child elements ("<a><small>01</small>Финтех</a>") get their own span so they can be keyed too
+    if (!el.getAttribute("data-i18n") && el.tagName !== "BODY" && el.tagName !== "HTML") {
+      el.childNodes.filter((n: Node) => n.nodeType === 3).forEach((t: Node) => {
+        const text = t.text.replace(/\s+/g, " ").trim();
+        if (text.length < 2 || !/[A-Za-zА-Яа-яЁё]/.test(text) || /Ниёзбек|^\+998|@finpulse\.uz|\[(Telegram|@username)\]/.test(text)) return;
+        const span = parse(`<span>${t.rawText.trim()}</span>`).firstChild as HTMLElement;
+        const raw = t.rawText;
+        const lead = /^\s/.test(raw) ? " " : "", tail = /\s$/.test(raw) ? " " : "";
+        const wrap = parse(`${lead}<span></span>${tail}`);
+        const holder = wrap.querySelector("span")!;
+        holder.set_content(span.innerHTML);
+        el.exchangeChild(t, holder);
+        if (lead) holder.insertAdjacentHTML("beforebegin", " ");
+        if (tail) holder.insertAdjacentHTML("afterend", " ");
+        cb(holder, { key: textKey(slug, text), text, section: sectionOf(el), tag: "span" });
+      });
     }
     kids.forEach(visit);
   };

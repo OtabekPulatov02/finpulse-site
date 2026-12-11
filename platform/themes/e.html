@@ -495,7 +495,7 @@ footer .legal { grid-column: 1 / -1; border-top: 1px solid var(--color-line); pa
       later(() => { cells.forEach((x) => x.classList.remove("act")); c.classList.add("act"); fx.textContent = vals[i]; c.textContent = vals[i]; }, t);
       t += 110;
     });
-    const f = "=СУММ(B2:B7)";
+    const f = document.documentElement.lang === "ru" ? "=СУММ(B2:B7)" : "=SUM(B2:B7)";
     later(() => { cells.forEach((x) => x.classList.remove("act")); tot.classList.add("act"); fx.textContent = ""; }, t += 200);
     [...f].forEach((ch, i) => later(() => { fx.textContent += ch; }, t + i * 55));
     t += f.length * 55 + 250;
@@ -508,7 +508,7 @@ footer .legal { grid-column: 1 / -1; border-top: 1px solid var(--color-line); pa
 
   const c1 = document.getElementById("c1"), c2 = document.getElementById("c2"), c3 = document.getElementById("c3");
   const nf = (v, d) => v.toLocaleString("ru-RU", { maximumFractionDigits: d, minimumFractionDigits: d });
-  const plural = (n) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? "час" : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? "часа" : "часов"; };
+  const plural = (n) => { const lg = document.documentElement.lang; if (lg === "en") return n === 1 ? "hour" : "hours"; if (lg === "uz") return "soat"; const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? "час" : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? "часа" : "часов"; };
   const calc = () => {
     document.getElementById("o1").textContent = c1.value; document.getElementById("o2").textContent = c2.value; document.getElementById("o3").textContent = c3.value;
     const hours = Math.round(c1.value * c2.value * 4.33), money = hours * c3.value / 1000;
@@ -516,7 +516,7 @@ footer .legal { grid-column: 1 / -1; border-top: 1px solid var(--color-line); pa
     document.querySelector("#rh + small").textContent = plural(hours);
     document.getElementById("rm").textContent = nf(money, 1);
   };
-  [c1, c2, c3].forEach((x) => x.addEventListener("input", calc)); calc();
+  [c1, c2, c3].forEach((x) => x.addEventListener("input", calc)); calc(); new MutationObserver(calc).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 })();
 
 }catch(e){}</script>

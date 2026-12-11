@@ -227,3 +227,11 @@ a.fp-svc-card:hover .fp-svc-more { background: var(--color-ink); color: var(--co
 [data-fp-theme="h"] .fp-phero-band { background: color-mix(in oklab, #fff 55%, transparent); backdrop-filter: blur(18px) saturate(1.3); box-shadow: inset 0 0 0 1px rgba(255,255,255,.8), 0 20px 50px -30px rgba(28,30,42,.35); }
 
 @media (max-width: 700px) { [data-fp-theme="g"] .fp-phero-band::before { width: 40px; height: 40px; } [data-fp-theme="e"] .fp-phero-band { background-image: linear-gradient(var(--color-line) 1px, transparent 1px); background-size: 100% 40px; } [data-fp-theme="e"] .fp-phero-band::before { opacity: .6; } }
+
+/* compact service list (inner pages): the "more" pill becomes a small round chevron so titles never collide with it */
+.fp-svc.is-compact .fp-svc-card { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 14px; }
+.fp-svc.is-compact .fp-svc-txt b { font-size: 16.5px; text-wrap: balance; }
+.fp-svc.is-compact .fp-svc-more { grid-column: 3; grid-row: 1; align-self: center; justify-self: end; width: 34px; height: 34px; padding: 0; position: relative; display: block; overflow: hidden; color: transparent; font-size: 0; border-radius: 50%; }
+.fp-svc.is-compact .fp-svc-more::before { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -4px 0 0 -5px; border-top: 1.8px solid var(--color-ink); border-right: 1.8px solid var(--color-ink); transform: rotate(45deg); }
+a.fp-svc-card:hover .fp-svc-more::before { border-color: var(--color-paper); }
+@media (max-width: 560px) { .fp-svc.is-compact .fp-svc-more { grid-column: 3; } }
